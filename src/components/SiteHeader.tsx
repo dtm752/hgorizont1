@@ -37,8 +37,8 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
   const navLinks: NavItem[] = [
     {
       to: "/marshruty",
-      label: isEn ? "Routes" : "Маршруты",
-      detail: isEn ? "Mountains · rivers" : "Горы · Реки",
+      label: isEn ? "Mountains · Rivers" : "Горы · Реки",
+      detail: isEn ? "Routes" : "Маршруты",
     },
     {
       to: "/programmy",

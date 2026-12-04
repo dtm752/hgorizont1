@@ -39,7 +39,9 @@ describe("rendered navigation", () => {
   it("shows expanded Russian menu labels, not translation keys", async () => {
     const links = await renderAt("/");
 
-    expect(links.some((label) => label.includes("Маршруты") && label.includes("Горы") && label.includes("Реки"))).toBe(true);
+    const routesMenu = links.find((label) => label.includes("Горы · Реки"));
+    expect(routesMenu).toBeTruthy();
+    expect(routesMenu!.indexOf("Горы · Реки")).toBeLessThan(routesMenu!.indexOf("Маршруты"));
     expect(links.some((label) => label.includes("Люди") && label.includes("Семейные и корпоративные программы"))).toBe(true);
     expect(links.some((label) => label.includes("Команда") && label.includes("Гиды и партнёры"))).toBe(true);
     expect(links.some((label) => label.includes("header.nav."))).toBe(false);
