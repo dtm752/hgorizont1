@@ -57,8 +57,8 @@ describe("rendered navigation", () => {
         name: /Южный Урал — с теми, кто знает его изнутри/i,
       }),
     ).toBeTruthy();
-    expect(screen.getByText(/лицензированный инструктор-проводник/i)).toBeTruthy();
-    expect(screen.getByText(/профильным водным партнёром/i)).toBeTruthy();
+    expect(screen.getAllByText(/лицензированный инструктор-проводник/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/профильным водным партнёром/i).length).toBeGreaterThan(0);
     expect(screen.getByText("≈ 30 лет")).toBeTruthy();
   });
 
