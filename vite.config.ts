@@ -4,7 +4,7 @@ import { tanstackRouter } from "@tanstack/router-plugin/vite";
 import tailwindcss from "@tailwindcss/vite";
 import tsconfigPaths from "vite-tsconfig-paths";
 
-const BASE = "/hgorizont-test/";
+const BASE = "/hgorizont1/";
 
 /**
  * GitHub Pages не умеет SPA-фолбэк: на глубокий URL он отдаёт 404.html.
