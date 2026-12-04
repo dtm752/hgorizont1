@@ -56,24 +56,24 @@ export const SITE_URL = "https://hgorizont.ru";
 export const OG_IMAGE = `${SITE_URL}/assets/og-image.jpg`;
 
 /**
- * Утверждённый полный логотип с подписью «Горы. Реки. Люди.».
- * Одна и та же версия используется в шапке и подвале, чтобы слоган
- * оставался неотделимой частью фирменного знака.
- */
-/**
- * Утверждённый полный логотип с подписью «Горы. Реки. Люди.».
- * В шапке и подвале используется одна и та же версия, чтобы слоган
- * оставался неотделимой частью фирменного знака.
+ * SVG logo family. The compact header and full landscape lockup are separate
+ * compositions so the brand name stays readable at small screen widths.
  */
 export const LOGO = {
-  header: `${BASE}assets/logo-approved.webp`,
-  headerSrcSet: `${BASE}assets/logo-approved-640.webp 640w, ${BASE}assets/logo-approved-1280.webp 1280w`,
-  headerWidth: 1280,
-  headerHeight: 460,
-  full: `${BASE}assets/logo-approved.webp`,
-  fullSrcSet: `${BASE}assets/logo-approved-640.webp 640w, ${BASE}assets/logo-approved-1280.webp 1280w`,
-  fullWidth: 1280,
-  fullHeight: 460,
+  /** Compact, wordmark-first SVG for the sticky site header. */
+  header: `${BASE}assets/logo-header.svg`,
+  headerWidth: 850,
+  headerHeight: 180,
+  /** Full landscape lockup for the footer, structured data and large applications. */
+  full: `${BASE}assets/logo-full.svg`,
+  fullWidth: 1400,
+  fullHeight: 520,
+  /** Standalone emblem for badges, avatar crops and merchandise. */
+  mark: `${BASE}assets/logo-mark.svg`,
+  markWidth: 460,
+  markHeight: 210,
+  /** One-colour variant for embroidery and single-ink print. */
+  mono: `${BASE}assets/logo-mono.svg`,
 } as const;
 
 export const ASSETS = {

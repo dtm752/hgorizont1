@@ -32,10 +32,8 @@ export function SiteFooter({ lang = "ru" }: SiteFooterProps) {
           >
             <img
               src={LOGO.full}
-              srcSet={LOGO.fullSrcSet}
-              sizes="(min-width: 640px) 300px, 220px"
-              alt={t("common.logoAlt", "Хрустальный Горизонт. Горы. Реки. Люди.")}
-              className="h-[88px] w-auto object-contain sm:h-[104px]"
+                alt={t("common.logoAlt", "Хрустальный Горизонт. Горы. Реки. Люди.")}
+              className="h-[96px] w-auto max-w-[280px] object-contain sm:h-[118px] sm:max-w-[340px]"
               width={LOGO.fullWidth}
               height={LOGO.fullHeight}
               decoding="async"
