@@ -292,9 +292,9 @@ export const MULTIDAY_TRIPS_RU = [
   },
   {
     duration: "2 дня",
-    title: "Скалы и река",
+    title: "Два лица Урала",
     description:
-      "Урал с двух сторон: Синие скалы и Арская скала сверху, летний сплав по реке Белой снизу.",
+      "Скалы сверху, река снизу: первый день — на гребень, второй — по воде. Один маршрут, две совершенно разные памяти о нём.",
   },
   {
     duration: "3 дня",
@@ -319,9 +319,9 @@ export const MULTIDAY_TRIPS_EN = [
   },
   {
     duration: "2 days",
-    title: "Cliffs and River",
+    title: "Two Faces of the Urals",
     description:
-      "Two sides of the Southern Urals: Blue Cliffs and Arsky Stone from above, Belaya River rafting from the water.",
+      "Cliffs above, river below: a ridge hike on day one and a rafting stage on day two. One journey, two different sides of the region.",
   },
   {
     duration: "3 days",
