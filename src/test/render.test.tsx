@@ -70,6 +70,16 @@ describe("rendered navigation", () => {
     expect(document.querySelector(".program-detail-hero")).toBeTruthy();
   });
 
+  it("uses the compact vector logo in the header and the full lockup in the footer", async () => {
+    await renderAt("/");
+    const headerLogo = document.querySelector("header img");
+    const footerLogo = document.querySelector("footer img");
+    expect(headerLogo?.getAttribute("src")).toBe("/assets/logo-header.svg");
+    expect(footerLogo?.getAttribute("src")).toBe("/assets/logo-full.svg");
+    expect(headerLogo?.getAttribute("srcset")).toBeNull();
+    expect(footerLogo?.getAttribute("srcset")).toBeNull();
+  });
+
   it("shows expanded Russian menu labels, not translation keys", async () => {
     const links = await renderAt("/");
 
