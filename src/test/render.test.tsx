@@ -85,7 +85,7 @@ describe("rendered navigation", () => {
     const teamLink = screen.getByRole("link", {
       name: /Команда.*Гиды и партнёры/i,
     });
-    expect(teamLink.getAttribute("aria-current")).toBe("false");
+    expect(teamLink.getAttribute("aria-current")).toBeNull();
     expect(teamLink.className).not.toContain("bg-card/60");
   });
 
