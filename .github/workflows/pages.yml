@@ -1,4 +1,4 @@
-name: Deploy site to GitHub Pages
+name: Validate demonstration site
 
 on:
   push:
@@ -9,15 +9,13 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages-${{ github.ref }}
+  group: validate-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  build:
+  validate:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -26,6 +24,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
       - name: Update npm
         run: npm install --global npm@11.21.2
       - name: Install dependencies
@@ -38,14 +37,9 @@ jobs:
         run: npm run test
       - name: Build
         env:
-          # Тестовая площадка: canonical смотрит на боевой hgorizont.ru,
-          # а саму тестовую копию закрываем от индексации.
           SITE_TARGET: test
         run: npm run build
       - name: Verify prerender
-        # Глубокие URL должны отдаваться готовым HTML: без этого шага регресс
-        # пререндера всплывёт только после деплоя, когда GitHub Pages снова
-        # начнёт отвечать 404 с пустым #root.
         run: |
           test -f dist/marshrut-aigir/index.html
           grep -q 'Айгир' dist/marshrut-aigir/index.html
@@ -53,22 +47,3 @@ jobs:
           test -f dist/marshruty/index.html
           test -f dist/index.html
           echo "prerender ok: $(find dist -name index.html | wc -l) pages"
-      - name: Configure Pages
-        if: github.event_name != 'pull_request'
-        uses: actions/configure-pages@v5
-      - name: Upload artifact
-        if: github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-  deploy:
-    if: github.event_name != 'pull_request'
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    needs: build
-    steps:
-      - name: Deploy
-        id: deployment
-        uses: actions/deploy-pages@v4
