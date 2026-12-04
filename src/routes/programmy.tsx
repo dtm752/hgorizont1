@@ -6,6 +6,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 
 interface Program {
   slug: string;
+  group: "people" | "special";
   eyebrow: string;
   title: string;
   lead: string;
@@ -20,7 +21,8 @@ interface Program {
 const PROGRAMS: Program[] = [
   {
     slug: "taganay",
-    eyebrow: "Школа альпинизма",
+    group: "special",
+    eyebrow: "Спортивный туризм · школа альпинизма",
     title: "Таганай",
     lead: "Два дня, после которых горы становятся понятнее: снаряжение, движение по рельефу, лагерь и решения, от которых зависит группа.",
     forWhom: "Новичкам с опытом городских походов и тем, кто готовится к Киргизии",
@@ -33,11 +35,12 @@ const PROGRAMS: Program[] = [
       "Лагерь: палатка на неровном месте, вода, еда, вечерний разбор дня",
     ],
     included: "Работа инструктора, учебный план, групповое снаряжение и аптечка.",
-    note: "Демонстрационный сценарий учебного выезда. Даты и состав учебного снаряжения в реальном запуске подтверждаются под сезон и группу. При штормовом прогнозе выход переносится.",
+    note: "Дату, состав учебного снаряжения и учебный план подбираем под сезон, уровень подготовки и состав группы. При опасном прогнозе выход переносится.",
   },
   {
     slug: "solnechnaya-dolina",
-    eyebrow: "Поездки",
+    group: "people",
+    eyebrow: "Семейные путешествия",
     title: "Солнечная Долина",
     lead: "Не каждая поездка должна проверять на прочность. Иногда нужно уехать туда, где небо шире, и провести день в неспешном движении по холмам.",
     forWhom: "Семьям с детьми и небольшим компаниям на выходные",
@@ -50,28 +53,30 @@ const PROGRAMS: Program[] = [
       "Обед на выезде по договорённости",
     ],
     included: "Сопровождение и организация логистики на месте.",
-    note: "Демонстрационная программа спокойного отдыха: прогулка, видовые точки и обед. В двухдневном варианте добавляются размещение и утренняя прогулка; состав пакета зависит от выбранного уровня размещения.",
+    note: "В двухдневном варианте к прогулкам добавляются размещение и утренний выход. Уровень размещения и состав пакета выбираются при подборе поездки.",
   },
   {
     slug: "teambuilding",
-    eyebrow: "Корпоративные путешествия",
+    group: "people",
+    eyebrow: "Корпоративные программы · тимбилдинг",
     title: "«Горизонт команды»",
-    lead: "Командный выезд, в котором природный маршрут становится общей задачей: ориентирование, распределение ролей, совместные решения и вечерний разбор опыта. В демонстрационном сценарии психологическое сопровождение не включено.",
+    lead: "Командный выезд, в котором природный маршрут становится общей задачей: ориентирование, распределение ролей, совместные решения и работа с психологом. Программа помогает команде лучше понять свои способы взаимодействия и найти опоры для совместной работы.",
     forWhom: "Рабочим командам, небольшим компаниям и руководителям групп",
     format: "1–2 дня · состав группы по сценарию программы",
     price: "от 9 900 ₽ / участник",
     points: [
-      "Подготовка до выхода: разговор с организатором о целях, составе и ожиданиях команды",
-      "На маршруте: упражнения на договорённость, а не на скорость",
-      "Завершение: круг, где каждый говорит, что забирает домой",
-      "Ведущий маршрута помогает команде пройти задания и обсудить общий результат",
+      "Подготовка до выезда: обсуждение целей, состава и ожиданий команды с организатором и психологом",
+      "На маршруте: упражнения на доверие, договорённость, распределение ролей и совместные решения",
+      "Работа с психологом: наблюдение за динамикой команды и практики, подобранные под задачи группы",
+      "Завершение: совместный разбор опыта и договорённости, которые команда сможет перенести в работу",
     ],
-    included: "Организация маршрута, сопровождение гида, командные задания, общий разбор и базовое питание на маршруте.",
-    note: "Демонстрационный сценарий без психологических или терапевтических услуг. Дополнительный специалист может быть включён только после отдельного согласования его квалификации и роли.",
+    included: "Разработка сценария, организация маршрута, сопровождение инструктора, работа психолога, командные упражнения и итоговый разбор.",
+    note: "Содержание психологической работы подбирается под запрос компании и фиксируется в программе до поездки.",
   },
   {
     slug: "social",
-    eyebrow: "Социальный туризм",
+    group: "people",
+    eyebrow: "Семейные и детские программы",
     title: "Походы для детей",
     lead: "Для ребёнка из Белорецка гора в тридцати километрах от дома может быть дальше, чем для туриста из Москвы. Мы возим детей туда, куда их обычно не возят.",
     forWhom: "Фондам, школам, администрациям и бизнесу, который хочет поддержать конкретный выезд",
@@ -83,15 +88,16 @@ const PROGRAMS: Program[] = [
       "Партнёр собирает группу, мы отвечаем за горы",
     ],
     included: "Программа выезда, инструктор, групповое снаряжение.",
-    note: "Демонстрационный социальный формат: поездка может финансироваться партнёром, фондом или корпоративным спонсором; участие и условия согласуются с организаторами и принимающей стороной.",
+    note: "Программу можно организовать для школы, фонда или корпоративного партнёра. Состав сопровождения, содержание занятий и логистика подбираются под возраст участников и задачу выезда.",
   },
   {
     slug: "kyrgyzstan",
-    eyebrow: "Международный туризм · анонс",
+    group: "special",
+    eyebrow: "Спортивный туризм · международные экспедиции",
     title: "Киргизия · 8–9 дней",
     lead: "Урал — это дом, но горизонт имеет свойство раздвигаться. Киргизия для нас — логичное продолжение: другие масштабы, другая высота, другая вода.",
     forWhom: "Опытным путешественникам, которым мало Урала",
-    format: "8–9 дней · демонстрационный сценарий до 12 участников",
+    format: "8–9 дней · группа до 12 участников",
     price: "от 94 900 ₽ / участник · без перелёта",
     points: [
       "День 1 — прибытие в Бишкек, встреча группы и размещение",
@@ -105,7 +111,7 @@ const PROGRAMS: Program[] = [
       "День 9 — резерв на логистику и вылет домой",
     ],
     included: "Координация группы, местные трансферы по маршруту, сопровождение на горных этапах и размещение в гостевых домах. Конкретный состав пакета зависит от выбранного маршрута.",
-    note: "Демонстрационная оценка без международного перелёта и личной страховки. Питание, уровень размещения и точный маршрут фиксируются в программе конкретного заезда.",
+    note: "Стоимость не включает международный перелёт и личную страховку. Питание, уровень размещения и точный маршрут фиксируются в программе конкретного заезда.",
   },
 ];
 
@@ -116,13 +122,13 @@ export const Route = createFileRoute("/programmy")({
       {
         name: "description",
         content:
-          "Обучающие горные выезды, семейные поездки, корпоративные программы, социальные походы и путешествия в Кыргызстан. Демонстрационные сценарии и ориентировочные цены.",
+          "Семейные путешествия, корпоративный тимбилдинг с психологом, детские и социальные программы, обучение туристским навыкам и экспедиции.",
       },
       { property: "og:title", content: "Программы — Хрустальный горизонт" },
       {
         property: "og:description",
         content:
-          "Пять форматов путешествий: программа, состав пакета и ориентировочная стоимость для демонстрации проекта.",
+          "Программы для команд и семей, спортивная подготовка и экспедиции по России и за её пределами.",
       },
       { property: "og:url", content: `${SITE_URL}/programmy` },
       { property: "og:type", content: "website" },
@@ -176,87 +182,111 @@ function ProgramsPage() {
       <main className="flex-1">
         <section className="border-b border-border bg-stone-warm py-16 sm:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-8">
-            <p className="editorial-eyebrow text-turquoise">Программы</p>
+            <p className="editorial-eyebrow text-turquoise">Люди · команды · семьи</p>
             <h1 className="mt-3 max-w-3xl text-4xl leading-[1.05] font-semibold sm:text-6xl">
-              Не только походы{" "}
-              <span className="italic text-turquoise">на день</span>
+              Путешествия, которые{" "}
+              <span className="italic text-turquoise">сближают</span>
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Обучающие горные выезды, семейные путешествия, корпоративные программы,
-              социальные маршруты и экспедиции. Ниже — демонстрационные сценарии
-              и ориентировочная стоимость, чтобы показать продуктовую линейку компании.
+              Семейные путешествия, корпоративный тимбилдинг с психологом,
+              программы для детей и подростков. А ещё — обучение туристским навыкам
+              и экспедиции для тех, кто хочет двигаться дальше.
             </p>
           </div>
         </section>
 
-        <section className="py-14 sm:py-20">
-          <div className="mx-auto max-w-5xl space-y-10 px-4 sm:px-8">
-            {PROGRAMS.map((program) => (
-              <article
-                key={program.slug}
-                id={program.slug}
-                className="scroll-mt-24 border border-border bg-card p-6 sm:p-9"
-              >
-                <p className="editorial-eyebrow text-turquoise">{program.eyebrow}</p>
-                <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">
-                  {program.title}
-                </h2>
-                <p className="mt-4 max-w-3xl text-base leading-relaxed text-foreground/85">
-                  {program.lead}
-                </p>
+        {[
+          {
+            id: "people",
+            eyebrow: "Люди",
+            title: "Для команд и семей",
+            description: "Программы, в которых совместное путешествие становится опытом общения, доверия и развития.",
+            items: PROGRAMS.filter((program) => program.group === "people"),
+          },
+          {
+            id: "special-programs",
+            eyebrow: "Навыки и экспедиции",
+            title: "Учиться, исследовать, идти дальше",
+            description: "Школа альпинизма, подготовка к сложным маршрутам и дальние горные путешествия.",
+            items: PROGRAMS.filter((program) => program.group === "special"),
+          },
+        ].map((section) => (
+          <section key={section.id} id={section.id} className="scroll-mt-24 py-14 sm:py-20">
+            <div className="mx-auto max-w-5xl px-4 sm:px-8">
+              <div className="mb-8">
+                <p className="editorial-eyebrow text-turquoise">{section.eyebrow}</p>
+                <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">{section.title}</h2>
+                <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">{section.description}</p>
+              </div>
+              <div className="space-y-10">
+                {section.items.map((program) => (
+                  <article
+                    key={program.slug}
+                    id={program.slug}
+                    className="scroll-mt-24 border border-border bg-card p-6 sm:p-9"
+                  >
+                    <p className="editorial-eyebrow text-turquoise">{program.eyebrow}</p>
+                    <h3 className="mt-2 text-3xl font-semibold sm:text-4xl">
+                      {program.title}
+                    </h3>
+                    <p className="mt-4 max-w-3xl text-base leading-relaxed text-foreground/85">
+                      {program.lead}
+                    </p>
 
-                <dl className="mt-6 grid gap-4 border-y border-border py-5 sm:grid-cols-3">
-                  <div>
-                    <dt className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-                      Кому подходит
-                    </dt>
-                    <dd className="mt-1 text-sm text-foreground/90">{program.forWhom}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-                      Формат
-                    </dt>
-                    <dd className="mt-1 text-sm text-foreground/90">{program.format}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-                      Демо-ориентир на участника
-                    </dt>
-                    <dd className="mt-1 text-sm font-semibold text-foreground">{program.price}</dd>
-                  </div>
-                </dl>
+                    <dl className="mt-6 grid gap-4 border-y border-border py-5 sm:grid-cols-3">
+                      <div>
+                        <dt className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+                          Кому подходит
+                        </dt>
+                        <dd className="mt-1 text-sm text-foreground/90">{program.forWhom}</dd>
+                      </div>
+                      <div>
+                        <dt className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+                          Формат
+                        </dt>
+                        <dd className="mt-1 text-sm text-foreground/90">{program.format}</dd>
+                      </div>
+                      <div>
+                        <dt className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+                          Демо-ориентир на участника
+                        </dt>
+                        <dd className="mt-1 text-sm font-semibold text-foreground">{program.price}</dd>
+                      </div>
+                    </dl>
 
-                <ul className="mt-5 space-y-2.5">
-                  {program.points.map((point) => (
-                    <li
-                      key={point}
-                      className="flex items-start gap-3 text-sm leading-relaxed text-foreground/90"
+                    <ul className="mt-5 space-y-2.5">
+                      {program.points.map((point) => (
+                        <li
+                          key={point}
+                          className="flex items-start gap-3 text-sm leading-relaxed text-foreground/90"
+                        >
+                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-turquoise" />
+                          <span>{point}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div className="mt-6 space-y-3 border-t border-border pt-5 text-sm leading-relaxed">
+                      <p className="text-foreground/85">
+                        <span className="font-semibold">Что входит: </span>
+                        {program.included}
+                      </p>
+                      <p className="text-muted-foreground">{program.note}</p>
+                    </div>
+
+                    <Link
+                      to="/booking"
+                      className="mt-6 inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise"
                     >
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-turquoise" />
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="mt-6 space-y-3 border-t border-border pt-5 text-sm leading-relaxed">
-                  <p className="text-foreground/85">
-                    <span className="font-semibold">Что входит: </span>
-                    {program.included}
-                  </p>
-                  <p className="text-muted-foreground">{program.note}</p>
-                </div>
-
-                <Link
-                  to="/booking"
-                  className="mt-6 inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise"
-                >
-                  <span>Обсудить программу</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </Link>
-              </article>
-            ))}
-          </div>
-        </section>
+                      <span>Обсудить программу</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </Link>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
+        ))}
 
         <section className="border-t border-border bg-stone-warm py-14 sm:py-20">
           <div className="mx-auto max-w-5xl px-4 sm:px-8">
