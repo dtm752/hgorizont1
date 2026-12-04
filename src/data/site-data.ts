@@ -62,19 +62,15 @@ export const OG_IMAGE = `${SITE_URL}/assets/og-image.jpg`;
  * - `full` — полный утверждённый лок-ап для подвала и микроразметки.
  */
 /**
- * Логотип. Выбран вариант `design/logo-candidate-a.svg`: прозрачный фон,
- * чистые края и палитра в тон токенам сайта (--turquoise 198°, --sand 86°).
- * Второй вариант (`logo-candidate-b`) — тот же рисунок, но с оливковым
- * оттенком холмов, белым (непрозрачным) фоном и JPEG-артефактами.
- *
- * `header` — лок-ап без подписи «Горы. Реки. Люди.»: в шапке название
- * должно читаться крупнее. `full` — полный лок-ап для подвала и обложек.
+ * Утверждённый полный логотип с подписью «Горы. Реки. Люди.».
+ * В шапке и подвале используется одна и та же версия, чтобы слоган
+ * оставался неотделимой частью фирменного знака.
  */
 export const LOGO = {
-  header: `${BASE}assets/logo-header.webp`,
-  headerSrcSet: `${BASE}assets/logo-header-640.webp 640w, ${BASE}assets/logo-header-1280.webp 1280w`,
+  header: `${BASE}assets/logo-approved.webp`,
+  headerSrcSet: `${BASE}assets/logo-approved-640.webp 640w, ${BASE}assets/logo-approved-1280.webp 1280w`,
   headerWidth: 1280,
-  headerHeight: 403,
+  headerHeight: 460,
   full: `${BASE}assets/logo-approved.webp`,
   fullSrcSet: `${BASE}assets/logo-approved-640.webp 640w, ${BASE}assets/logo-approved-1280.webp 1280w`,
   fullWidth: 1280,
