@@ -66,14 +66,20 @@ export const OG_IMAGE = `${SITE_URL}/assets/og-image.jpg`;
  * оставался неотделимой частью фирменного знака.
  */
 export const LOGO = {
-  header: `${BASE}assets/logo-approved.webp`,
-  headerSrcSet: `${BASE}assets/logo-approved-640.webp 640w, ${BASE}assets/logo-approved-1280.webp 1280w`,
-  headerWidth: 1280,
-  headerHeight: 460,
-  full: `${BASE}assets/logo-approved.webp`,
-  fullSrcSet: `${BASE}assets/logo-approved-640.webp 640w, ${BASE}assets/logo-approved-1280.webp 1280w`,
-  fullWidth: 1280,
-  fullHeight: 460,
+  /** Compact, wordmark-first SVG for the sticky site header. */
+  header: `${BASE}assets/logo-header.svg`,
+  headerWidth: 850,
+  headerHeight: 180,
+  /** Full landscape lockup for the footer, structured data and large applications. */
+  full: `${BASE}assets/logo-full.svg`,
+  fullWidth: 1400,
+  fullHeight: 520,
+  /** Standalone emblem for badges, avatar crops and merchandise. */
+  mark: `${BASE}assets/logo-mark.svg`,
+  markWidth: 460,
+  markHeight: 210,
+  /** One-colour variant for embroidery and single-ink print. */
+  mono: `${BASE}assets/logo-mono.svg`,
 } as const;
 
 export const ASSETS = {
