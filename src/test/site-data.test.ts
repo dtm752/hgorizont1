@@ -122,12 +122,12 @@ describe("brand assets", () => {
   });
 
   it("declares accurate intrinsic dimensions for the SVG variants", () => {
-    expect(LOGO.headerWidth).toBe(850);
-    expect(LOGO.headerHeight).toBe(180);
-    expect(LOGO.fullWidth).toBe(1400);
-    expect(LOGO.fullHeight).toBe(520);
-    expect(LOGO.markWidth).toBe(460);
-    expect(LOGO.markHeight).toBe(210);
+    expect(LOGO.headerWidth).toBe(1500);
+    expect(LOGO.headerHeight).toBe(280);
+    expect(LOGO.fullWidth).toBe(1460);
+    expect(LOGO.fullHeight).toBe(570);
+    expect(LOGO.markWidth).toBe(1460);
+    expect(LOGO.markHeight).toBe(380);
   });
 
   it("ships true vector logo files with readable brand text and no embedded raster", () => {
