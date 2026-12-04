@@ -3,8 +3,8 @@ import { ArrowUpRight } from "lucide-react";
 import { TRAVEL_FORMATS } from "@/data/site-data";
 
 /**
- * Карта форматов: один день, сплав, многодневка, зима.
- * Помогает выбрать масштаб поездки до чтения конкретных маршрутов.
+ * Карта четырёх продуктовых направлений путешествий.
+ * Помогает выбрать тип маршрута до знакомства с конкретными программами.
  */
 export function FormatComparison() {
   return (
@@ -15,15 +15,15 @@ export function FormatComparison() {
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <p className="editorial-eyebrow text-turquoise">Форматы</p>
+            <p className="editorial-eyebrow text-turquoise">Путешествия</p>
             <h2 className="mt-2 max-w-2xl text-4xl leading-tight font-semibold sm:text-5xl">
-              Четыре способа{" "}
-              <span className="italic text-turquoise">пойти в горы</span>
+              Четыре формата{" "}
+              <span className="italic text-turquoise">открывать Урал</span>
             </h2>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
-            Не обязательно начинать с недели в горах. Выберите масштаб поездки —
-            остальное соберём под вас: даты, нагрузку и состав группы.
+            Горы, реки, путешествия, которые соединяют два формата, и спортивный туризм.
+            Выберите свой способ открывать Южный Урал.
           </p>
         </div>
 

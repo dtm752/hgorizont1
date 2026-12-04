@@ -39,7 +39,7 @@ describe("rendered navigation", () => {
   it("shows Russian menu labels, not translation keys", async () => {
     const links = await renderAt("/");
 
-    for (const label of ["Маршруты", "Форматы", "Программы", "Команда"]) {
+    for (const label of ["Путешествия", "Люди", "Команда"]) {
       expect(links).toContain(label);
     }
     expect(links.some((label) => label.includes("header.nav."))).toBe(false);
@@ -69,15 +69,15 @@ describe("rendered navigation", () => {
     expect(
       screen.getByRole("heading", {
         level: 2,
-        name: /Четыре способа пойти в горы/,
+        name: /Четыре формата открывать Урал/,
       }),
     ).toBeTruthy();
 
     for (const label of [
-      "Маршруты одного дня",
-      "Водные маршруты",
-      "Программы и Киргизия",
-      "Зимние выходы",
+      "Выбрать горный маршрут",
+      "Выбрать сплав",
+      "Найти комбинированный тур",
+      "Открыть спортивный туризм",
     ]) {
       expect(links).toContain(label);
     }
@@ -89,18 +89,18 @@ describe("rendered navigation", () => {
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: /большой экспедиции/i,
+        name: /до реки и экспедиции/i,
       }),
     ).toBeTruthy();
     expect(
       screen.getByRole("heading", {
         level: 2,
-        name: /Маршруты с характером/i,
+        name: /Выберите свой характер Урала/i,
       }),
     ).toBeTruthy();
     expect(screen.getByText("Медвежий хребет")).toBeTruthy();
     expect(screen.getByText("от 17 900 ₽")).toBeTruthy();
-    expect(screen.getByText("Демонстрационная версия")).toBeTruthy();
+    expect(screen.getByText("Цены на сайте — демонстрационные ориентиры за участника.")).toBeTruthy();
   });
 
   it("shows demo prices and the full portfolio on the directions page", async () => {
@@ -122,6 +122,15 @@ describe("rendered navigation", () => {
     expect(screen.getByText("от 94 900 ₽ / участник · без перелёта")).toBeTruthy();
     expect(screen.getByText("от 9 900 ₽ / участник")).toBeTruthy();
     expect(screen.getAllByText("Обсудить программу").length).toBeGreaterThan(0);
+  });
+
+  it("separates corporate and family products and includes the psychologist in team-building", async () => {
+    await renderAt("/programmy");
+
+    expect(screen.getByRole("heading", { level: 2, name: "Корпоративные программы" })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 2, name: "Семейные путешествия" })).toBeTruthy();
+    expect(screen.getAllByText(/психолог/i).length).toBeGreaterThan(2);
+    expect(screen.getByText(/работа психолога/i)).toBeTruthy();
   });
 
   it("keeps the mobile action bar aligned with direct contact, not a missing request form", async () => {

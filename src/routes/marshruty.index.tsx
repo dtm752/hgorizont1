@@ -17,7 +17,7 @@ export const Route = createFileRoute("/marshruty/")({
       {
         name: "description",
         content:
-          "Однодневные походы, авторские маршруты и многодневные путешествия по Южному Уралу. Демонстрационные программы и ориентировочная стоимость.",
+          "Горные маршруты, сплавы, комбинированные путешествия и спортивный туризм на Южном Урале. Подбор маршрута и программы для групп.",
       },
       { property: "og:title", content: "Маршруты и путешествия — Хрустальный горизонт" },
       {
@@ -52,6 +52,35 @@ const DEMO_PRICES: Record<string, string> = {
   "kirgiziya-podgotovka": "от 29 900 ₽",
 };
 
+const TRAVEL_ROUTE_GROUPS = [
+  {
+    id: "author-mountains",
+    title: "Авторские горные маршруты",
+    category: "Горные маршруты",
+    description: "Хребты, скальные участки, каменные реки и маршруты с ночёвкой.",
+  },
+  {
+    id: "combined-trips",
+    title: "Комбинированные путешествия",
+    category: "Комбинированные путешествия",
+    description: "Один тур — несколько стихий: пеший этап в горах и сплав по реке в рамках одной программы.",
+  },
+  {
+    id: "sport-tourism",
+    title: "Спортивный туризм",
+    category: "Спортивный туризм",
+    description: "Спортивные походы, обучение, подготовка к сложным маршрутам и экспедициям.",
+  },
+  {
+    id: "gastronomy-trips",
+    title: "Гастрономические путешествия",
+    category: "Гастрономические путешествия",
+    description: "Маршруты, в которых знакомство с Южным Уралом дополняют местная кухня и традиции.",
+  },
+] as const;
+
+
+
 function TravelCatalogPage() {
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
@@ -60,31 +89,41 @@ function TravelCatalogPage() {
       <main className="flex-1">
         <section className="border-b border-border bg-stone-surface py-16 sm:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-8">
-            <p className="editorial-eyebrow text-turquoise">Каталог путешествий</p>
+            <p className="editorial-eyebrow text-turquoise">Путешествия · Горы. Реки. Люди.</p>
             <h1 className="mt-3 max-w-4xl text-4xl leading-[1.05] font-semibold sm:text-6xl">
-              От одного дня
-              <span className="italic text-turquoise"> до большой экспедиции</span>
+              От горной тропы
+              <span className="italic text-turquoise"> до реки и экспедиции</span>
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Горные тропы, скальные гребни, реки и маршруты с ночёвкой.
-              Выберите формат и настроение путешествия — программу можно
-              адаптировать под сезон, состав и подготовку группы.
+              Горные маршруты, сплавы, комбинированные путешествия и спортивный туризм.
+              Выберите, что ближе: пройти хребет, увидеть Урал с воды или соединить
+              несколько впечатлений в одном путешествии.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
-              <span className="border border-sand bg-sand-soft px-3 py-2 font-semibold text-foreground">
-                Демонстрационная версия
-              </span>
-              <span>Стоимость и детали программ приведены как ориентир для презентации проекта</span>
-            </div>
+            <nav aria-label="Категории путешествий" className="mt-8 flex flex-wrap gap-2">
+              {[
+                ["#gornye-marshruty", "Горные маршруты"],
+                ["#splavy", "Сплавы"],
+                ["#combined-trips", "Комбинированные туры"],
+                ["#sport-tourism", "Спортивный туризм"],
+                ["#gastronomy-trips", "Гастрономические маршруты"],
+              ].map(([href, label]) => (
+                <a key={href} href={href} className="border border-border bg-card/70 px-3 py-2 text-xs font-medium text-foreground transition-colors hover:border-primary hover:text-turquoise">
+                  {label}
+                </a>
+              ))}
+            </nav>
+            <p className="mt-4 text-xs text-muted-foreground">
+              Цены на сайте — демонстрационные ориентиры за участника.
+            </p>
           </div>
         </section>
 
-        <section className="py-14 sm:py-20">
+        <section id="gornye-marshruty" className="scroll-mt-24 py-14 sm:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-8">
             <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div>
-                <p className="editorial-eyebrow text-turquoise">Главные маршруты</p>
-                <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">Южный Урал за один день</h2>
+                <p className="editorial-eyebrow text-turquoise">Горы</p>
+                <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">Горные маршруты выходного дня</h2>
               </div>
               <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
                 Выезд из Белорецка, сопровождение гида и возвращение в тот же день.
@@ -129,61 +168,74 @@ function TravelCatalogPage() {
 
         <section className="border-y border-border bg-stone-warm py-14 sm:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-8">
-            <div className="mb-8">
-              <p className="editorial-eyebrow text-turquoise">Авторские путешествия</p>
-              <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">Маршруты с характером</h2>
+            <div className="mb-10">
+              <p className="editorial-eyebrow text-turquoise">Форматы путешествий</p>
+              <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">Выберите свой характер Урала</h2>
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-                Каменные лабиринты, ночёвки на хребтах, сочетание пеших и водных этапов,
-                семейные и командные выезды. Ниже — примеры программ и ориентиры стоимости
-                на одного участника.
+                От сложных горных троп до путешествий, в которых пеший маршрут соединяется со сплавом.
+                Каждый тур — самостоятельная программа с понятным составом и уровнем нагрузки.
               </p>
             </div>
 
-            <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {AUTHOR_ROUTES.map((route) => (
-                <article key={route.slug} className="flex flex-col border border-border bg-card p-6">
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="text-[10px] font-semibold tracking-[0.14em] text-turquoise uppercase">{route.category}</span>
-                    <span className="shrink-0 text-xs text-muted-foreground">{route.duration}</span>
-                  </div>
-                  <h3 className="mt-3 text-2xl font-semibold">{route.title}</h3>
-                  <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{route.pitch}</p>
-                  <p className="mt-4 text-xs text-muted-foreground">Подойдёт: {route.forWhom}</p>
-                  <div className="mt-5 flex items-end justify-between gap-3 border-t border-border pt-4">
-                    <div>
-                      <p className="text-[10px] font-semibold tracking-wider text-muted-foreground uppercase">Демо-стоимость</p>
-                      <p className="mt-1 text-xl font-semibold">{DEMO_PRICES[route.slug] ?? "по запросу"}</p>
+            <div className="space-y-12">
+              {TRAVEL_ROUTE_GROUPS.map((group) => {
+                const routes = AUTHOR_ROUTES.filter((route) => route.category === group.category);
+                if (routes.length === 0) return null;
+
+                return (
+                  <section key={group.id} id={group.id} className="scroll-mt-24">
+                    <div className="mb-6">
+                      <p className="editorial-eyebrow text-turquoise">{group.category}</p>
+                      <h3 className="mt-2 text-2xl font-semibold sm:text-3xl">{group.title}</h3>
+                      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">{group.description}</p>
                     </div>
-                    <Link
-                      to="/marshruty/$slug"
-                      params={{ slug: route.slug }}
-                      className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise"
-                    >
-                      Программа <ArrowUpRight className="h-3.5 w-3.5" />
-                    </Link>
-                  </div>
-                </article>
-              ))}
+                    <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+                      {routes.map((route) => (
+                        <article key={route.slug} id={route.slug} className="flex scroll-mt-24 flex-col border border-border bg-card p-6">
+                          <div className="flex items-center justify-between gap-3">
+                            <span className="text-[10px] font-semibold tracking-[0.14em] text-turquoise uppercase">{route.level}</span>
+                            <span className="shrink-0 text-xs text-muted-foreground">{route.duration}</span>
+                          </div>
+                          <h4 className="mt-3 text-2xl font-semibold">{route.title}</h4>
+                          <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{route.pitch}</p>
+                          <p className="mt-4 text-xs text-muted-foreground">Подойдёт: {route.forWhom}</p>
+                          <div className="mt-5 flex items-end justify-between gap-3 border-t border-border pt-4">
+                            <div>
+                              <p className="text-[10px] font-semibold tracking-wider text-muted-foreground uppercase">Демо-ориентир на участника</p>
+                              <p className="mt-1 text-xl font-semibold">{DEMO_PRICES[route.slug] ?? "по запросу"}</p>
+                            </div>
+                            <Link
+                              to="/marshruty/$slug"
+                              params={{ slug: route.slug }}
+                              className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise"
+                            >
+                              Программа <ArrowUpRight className="h-3.5 w-3.5" />
+                            </Link>
+                          </div>
+                        </article>
+                      ))}
+                    </div>
+                  </section>
+                );
+              })}
             </div>
           </div>
         </section>
 
-        <section className="grid bg-graphite text-graphite-foreground lg:grid-cols-12">
+        <section id="splavy" className="scroll-mt-24 grid bg-graphite text-graphite-foreground lg:grid-cols-12">
           <div className="relative min-h-[300px] lg:col-span-5 lg:min-h-[480px]">
             <Picture name="rafting" alt="Сплав по реке Белой среди скал Южного Урала" sizes="(min-width: 1024px) 42vw, 100vw" className="h-full w-full object-cover" />
           </div>
           <div className="flex flex-col justify-center px-4 py-12 sm:px-10 lg:col-span-7 lg:px-16">
-            <p className="editorial-eyebrow text-sand">Водные путешествия · май — август</p>
-            <h2 className="mt-3 text-4xl font-semibold sm:text-5xl">Урал с воды</h2>
+            <p className="editorial-eyebrow text-sand">Реки · май — август</p>
+            <h2 className="mt-3 text-4xl font-semibold sm:text-5xl">Сплавы</h2>
             <p className="mt-5 max-w-2xl text-sm leading-relaxed text-graphite-foreground/85">
-              Сплав по Белой — от спокойных семейных участков до многодневного маршрута.
-              Водную часть проводит партнёр-организатор, а мы помогаем собрать путешествие,
-              логистику и наземную программу.
+              Сплавы по Белой и другим рекам Южного Урала — от спокойных семейных участков до многодневных водных маршрутов. Водный этап можно соединить с наземной программой, трансфером и размещением.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-5">
               <p><span className="block text-[10px] tracking-wider text-sand uppercase">Демо-ориентир</span><strong className="mt-1 block text-2xl">от 8 900 ₽</strong><span className="text-xs text-graphite-foreground/70">за участника · 1–2 дня</span></p>
               <Link to="/programmy" className="inline-flex items-center gap-2 border border-sand/60 px-5 py-3 text-sm font-medium hover:bg-sand/10">
-                Варианты программ <ArrowUpRight className="h-4 w-4" />
+                Программы для людей <ArrowUpRight className="h-4 w-4" />
               </Link>
             </div>
           </div>
@@ -194,19 +246,18 @@ function TravelCatalogPage() {
             <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
               <div>
                 <p className="editorial-eyebrow text-turquoise">Путешествия на несколько дней</p>
-                <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">Остаться в горах подольше</h2>
+                <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">Многодневные горные путешествия</h2>
               </div>
               <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
-                Готовые сценарии для тех, кто приезжает на Южный Урал не на один выходной.
+                Готовые маршруты для тех, кто приезжает на Южный Урал не на один выходной.
                 Трансфер, размещение и питание можно собрать в единый пакет.
               </p>
             </div>
-            <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
               {[
                 { title: "Первые горы Урала", duration: "2 дня", price: "от 12 900 ₽", description: "Белорецк как база, лесные тропы, кварцитовые останцы и Каменная река. Подойдёт для первого путешествия с ночёвкой." },
-                { title: "Скалы и река", duration: "2 дня", price: "от 18 900 ₽", description: "Синие скалы и Арская скала с обзором долины, затем сплав по Белой с партнёром." },
                 { title: "Большой Урал", duration: "3 дня", price: "от 27 900 ₽", description: "Ялангас, Инзерские Зубчатки и Айгир — три разных характера Южного Урала." },
-                { title: "Горная неделя", duration: "7 дней", price: "от 54 900 ₽", description: "Радиальные выходы из Белорецка или водная экспедиция по историческому маршруту № 59." },
+                { title: "Горная неделя", duration: "7 дней", price: "от 54 900 ₽", description: "Неделя радиальных выходов из Белорецка: Малиновая, Каменная река, Ялангас, Инзерские Зубчатки и Айгир." },
               ].map((trip) => (
                 <article key={trip.title} className="flex flex-col border border-border bg-card p-6">
                   <p className="text-xs font-semibold tracking-wider text-turquoise uppercase">{trip.duration}</p>
@@ -234,7 +285,7 @@ function TravelCatalogPage() {
                 Зимние маршруты <ArrowUpRight className="h-4 w-4" />
               </Link>
               <Link to="/programmy" className="inline-flex items-center gap-2 bg-primary px-5 py-3 text-sm font-medium text-primary-foreground hover:bg-turquoise">
-                Все программы <ArrowUpRight className="h-4 w-4" />
+                Программы для людей <ArrowUpRight className="h-4 w-4" />
               </Link>
             </div>
           </div>
