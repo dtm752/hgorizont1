@@ -150,7 +150,7 @@ describe("brand assets", () => {
     expect(generator).toContain('const SRC = path.join(root, "design", "logo-master.png")');
     expect(generator).toContain("logo-approved.png");
     expect(generator).toContain("logo-mark.png");
-    expect(generator).toContain("logo-mono.webp");
+    expect(generator).toContain('writeResponsiveVariants(mono, "logo-mono", meta)');
     expect(generator).not.toContain("logo-full.svg");
   });
 
