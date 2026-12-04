@@ -13,7 +13,7 @@ import { TrustSection } from "@/components/TrustSection";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Хрустальный Горизонт — маршруты Южного Урала с гидом" },
+      { title: "Хрустальный Горизонт — путешествия по Южному Уралу" },
       {
         name: "description",
         content:
@@ -69,31 +69,17 @@ function HomePage() {
               Белорецк · Южный Урал
             </p>
             <h1 className="mt-3 max-w-4xl text-5xl leading-[0.98] font-semibold tracking-tight sm:text-7xl lg:text-[5.25rem]">
-              Южный Урал —{" "}
-              <span className="italic text-sand">с теми, кто знает его изнутри.</span>
+              Открывай Южный Урал.{" "}
+              <span className="italic text-sand">Открывай больше.</span>
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-graphite-foreground/92 sm:text-lg">
-              Пешие маршруты ведёт лично Андрей Иванюта — лицензированный инструктор-проводник.
-              Около 30 лет в горах. Сплавы проводим с профильным водным партнёром.
-              Сложность, темп и план выезда подбираем под людей и реальные условия.
+              Ялангас на рассвете, скалы Айгира, тихие плёсы Белой. Открываем Южный Урал
+              пешком и с воды — с уважением к горам и вниманием к каждому участнику.
+              Пешие маршруты ведёт лично Андрей Иванюта, лицензированный инструктор-проводник;
+              сплавы проводим с профильным водным партнёром.
             </p>
 
-            <div className="mt-7 grid max-w-4xl gap-4 border-y border-graphite-foreground/25 py-5 sm:grid-cols-3 sm:gap-6">
-              <div>
-                <p className="text-lg font-semibold tracking-tight text-sand">≈ 30 лет</p>
-                <p className="mt-1 text-xs leading-snug text-graphite-foreground/85">личного опыта в горах</p>
-              </div>
-              <div>
-                <p className="text-lg font-semibold tracking-tight text-sand">Лицензия</p>
-                <p className="mt-1 text-xs leading-snug text-graphite-foreground/85">инструктора-проводника</p>
-              </div>
-              <div>
-                <p className="text-lg font-semibold tracking-tight text-sand">Внимание к группе</p>
-                <p className="mt-1 text-xs leading-snug text-graphite-foreground/85">темп и сложность — под людей</p>
-              </div>
-            </div>
-
-            <div className="mt-7 flex flex-wrap items-center gap-4 sm:gap-6">
+            <div className="mt-8 flex flex-wrap items-center gap-4 sm:gap-6">
               <a
                 href="#routes"
                 className="inline-flex items-center gap-3 bg-turquoise px-6 py-3.5 text-sm font-medium tracking-wide text-accent-foreground transition-colors hover:bg-turquoise/90"
@@ -109,6 +95,17 @@ function HomePage() {
               </a>
             </div>
 
+            <div className="mt-8 flex flex-col gap-2 border-t border-graphite-foreground/25 pt-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8 sm:gap-y-2">
+              <p className="text-xs leading-snug text-graphite-foreground/85">
+                <span className="font-semibold text-sand">≈ 30 лет</span> в горах
+              </p>
+              <p className="text-xs leading-snug text-graphite-foreground/85">
+                <span className="font-semibold text-sand">Лицензия</span> инструктора-проводника
+              </p>
+              <p className="text-xs leading-snug text-graphite-foreground/85">
+                <span className="font-semibold text-sand">Сплавы</span> с профильным водным партнёром
+              </p>
+            </div>
           </div>
           <div
             className="pointer-events-none absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-turquoise via-sand to-transparent opacity-80"
