@@ -36,12 +36,15 @@ async function renderAt(path: string) {
 }
 
 describe("rendered navigation", () => {
-  it("shows Russian menu labels, not translation keys", async () => {
+  it("shows expanded Russian menu labels, not translation keys", async () => {
     const links = await renderAt("/");
 
     expect(links.some((label) => label.includes("Маршруты") && label.includes("Горы") && label.includes("Реки"))).toBe(true);
     expect(links.some((label) => label.includes("Люди") && label.includes("Семейные и корпоративные программы"))).toBe(true);
     expect(links.some((label) => label.includes("Команда") && label.includes("Гиды и партнёры"))).toBe(true);
+    expect(links.some((label) => label.includes("header.nav."))).toBe(false);
+    expect(links).not.toContain("footer.ctaRu");
+  });
 
   it("shows the full brand lockup and concrete reasons to choose the team in the hero", async () => {
     await renderAt("/");
@@ -57,9 +60,6 @@ describe("rendered navigation", () => {
     expect(screen.getByText(/лицензированный инструктор-проводник/i)).toBeTruthy();
     expect(screen.getByText(/профильным водным партнёром/i)).toBeTruthy();
     expect(screen.getByText("≈ 30 лет")).toBeTruthy();
-  });
-    expect(links.some((label) => label.includes("header.nav."))).toBe(false);
-    expect(links).not.toContain("footer.ctaRu");
   });
 
   it("places winter routes under mountain routes, not the people-programs teaser", async () => {
