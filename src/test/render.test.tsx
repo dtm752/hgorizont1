@@ -157,6 +157,23 @@ describe("rendered navigation", () => {
     expect(screen.getAllByText("Обсудить программу").length).toBeGreaterThan(0);
   });
 
+  it("links the parent-teen program to a complete detail page", async () => {
+    const links = await renderAt("/programmy");
+    expect(links.some((label) => label.includes("Подробнее о программе"))).toBe(true);
+    expect(document.querySelector('a[href="/podrostki"]')?.textContent).toMatch(/Подробнее о программе/i);
+
+    await renderAt("/podrostki");
+    expect(
+      screen.getByRole("heading", {
+        level: 1,
+        name: /Родители и подростки: общий маршрут/i,
+      }),
+    ).toBeTruthy();
+    expect(screen.getByText(/от 9 900 ₽ \/ участник/)).toBeTruthy();
+    expect(screen.getByText(/Это не терапевтическая группа/i)).toBeTruthy();
+    expect(screen.queryByText(/набор не открыт/i)).toBeNull();
+  });
+
   it("separates corporate and family products and includes the psychologist in team-building", async () => {
     await renderAt("/programmy");
 
