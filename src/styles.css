@@ -456,26 +456,26 @@
   .home-hero__tagline {
     display: table;
     position: relative;
-    margin: 0 0 1.4rem;
-    padding: 0 0 .85rem;
-    color: var(--sand);
-    font-family: var(--font-display);
-    font-size: clamp(1.85rem, 3.2vw, 2.8rem);
-    font-weight: 700;
-    line-height: .98;
-    letter-spacing: .105em;
-    text-transform: uppercase;
-    text-shadow: 0 3px 24px oklch(0.08 0.025 195 / .42);
+    margin: 0 0 1.35rem;
+    padding: 0 0 .72rem;
+    color: oklch(0.93 0.012 105);
+    font-family: "Manrope", "Golos Text", system-ui, sans-serif;
+    font-size: clamp(1.8rem, 3vw, 2.55rem);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -.035em;
+    text-transform: none;
+    text-shadow: 0 2px 18px oklch(0.08 0.025 195 / .32);
   }
   .home-hero__tagline::after {
     position: absolute;
     bottom: 0;
     left: 0;
-    width: clamp(4.5rem, 9vw, 7rem);
+    width: clamp(4rem, 7vw, 5.5rem);
     height: 2px;
     content: "";
-    background: linear-gradient(90deg, var(--turquoise-soft), var(--sand));
-    box-shadow: 0 0 16px oklch(0.82 0.05 190 / .32);
+    background: oklch(0.72 0.09 185);
+    box-shadow: 0 0 14px oklch(0.72 0.09 185 / .24);
   }
   .home-hero__eyebrow {
     display: inline-flex;
