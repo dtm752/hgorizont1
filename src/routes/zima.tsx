@@ -95,7 +95,7 @@ function WinterPage() {
       <main className="flex-1">
         <section className="border-b border-border bg-stone-surface py-16 sm:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-8">
-            <p className="editorial-eyebrow text-turquoise">Круглый год</p>
+            <p className="editorial-eyebrow text-turquoise">Маршруты · зимний сезон</p>
             <h1 className="mt-3 max-w-3xl text-4xl leading-[1.05] font-semibold sm:text-6xl">
               Зимние выходы:{" "}
               <span className="italic text-turquoise">тот же Урал, другая тишина</span>
