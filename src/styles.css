@@ -895,6 +895,59 @@
     box-shadow: 0 18px 42px oklch(0.16 0.035 196 / .18);
   }
 
+
+  .guide-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at 88% 14%, oklch(0.76 0.045 185 / .24), transparent 34%),
+      var(--mineral-paper);
+  }
+  .guide-portrait-frame {
+    position: relative;
+    isolation: isolate;
+    border-color: color-mix(in oklch, var(--border) 75%, var(--sand));
+    box-shadow: 14px 14px 0 color-mix(in oklch, var(--sand) 28%, transparent);
+  }
+  .guide-portrait-frame::after {
+    position: absolute;
+    top: -1px;
+    right: -1px;
+    width: 64px;
+    height: 64px;
+    content: "";
+    pointer-events: none;
+    background: linear-gradient(135deg, transparent 49%, var(--turquoise-soft) 50% 51%, transparent 52%);
+  }
+  .program-detail-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at 90% 4%, oklch(0.56 0.065 190 / .2), transparent 35%),
+      var(--graphite);
+  }
+  .program-detail-hero::after {
+    position: absolute;
+    z-index: -1;
+    top: -17%;
+    right: -4rem;
+    width: min(48vw, 600px);
+    height: 130%;
+    content: "";
+    opacity: .3;
+    border: 1px solid oklch(0.9 0.025 185 / .28);
+    clip-path: polygon(50% 0, 100% 18%, 86% 82%, 50% 100%, 14% 82%, 0 18%);
+    background:
+      linear-gradient(32deg, transparent 49.8%, oklch(0.9 0.025 185 / .18) 50%, transparent 50.2%),
+      linear-gradient(148deg, transparent 49.8%, oklch(0.9 0.025 185 / .14) 50%, transparent 50.2%);
+  }
+  .program-detail-hero__inner {
+    position: relative;
+    z-index: 1;
+  }
+
   .mineral-contact {
     position: relative;
     isolation: isolate;
