@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 
 interface Program {
   slug: string;
-  group: "people" | "special";
+  group: "corporate" | "family" | "special";
   eyebrow: string;
   title: string;
   lead: string;
@@ -39,7 +39,7 @@ const PROGRAMS: Program[] = [
   },
   {
     slug: "solnechnaya-dolina",
-    group: "people",
+    group: "family",
     eyebrow: "Семейные путешествия",
     title: "Солнечная Долина",
     lead: "Не каждая поездка должна проверять на прочность. Иногда нужно уехать туда, где небо шире, и провести день в неспешном движении по холмам.",
@@ -57,7 +57,7 @@ const PROGRAMS: Program[] = [
   },
   {
     slug: "teambuilding",
-    group: "people",
+    group: "corporate",
     eyebrow: "Корпоративные программы · тимбилдинг",
     title: "«Горизонт команды»",
     lead: "Командный выезд, в котором природный маршрут становится общей задачей: ориентирование, распределение ролей, совместные решения и работа с психологом. Программа помогает команде лучше понять свои способы взаимодействия и найти опоры для совместной работы.",
@@ -75,7 +75,7 @@ const PROGRAMS: Program[] = [
   },
   {
     slug: "social",
-    group: "people",
+    group: "family",
     eyebrow: "Семейные и детские программы",
     title: "Походы для детей",
     lead: "Для ребёнка из Белорецка гора в тридцати километрах от дома может быть дальше, чем для туриста из Москвы. Мы возим детей туда, куда их обычно не возят.",
@@ -197,11 +197,18 @@ function ProgramsPage() {
 
         {[
           {
-            id: "people",
-            eyebrow: "Люди",
-            title: "Для команд и семей",
-            description: "Программы, в которых совместное путешествие становится опытом общения, доверия и развития.",
-            items: PROGRAMS.filter((program) => program.group === "people"),
+            id: "corporate-programs",
+            eyebrow: "Люди · команды",
+            title: "Корпоративные программы",
+            description: "Командные выезды и тимбилдинг с участием психолога: общие задачи на маршруте помогают работать с доверием, коммуникацией и совместными решениями.",
+            items: PROGRAMS.filter((program) => program.group === "corporate"),
+          },
+          {
+            id: "family-programs",
+            eyebrow: "Люди · семьи",
+            title: "Семейные путешествия",
+            description: "Совместные поездки, походы для детей и подростков, новые впечатления и опыт, который объединяет семью.",
+            items: PROGRAMS.filter((program) => program.group === "family"),
           },
           {
             id: "special-programs",
