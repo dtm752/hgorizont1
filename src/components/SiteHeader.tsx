@@ -38,7 +38,7 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
     {
       to: "/marshruty",
       label: isEn ? "Mountains · Rivers" : "Горы · Реки",
-      detail: isEn ? "Routes" : "Маршруты",
+      detail: isEn ? "Routes & rafting" : "Маршруты и сплавы",
     },
     {
       to: "/programmy",
