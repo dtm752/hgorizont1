@@ -177,7 +177,7 @@ describe("brand assets", () => {
           walk(path);
           continue;
         }
-        if (!/\\.tsx?$/.test(name)) continue;
+        if (!/\.tsx?$/.test(name)) continue;
         if (path.endsWith(join("data", "site-data.ts"))) continue;
 
         const text = readFileSync(path, "utf8");
