@@ -234,7 +234,7 @@ function TravelCatalogPage() {
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-5">
               <p><span className="block text-[10px] tracking-wider text-sand uppercase">Демо-ориентир</span><strong className="mt-1 block text-2xl">от 8 900 ₽</strong><span className="text-xs text-graphite-foreground/70">за участника · 1–2 дня</span></p>
-              <Link to="/programmy" hash="people" className="inline-flex items-center gap-2 border border-sand/60 px-5 py-3 text-sm font-medium hover:bg-sand/10">
+              <Link to="/programmy" className="inline-flex items-center gap-2 border border-sand/60 px-5 py-3 text-sm font-medium hover:bg-sand/10">
                 Программы для людей <ArrowUpRight className="h-4 w-4" />
               </Link>
             </div>
@@ -284,7 +284,7 @@ function TravelCatalogPage() {
               <Link to="/zima" className="inline-flex items-center gap-2 border border-border px-5 py-3 text-sm font-medium hover:border-primary">
                 Зимние маршруты <ArrowUpRight className="h-4 w-4" />
               </Link>
-              <Link to="/programmy#people" className="inline-flex items-center gap-2 bg-primary px-5 py-3 text-sm font-medium text-primary-foreground hover:bg-turquoise">
+              <Link to="/programmy" className="inline-flex items-center gap-2 bg-primary px-5 py-3 text-sm font-medium text-primary-foreground hover:bg-turquoise">
                 Программы для людей <ArrowUpRight className="h-4 w-4" />
               </Link>
             </div>
