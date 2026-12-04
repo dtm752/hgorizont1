@@ -82,7 +82,7 @@ function GuidePage() {
       <main className="flex-1">
         <section className="guide-hero border-b border-border bg-stone-surface py-16 sm:py-20">
           <div className="catalog-hero__inner mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-8 lg:grid-cols-12">
-            <div className="lg:col-span-5">
+            <div className="guide-portrait-shell lg:col-span-5">
               <img
                 src={ASSETS.guideAndrey}
                 alt="Андрей Иванюта на горном маршруте Южного Урала"
