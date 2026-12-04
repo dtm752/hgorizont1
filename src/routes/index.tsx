@@ -66,7 +66,7 @@ function HomePage() {
           <div className="home-hero__facets" aria-hidden="true" />
 
           <div className="home-hero__content relative z-10 mx-auto w-full max-w-7xl px-4 py-14 sm:px-8 sm:py-20">
-            <p className="home-hero__tagline mb-3 font-display text-xl font-medium tracking-wide text-sand sm:text-2xl">
+            <p className="home-hero__tagline">
               Горы. Реки. Люди.
             </p>
             <p className="home-hero__eyebrow editorial-eyebrow text-turquoise-soft">
