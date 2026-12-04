@@ -133,7 +133,7 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
                 key={item.hash}
                 to={homePath}
                 hash={item.hash}
-                aria-current={active ? "location" : undefined}
+                aria-current={active ? "location" : "false"}
                 className={`${desktopNavClass} ${activeClass}`}
               >
                 {content}
@@ -262,7 +262,7 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
                   to={homePath}
                   hash={item.hash}
                   onClick={() => setOpen(false)}
-                  aria-current={active ? "location" : undefined}
+                  aria-current={active ? "location" : "false"}
                   className={`${mobileNavClass} ${activeClass}`}
                 >
                   {content}
