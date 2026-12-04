@@ -246,7 +246,7 @@ function HomePage() {
             />
           </div>
           <div className="river-feature__copy flex flex-col justify-center px-4 py-14 sm:px-10 lg:col-span-6 lg:px-16">
-            <p className="editorial-eyebrow text-sand">
+            <p className="river-feature__kicker editorial-eyebrow text-sand">
               Река Белая · летний сезон (май — август)
             </p>
             <h2 className="mt-3 text-4xl leading-[1.04] font-semibold sm:text-6xl">
