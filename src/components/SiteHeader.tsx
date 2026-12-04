@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { LOGO } from "@/data/site-data";
@@ -11,6 +11,7 @@ interface SiteHeaderProps {
 
 export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
   const [open, setOpen] = useState(false);
+  const location = useRouterState({ select: (state) => state.location });
   const isEn = lang === "en";
   const homePath = isEn ? "/en" : "/";
   const { t } = useTranslation();
@@ -51,10 +52,24 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
     },
   ];
 
+  const isNavActive = (item: NavItem) => {
+    if (item.to) {
+      return (
+        location.pathname === item.to ||
+        location.pathname.startsWith(`${item.to}/`)
+      );
+    }
+
+    return (
+      location.pathname === homePath &&
+      (location.hash === item.hash || location.hash === `#${item.hash}`)
+    );
+  };
+
   const desktopNavClass =
-    "group flex min-w-0 flex-1 flex-col items-center justify-center px-2 py-1.5 text-center transition-colors";
+    "group relative flex min-w-0 flex-1 flex-col items-center justify-center border-x border-transparent px-3 py-2.5 text-center transition-all duration-200 hover:border-border/70 hover:bg-card/60 after:absolute after:bottom-0 after:left-1/2 after:h-[3px] after:w-0 after:-translate-x-1/2 after:bg-turquoise after:transition-[width] after:duration-300 hover:after:w-2/3 focus-visible:after:w-2/3";
   const mobileNavClass =
-    "flex flex-col gap-1 py-3 text-foreground transition-colors hover:text-turquoise";
+    "group flex items-center gap-4 border-l-2 border-transparent py-4 pl-3 pr-2 text-foreground transition-colors hover:border-turquoise hover:bg-card/50 hover:text-primary";
 
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-stone-surface/95 backdrop-blur-md">
@@ -81,23 +96,36 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
         </Link>
 
         <nav
-          className="hidden min-w-0 flex-1 items-stretch justify-center gap-2 xl:flex"
+          className="hidden min-w-0 flex-1 items-stretch justify-center gap-1 xl:flex"
           aria-label={isEn ? t("header.primaryNavigation") : t("header.mainNavigation")}
         >
-          {navLinks.map((item) => {
+          {navLinks.map((item, index) => {
+            const active = isNavActive(item);
             const content = (
               <>
-                <span className="text-[13px] font-semibold leading-tight tracking-wide text-foreground group-hover:text-turquoise">
+                <span className="mb-1 font-sans text-[9px] font-semibold leading-none tracking-[0.24em] text-sand transition-colors group-hover:text-turquoise">
+                  0{index + 1}
+                </span>
+                <span className="font-display text-[21px] font-semibold leading-[1.02] tracking-tight text-foreground transition-colors group-hover:text-primary 2xl:text-[23px]">
                   {item.label}
                 </span>
-                <span className="mt-1 min-h-[2.25em] max-w-[190px] text-[10px] italic leading-[1.15] text-muted-foreground group-hover:text-turquoise">
+                <span className="mt-1.5 min-h-[2.15em] max-w-[210px] text-[10px] italic leading-[1.2] text-muted-foreground transition-colors group-hover:text-foreground">
                   {item.detail}
                 </span>
               </>
             );
+            
+            const activeClass = active
+              ? "border-border/70 bg-card/60 after:w-2/3"
+              : "";
 
             return item.to ? (
-              <Link key={item.to} to={item.to} className={desktopNavClass}>
+              <Link
+                key={item.to}
+                to={item.to}
+                aria-current={active ? "page" : undefined}
+                className={`${desktopNavClass} ${activeClass}`}
+              >
                 {content}
               </Link>
             ) : (
@@ -105,7 +133,8 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
                 key={item.hash}
                 to={homePath}
                 hash={item.hash}
-                className={desktopNavClass}
+                aria-current={active ? "location" : undefined}
+                className={`${desktopNavClass} ${activeClass}`}
               >
                 {content}
               </Link>
@@ -187,23 +216,38 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
         <nav
           id="mobile-nav"
           aria-label={isEn ? t("header.mobileNavigation") : t("header.mobileNavigationRu")}
-          className="border-t border-border bg-stone-surface px-4 py-4 xl:hidden"
+          className="border-t border-border bg-stone-surface px-4 py-3 xl:hidden"
         >
           <div className="flex flex-col divide-y divide-border">
-            {navLinks.map((item) => {
+            {navLinks.map((item, index) => {
+              const active = isNavActive(item);
               const content = (
                 <>
-                  <span className="text-sm font-semibold leading-tight">{item.label}</span>
-                  <span className="text-xs italic leading-snug text-muted-foreground">{item.detail}</span>
+                  <span className="w-8 shrink-0 font-display text-2xl leading-none text-sand transition-colors group-hover:text-turquoise">
+                    0{index + 1}
+                  </span>
+                  <span className="flex min-w-0 flex-col gap-1">
+                    <span className="font-display text-xl font-semibold leading-none text-foreground transition-colors group-hover:text-primary">
+                      {item.label}
+                    </span>
+                    <span className="text-xs italic leading-snug text-muted-foreground">
+                      {item.detail}
+                    </span>
+                  </span>
                 </>
               );
+
+              const activeClass = active
+                ? "border-turquoise bg-card/70"
+                : "";
 
               return item.to ? (
                 <Link
                   key={item.to}
                   to={item.to}
                   onClick={() => setOpen(false)}
-                  className={mobileNavClass}
+                  aria-current={active ? "page" : undefined}
+                  className={`${mobileNavClass} ${activeClass}`}
                 >
                   {content}
                 </Link>
@@ -213,7 +257,8 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
                   to={homePath}
                   hash={item.hash}
                   onClick={() => setOpen(false)}
-                  className={mobileNavClass}
+                  aria-current={active ? "location" : undefined}
+                  className={`${mobileNavClass} ${activeClass}`}
                 >
                   {content}
                 </Link>
