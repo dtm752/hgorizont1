@@ -16,6 +16,7 @@ interface Program {
   points: string[];
   included: string;
   note: string;
+  detailPath?: "/podrostki";
 }
 
 const PROGRAMS: Program[] = [
@@ -54,6 +55,26 @@ const PROGRAMS: Program[] = [
     ],
     included: "Сопровождение и организация логистики на месте.",
     note: "В двухдневном варианте к прогулкам добавляются размещение и утренний выход. Уровень размещения и состав пакета выбираются при подборе поездки.",
+  },
+  {
+    slug: "podrostki",
+    detailPath: "/podrostki",
+    group: "family",
+    eyebrow: "Семейная программа · с психологом",
+    title: "Общий маршрут: родители и подростки",
+    lead: "Совместный день на Южном Урале, где прогулка по тропе помогает выйти из привычного сценария разговоров. Гид отвечает за маршрут и безопасность, психолог ведёт упражнения на диалог и внимательное слушание — без давления и обязательных откровений.",
+    forWhom: "Родителям и подросткам, которые хотят провести день вместе и попробовать новый формат общения",
+    format: "1 день · семейная группа",
+    price: "от 9 900 ₽ / участник",
+    points: [
+      "Перед выходом: знакомство, обсуждение ожиданий, нагрузки и правил участия",
+      "На маршруте: прогулка с остановками и простыми заданиями на взаимодействие",
+      "С психологом: упражнения на диалог, слушание и поиск общих решений",
+      "На привале: чай, перекус и время побыть вместе без спешки",
+      "В завершение: добровольный общий круг — каждый делится только тем, чем готов",
+    ],
+    included: "Подготовка сценария, сопровождение инструктора-проводника, работа психолога, упражнения на взаимодействие, чай и лёгкий перекус.",
+    note: "Демо-ориентир. Итоговая стоимость зависит от маршрута, трансфера и состава группы. Это семейная развивающая программа, а не психотерапия; участие подростка добровольное.",
   },
   {
     slug: "teambuilding",
@@ -159,7 +180,9 @@ function ProgramsStructuredData() {
         serviceType: program.eyebrow,
         provider: { "@id": `${SITE_URL}/#organization` },
         areaServed: { "@type": "Place", name: "Южный Урал, Республика Башкортостан" },
-        url: `${SITE_URL}/programmy#${program.slug}`,
+        url: program.detailPath
+          ? `${SITE_URL}${program.detailPath}`
+          : `${SITE_URL}/programmy#${program.slug}`,
       },
     })),
   };
@@ -282,10 +305,10 @@ function ProgramsPage() {
                     </div>
 
                     <Link
-                      to="/booking"
+                      to={program.detailPath ?? "/booking"}
                       className="mt-6 inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise"
                     >
-                      <span>Обсудить программу</span>
+                      <span>{program.detailPath ? "Подробнее о программе" : "Обсудить программу"}</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />
                     </Link>
                   </article>
