@@ -80,6 +80,15 @@ describe("rendered navigation", () => {
     expect(footerLogo?.getAttribute("srcset")).toContain("logo-approved-640.webp 640w");
   });
 
+  it("does not mark the Team anchor as active on a fresh homepage load", async () => {
+    await renderAt("/");
+    const teamLink = screen.getByRole("link", {
+      name: /Команда.*Гиды и партнёры/i,
+    });
+    expect(teamLink.getAttribute("aria-current")).toBeNull();
+    expect(teamLink.className).not.toContain("bg-card/60");
+  });
+
   it("shows expanded Russian menu labels, not translation keys", async () => {
     const links = await renderAt("/");
 

@@ -67,7 +67,7 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
   };
 
   const desktopNavClass =
-    "site-header__nav-item group relative flex min-w-0 flex-1 flex-col items-center justify-center border-x border-transparent px-3 py-2.5 text-center transition-all duration-200 hover:border-border/70 hover:bg-card/60 after:absolute after:bottom-0 after:left-1/2 after:h-[3px] after:w-0 after:-translate-x-1/2 after:bg-turquoise after:transition-[width] after:duration-300 hover:after:w-2/3 focus-visible:after:w-2/3";
+    "site-header__nav-item group relative flex min-w-0 flex-1 flex-col items-center justify-center border-x border-transparent px-3 py-2.5 text-center transition-colors duration-200 after:absolute after:bottom-0 after:left-1/2 after:h-[3px] after:w-0 after:-translate-x-1/2 after:bg-turquoise after:transition-[width] after:duration-300";
   const mobileNavClass =
     "site-header__mobile-item group flex items-center gap-4 border-l-2 border-transparent py-4 pl-3 pr-2 text-foreground transition-colors hover:border-turquoise hover:bg-card/50 hover:text-primary";
 
@@ -103,13 +103,13 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
             const active = isNavActive(item);
             const content = (
               <>
-                <span className="mb-1 font-sans text-[9px] font-semibold leading-none tracking-[0.24em] text-sand transition-colors group-hover:text-turquoise">
+                <span className="mb-1 font-sans text-[9px] font-semibold leading-none tracking-[0.24em] text-sand">
                   0{index + 1}
                 </span>
-                <span className="font-display text-[21px] font-semibold leading-[1.02] tracking-tight text-foreground transition-colors group-hover:text-primary 2xl:text-[23px]">
+                <span className="font-display text-[21px] font-semibold leading-[1.02] tracking-tight text-foreground 2xl:text-[23px]">
                   {item.label}
                 </span>
-                <span className="mt-1.5 min-h-[2.15em] max-w-[210px] text-[10px] italic leading-[1.2] text-muted-foreground transition-colors group-hover:text-foreground">
+                <span className="mt-1.5 min-h-[2.15em] max-w-[210px] text-[10px] italic leading-[1.2] text-muted-foreground">
                   {item.detail}
                 </span>
               </>
@@ -133,7 +133,8 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
                 key={item.hash}
                 to={homePath}
                 hash={item.hash}
-                aria-current={active ? "location" : undefined}
+                activeOptions={{ exact: true, includeHash: true }}
+                  aria-current={active ? "location" : undefined}
                 className={`${desktopNavClass} ${activeClass}`}
               >
                 {content}
@@ -204,11 +205,16 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
           <p className="font-display text-[15px] leading-snug tracking-normal text-graphite-foreground text-balance sm:text-base">
             {t("common.headerQuote")}
           </p>
-          <span className="hidden shrink-0 text-[10px] font-medium tracking-[0.2em] text-sand uppercase lg:inline">
-            {isEn
-              ? t("common.locationEn")
-              : t("common.locationRu")}
-          </span>
+          <div className="flex shrink-0 flex-col items-end gap-0.5 text-right">
+            <span className="font-display text-[13px] font-medium tracking-wide text-sand sm:text-sm">
+              {isEn ? "Mountains. Rivers. People." : "Горы. Реки. Люди."}
+            </span>
+            <span className="hidden text-[10px] font-medium tracking-[0.16em] text-graphite-foreground/65 uppercase lg:inline">
+              {isEn
+                ? t("common.locationEn")
+                : t("common.locationRu")}
+            </span>
+          </div>
         </div>
       </div>
 
@@ -257,6 +263,7 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
                   to={homePath}
                   hash={item.hash}
                   onClick={() => setOpen(false)}
+                  activeOptions={{ exact: true, includeHash: true }}
                   aria-current={active ? "location" : undefined}
                   className={`${mobileNavClass} ${activeClass}`}
                 >
