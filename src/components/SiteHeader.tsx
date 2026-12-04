@@ -52,7 +52,7 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
   ];
 
   const desktopNavClass =
-    "group flex min-w-0 flex-col items-start py-1.5 transition-colors";
+    "group flex min-w-0 flex-1 flex-col items-center justify-center px-2 py-1.5 text-center transition-colors";
   const mobileNavClass =
     "flex flex-col gap-1 py-3 text-foreground transition-colors hover:text-turquoise";
 
@@ -81,7 +81,7 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
         </Link>
 
         <nav
-          className="hidden min-w-0 items-center gap-4 xl:flex"
+          className="hidden min-w-0 flex-1 items-stretch justify-center gap-2 xl:flex"
           aria-label={isEn ? t("header.primaryNavigation") : t("header.mainNavigation")}
         >
           {navLinks.map((item) => {
@@ -90,7 +90,7 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
                 <span className="text-[13px] font-semibold leading-tight tracking-wide text-foreground group-hover:text-turquoise">
                   {item.label}
                 </span>
-                <span className="mt-1 max-w-[190px] text-[10px] leading-[1.25] text-muted-foreground group-hover:text-turquoise">
+                <span className="mt-1 min-h-[2.25em] max-w-[190px] text-[10px] italic leading-[1.15] text-muted-foreground group-hover:text-turquoise">
                   {item.detail}
                 </span>
               </>
@@ -194,7 +194,7 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
               const content = (
                 <>
                   <span className="text-sm font-semibold leading-tight">{item.label}</span>
-                  <span className="text-xs leading-snug text-muted-foreground">{item.detail}</span>
+                  <span className="text-xs italic leading-snug text-muted-foreground">{item.detail}</span>
                 </>
               );
 
