@@ -103,13 +103,13 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
             const active = isNavActive(item);
             const content = (
               <>
-                <span className="mb-1 font-sans text-[9px] font-semibold leading-none tracking-[0.24em] text-sand transition-colors group-hover:text-turquoise">
+                <span className="mb-1 font-sans text-[9px] font-semibold leading-none tracking-[0.24em] text-sand">
                   0{index + 1}
                 </span>
-                <span className="font-display text-[21px] font-semibold leading-[1.02] tracking-tight text-foreground transition-colors group-hover:text-primary 2xl:text-[23px]">
+                <span className="font-display text-[21px] font-semibold leading-[1.02] tracking-tight text-foreground 2xl:text-[23px]">
                   {item.label}
                 </span>
-                <span className="mt-1.5 min-h-[2.15em] max-w-[210px] text-[10px] italic leading-[1.2] text-muted-foreground transition-colors group-hover:text-foreground">
+                <span className="mt-1.5 min-h-[2.15em] max-w-[210px] text-[10px] italic leading-[1.2] text-muted-foreground">
                   {item.detail}
                 </span>
               </>
