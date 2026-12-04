@@ -40,6 +40,7 @@ describe("rendered navigation", () => {
   it("uses the South Ural mineral visual system on the homepage", async () => {
     await renderAt("/");
     expect(document.querySelector(".home-hero__facets")).toBeTruthy();
+    expect(screen.getByText("Горы. Реки. Люди.").closest(".home-hero__content")).toBeTruthy();
     expect(document.querySelector(".crystal-intro")).toBeTruthy();
     expect(document.querySelectorAll(".mineral-route-card").length).toBe(3);
     expect(document.querySelector(".river-feature")).toBeTruthy();

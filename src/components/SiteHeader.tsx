@@ -205,16 +205,11 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
           <p className="font-display text-[15px] leading-snug tracking-normal text-graphite-foreground text-balance sm:text-base">
             {t("common.headerQuote")}
           </p>
-          <div className="flex shrink-0 flex-col items-end gap-0.5 text-right">
-            <span className="font-display text-[13px] font-medium tracking-wide text-sand sm:text-sm">
-              {isEn ? "Mountains. Rivers. People." : "Горы. Реки. Люди."}
-            </span>
-            <span className="hidden text-[10px] font-medium tracking-[0.16em] text-graphite-foreground/65 uppercase lg:inline">
-              {isEn
-                ? t("common.locationEn")
-                : t("common.locationRu")}
-            </span>
-          </div>
+          <span className="hidden shrink-0 text-[10px] font-medium tracking-[0.2em] text-sand uppercase lg:inline">
+            {isEn
+              ? t("common.locationEn")
+              : t("common.locationRu")}
+          </span>
         </div>
       </div>
 
