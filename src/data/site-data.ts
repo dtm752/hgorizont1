@@ -62,8 +62,8 @@ export const OG_IMAGE = `${SITE_URL}/assets/og-image.jpg`;
 export const LOGO = {
   /** Compact, wordmark-first SVG for the sticky site header. */
   header: `${BASE}assets/logo-header.svg`,
-  headerWidth: 1500,
-  headerHeight: 280,
+  headerWidth: 1200,
+  headerHeight: 220,
   /** Full landscape lockup for the footer, structured data and large applications. */
   full: `${BASE}assets/logo-full.svg`,
   fullWidth: 1460,
