@@ -198,12 +198,12 @@ function TravelCatalogPage() {
                   <section key={group.id} id={group.id} className="scroll-mt-24">
                     <div className="mb-6">
                       <p className="editorial-eyebrow text-turquoise">{group.category}</p>
-                      <h3 className="mt-2 text-2xl font-semibold sm:text-3xl">{group.title}</h3>
+                      <h3 className="catalog-section-heading mt-2 text-2xl font-semibold sm:text-3xl">{group.title}</h3>
                       <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">{group.description}</p>
                     </div>
                     <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
                       {routes.map((route) => (
-                        <article key={route.slug} id={route.slug} className="flex scroll-mt-24 flex-col border border-border bg-card p-6">
+                        <article key={route.slug} id={route.slug} className="catalog-route-card flex scroll-mt-24 flex-col border border-border bg-card p-6">
                           <div className="flex items-center justify-between gap-3">
                             <span className="text-[10px] font-semibold tracking-[0.14em] text-turquoise uppercase">{route.level}</span>
                             <span className="shrink-0 text-xs text-muted-foreground">{route.duration}</span>
