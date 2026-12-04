@@ -54,12 +54,13 @@ describe("rendered navigation", () => {
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: /Южный Урал — с теми, кто знает его изнутри/i,
+        name: /Открывай Южный Урал\. Открывай больше\./i,
       }),
     ).toBeTruthy();
     expect(screen.getAllByText(/лицензированный инструктор-проводник/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/профильным водным партнёром/i).length).toBeGreaterThan(0);
-    expect(screen.getByText("≈ 30 лет")).toBeTruthy();
+    expect(screen.getByText(/≈ 30 лет/)).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 1, name: /Открывай Южный Урал\. Открывай больше\./i })).toBeTruthy();
   });
 
   it("places winter routes under mountain routes, not the people-programs teaser", async () => {
