@@ -330,7 +330,6 @@ function HomePage() {
             <div className="flex shrink-0 flex-col gap-3">
               <Link
                 to="/programmy"
-                hash="people"
                 className="inline-flex items-center justify-center gap-2 border border-primary bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground transition-colors hover:border-turquoise hover:bg-turquoise"
               >
                 <span>Все программы</span>
