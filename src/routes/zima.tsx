@@ -93,8 +93,8 @@ function WinterPage() {
       <SiteHeader lang="ru" />
 
       <main className="flex-1">
-        <section className="border-b border-border bg-stone-surface py-16 sm:py-20">
-          <div className="mx-auto max-w-7xl px-4 sm:px-8">
+        <section className="catalog-hero border-b border-border bg-stone-surface py-16 sm:py-20">
+          <div className="catalog-hero__inner mx-auto max-w-7xl px-4 sm:px-8">
             <p className="editorial-eyebrow text-turquoise">Маршруты · зимний сезон</p>
             <h1 className="mt-3 max-w-3xl text-4xl leading-[1.05] font-semibold sm:text-6xl">
               Зимние выходы:{" "}
