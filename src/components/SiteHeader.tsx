@@ -19,15 +19,17 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
     syncLanguage(lang);
   }, [lang]);
 
-  type NavItem =
-    | { label: string; hash: string; to?: undefined; accent?: boolean }
-    | { label: string; to: "/napravleniya" | "/programmy"; hash?: undefined; accent?: boolean };
+  type NavItem = {
+    label: string;
+    to?: "/marshruty" | "/programmy";
+    hash?: string;
+    accent?: boolean;
+  };
 
   const navLinks: NavItem[] = [
-    { hash: "routes", label: t("header.nav.routes") },
-    { hash: "formats", label: isEn ? "Formats" : "Форматы" },
-    { to: "/programmy", label: isEn ? "Programs" : "Программы" },
-    { hash: "guide", label: t("header.nav.guide") },
+    { to: "/marshruty", label: isEn ? "Travel" : "Путешествия" },
+    { to: "/programmy", hash: "people", label: isEn ? "People" : "Люди" },
+    { hash: "guide", label: isEn ? "Our team" : "Команда" },
   ];
 
   const navItemClass = (accent?: boolean) =>
@@ -70,6 +72,7 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
               <Link
                 key={item.to}
                 to={item.to}
+                hash={item.hash}
                 className={navItemClass(item.accent)}
               >
                 {item.label}
@@ -169,6 +172,7 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
                 <Link
                   key={item.to}
                   to={item.to}
+                  hash={item.hash}
                   onClick={() => setOpen(false)}
                   className={`py-3 text-sm font-medium transition-colors ${
                     item.accent
