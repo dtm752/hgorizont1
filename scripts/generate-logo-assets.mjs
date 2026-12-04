@@ -1,62 +1,96 @@
 /**
- * Готовит производные версии логотипа из выбранного исходника.
+ * Export crisp web and production variants from the APPROVED original logo.
  *
- * Запуск: node scripts/generate-logo-assets.mjs
+ * Master: design/logo-master.png (1405×505). Keep this artwork as the source
+ * of truth. Do not redraw, simplify, trace or replace its mountain, tors,
+ * crystalline facets, river, wordmark or lettering.
  *
- * Исходник — design/logo-master.png (1405×505, прозрачный фон). Это вариант
- * «01_original_main_logo»: прозрачный фон, чистые края, палитра ближе к
- * токенам сайта (--turquoise 198°, --sand 86°), без оливкового оттенка
- * и без JPEG-артефактов второго варианта.
- *
- * SVG-файлы logo-header.svg и logo-full.svg — основные векторные версии сайта.
- * Скрипт оставляет совместимые WebP-копии прежнего мастер-файла для старых
- * интеграций, но формирует og-image.jpg из нового logo-full.svg, чтобы превью
- * в мессенджерах и соцсетях соответствовало активному фирменному знаку.
+ * Run automatically as part of `npm run build`.
  */
 import sharp from "sharp";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
-import { readFile } from "node:fs/promises";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const assets = path.join(root, "public", "assets");
 const SRC = path.join(root, "design", "logo-master.png");
 
-/** Высота лок-апа без подписи: подпись начинается с y≈446, поэтому режем по 442. */
-const HEADER_HEIGHT = 442;
+const HEADER_HEIGHT = 442; // Original illustration + wordmark; excludes tagline.
+const MARK_HEIGHT = 330; // Original landscape illustration only.
+const OUTPUT_WIDTHS = [640, 1280];
 
-const webp = { quality: 92, alphaQuality: 100, effort: 6 };
-const sharpen = { sigma: 0.7 };
+const webpOptions = {
+  quality: 96,
+  alphaQuality: 100,
+  effort: 6,
+  smartSubsample: true,
+};
+const screenSharpen = { sigma: 0.45 };
+
+async function writeResponsiveVariants(makeImage, name, meta) {
+  await makeImage()
+    .sharpen(screenSharpen)
+    .webp(webpOptions)
+    .toFile(path.join(assets, `${name}.webp`));
+
+  for (const width of OUTPUT_WIDTHS) {
+    await makeImage()
+      .resize({ width, kernel: "lanczos3", withoutEnlargement: true })
+      .sharpen(screenSharpen)
+      .webp(webpOptions)
+      .toFile(path.join(assets, `${name}-${width}.webp`));
+  }
+
+  console.log(`${name}.webp generated from original at ${meta.width}px source width`);
+}
 
 async function main() {
   const meta = await sharp(SRC).metadata();
-  console.log(`source: ${meta.width}x${meta.height} (alpha: ${meta.hasAlpha})`);
+  console.log(`Original logo master: ${meta.width}×${meta.height}, alpha: ${meta.hasAlpha}`);
 
-  if (HEADER_HEIGHT >= meta.height) {
-    throw new Error("HEADER_HEIGHT должен быть меньше высоты исходника");
+  if (!meta.width || !meta.height || meta.width < 1000) {
+    throw new Error("The original logo master is missing or unexpectedly small");
+  }
+  if (HEADER_HEIGHT >= meta.height || MARK_HEIGHT >= meta.height) {
+    throw new Error("Logo crop settings exceed the original master dimensions");
   }
 
-  const full = (width) =>
-    sharp(SRC).resize({ width, kernel: "lanczos3" }).sharpen(sharpen).webp(webp);
+  // Lossless production masters. No sharpening or artistic changes.
+  await sharp(SRC).png({ compressionLevel: 9 }).toFile(path.join(assets, "logo-approved.png"));
+  await sharp(SRC)
+    .extract({ left: 0, top: 0, width: meta.width, height: HEADER_HEIGHT })
+    .png({ compressionLevel: 9 })
+    .toFile(path.join(assets, "logo-header.png"));
+  await sharp(SRC)
+    .extract({ left: 0, top: 0, width: meta.width, height: MARK_HEIGHT })
+    .png({ compressionLevel: 9 })
+    .toFile(path.join(assets, "logo-mark.png"));
 
-  const header = (width) =>
-    sharp(SRC)
-      .extract({ left: 0, top: 0, width: meta.width, height: HEADER_HEIGHT })
-      .resize({ width, kernel: "lanczos3" })
-      .sharpen(sharpen)
-      .webp(webp);
+  const full = () => sharp(SRC);
+  const header = () =>
+    sharp(SRC).extract({ left: 0, top: 0, width: meta.width, height: HEADER_HEIGHT });
+  const mark = () =>
+    sharp(SRC).extract({ left: 0, top: 0, width: meta.width, height: MARK_HEIGHT });
+  const mono = () => sharp(SRC).greyscale().tint({ r: 24, g: 52, b: 60 });
+  await mono().png({ compressionLevel: 9 }).toFile(path.join(assets, "logo-mono.png"));
 
-  // Полный лок-ап: 1280 — базовая версия, 640 — для Retina в подвале.
-  await full(1280).toFile(path.join(assets, "logo-approved.webp"));
-  await full(1280).toFile(path.join(assets, "logo-approved-1280.webp"));
-  await full(640).toFile(path.join(assets, "logo-approved-640.webp"));
+  await writeResponsiveVariants(full, "logo-approved", meta);
+  await writeResponsiveVariants(header, "logo-header", meta);
+  await writeResponsiveVariants(mark, "logo-mark", meta);
+  await writeResponsiveVariants(mono, "logo-mono", meta);
 
-  // Шапка: без подписи, чтобы название читалось крупнее.
-  await header(1280).toFile(path.join(assets, "logo-header.webp"));
-  await header(1280).toFile(path.join(assets, "logo-header-1280.webp"));
-  await header(640).toFile(path.join(assets, "logo-header-640.webp"));
+  // Favicon: a square crop around the original crystal summit, rock tors and river.
+  // It is cropped from the approved master, never redrawn as a new symbol.
+  const faviconSize = Math.min(MARK_HEIGHT, 340, meta.width);
+  const faviconLeft = Math.max(0, Math.round((meta.width - faviconSize) / 2));
+  await sharp(SRC)
+    .extract({ left: faviconLeft, top: 0, width: faviconSize, height: faviconSize })
+    .resize({ width: 256, height: 256, fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } })
+    .sharpen(screenSharpen)
+    .png({ compressionLevel: 9 })
+    .toFile(path.join(assets, "favicon.png"));
 
-  // Обложка для соцсетей: мягкий фон из палитры сайта + логотип по центру.
+  // Social preview: composite the complete original lockup onto the site's warm paper.
   const background = Buffer.from(
     `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
       <defs>
@@ -69,26 +103,17 @@ async function main() {
       <rect x="0" y="606" width="1200" height="24" fill="#0f8f96"/>
     </svg>`,
   );
-
-  const fullVector = await readFile(path.join(assets, "logo-full.svg"));
-  const logoForCard = await sharp(fullVector, { density: 144 })
-    .resize({ width: 940, fit: "inside" })
+  const logoForCard = await sharp(SRC)
+    .resize({ width: 940, kernel: "lanczos3", withoutEnlargement: true })
     .png()
     .toBuffer();
 
   await sharp(background)
     .composite([{ input: logoForCard, gravity: "center" }])
-    .jpeg({ quality: 88, mozjpeg: true })
+    .jpeg({ quality: 92, mozjpeg: true })
     .toFile(path.join(assets, "og-image.jpg"));
 
-  const width = 1280;
-  console.log(
-    [
-      `logo-approved.webp   ${width}×${Math.round(meta.height * (width / meta.width))}`,
-      `logo-header.webp     ${width}×${Math.round(HEADER_HEIGHT * (width / meta.width))}`,
-      "og-image.jpg         1200×630",
-    ].join("\n"),
-  );
+  console.log("Original-logo exports complete: approved / header / mark / monochrome / favicon / social preview");
 }
 
 main().catch((error) => {

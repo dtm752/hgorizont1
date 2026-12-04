@@ -85,8 +85,10 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
         >
           <img
             src={LOGO.header}
+            srcSet={LOGO.headerSrcSet}
+            sizes="(min-width: 640px) 230px, 170px"
             alt={t("common.logoAlt", "Хрустальный Горизонт. Горы. Реки. Люди.")}
-            className="h-[48px] w-auto max-w-[220px] object-contain object-left sm:h-[68px] sm:max-w-[300px]"
+            className="h-[48px] w-auto max-w-[170px] object-contain object-left sm:h-[70px] sm:max-w-[230px]"
             width={LOGO.headerWidth}
             height={LOGO.headerHeight}
             decoding="async"

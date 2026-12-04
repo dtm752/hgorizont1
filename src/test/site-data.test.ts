@@ -112,43 +112,51 @@ describe("responsive images", () => {
 });
 
 describe("brand assets", () => {
-  it("registers separate responsive SVG logo compositions", () => {
+  it("registers responsive exports of the approved original logo", () => {
     const base = import.meta.env.BASE_URL;
-    expect(LOGO.header).toBe(`${base}assets/logo-header.svg`);
-    expect(LOGO.full).toBe(`${base}assets/logo-full.svg`);
-    expect(LOGO.mark).toBe(`${base}assets/logo-mark.svg`);
-    expect(LOGO.mono).toBe(`${base}assets/logo-mono.svg`);
-    expect(LOGO.header).not.toBe(LOGO.full);
+    expect(LOGO.header).toBe(`${base}assets/logo-header.webp`);
+    expect(LOGO.full).toBe(`${base}assets/logo-approved.webp`);
+    expect(LOGO.mark).toBe(`${base}assets/logo-mark.webp`);
+    expect(LOGO.mono).toBe(`${base}assets/logo-mono.webp`);
+    expect(LOGO.originalPng).toBe(`${base}assets/logo-approved.png`);
+    expect(LOGO.headerSrcSet).toContain("logo-header-640.webp 640w");
+    expect(LOGO.headerSrcSet).toContain("logo-header-1280.webp 1280w");
+    expect(LOGO.fullSrcSet).toContain("logo-approved-640.webp 640w");
+    expect(LOGO.markSrcSet).toContain("logo-mark-1280.webp 1280w");
   });
 
-  it("declares accurate intrinsic dimensions for the SVG variants", () => {
-    expect(LOGO.headerWidth).toBe(850);
-    expect(LOGO.headerHeight).toBe(180);
-    expect(LOGO.fullWidth).toBe(1400);
-    expect(LOGO.fullHeight).toBe(520);
-    expect(LOGO.markWidth).toBe(460);
-    expect(LOGO.markHeight).toBe(210);
+  it("declares the original master dimensions and exact derivative crops", () => {
+    expect(LOGO.headerWidth).toBe(1405);
+    expect(LOGO.headerHeight).toBe(442);
+    expect(LOGO.fullWidth).toBe(1405);
+    expect(LOGO.fullHeight).toBe(505);
+    expect(LOGO.markWidth).toBe(1405);
+    expect(LOGO.markHeight).toBe(330);
+    expect(LOGO.monoWidth).toBe(1405);
+    expect(LOGO.monoHeight).toBe(505);
   });
 
-  it("ships true vector logo files with readable brand text and no embedded raster", () => {
-    const headerSvg = readFileSync(join(process.cwd(), "public/assets/logo-header.svg"), "utf8");
-    const fullSvg = readFileSync(join(process.cwd(), "public/assets/logo-full.svg"), "utf8");
-    const markSvg = readFileSync(join(process.cwd(), "public/assets/logo-mark.svg"), "utf8");
-    const monoSvg = readFileSync(join(process.cwd(), "public/assets/logo-mono.svg"), "utf8");
+  it("keeps the approved full-resolution PNG master as the source of truth", () => {
+    const masterPath = join(process.cwd(), "design/logo-master.png");
+    const master = readFileSync(masterPath);
+    expect(master.subarray(0, 8).toString("hex")).toBe("89504e470d0a1a0a");
+    expect(master.readUInt32BE(16)).toBe(1405);
+    expect(master.readUInt32BE(20)).toBe(505);
 
-    for (const svg of [headerSvg, fullSvg, markSvg, monoSvg]) {
-      expect(svg).toContain("<svg");
-      expect(svg).toContain("<path");
-      expect(svg).not.toContain("<image");
-      expect(svg).not.toContain("data:image/");
-    }
-    expect(headerSvg).toContain("ХРУСТАЛЬНЫЙ");
-    expect(headerSvg).toContain("ГОРИЗОНТ");
-    expect(fullSvg).toContain("Горы. Реки. Люди.");
+    const generator = readFileSync(
+      join(process.cwd(), "scripts/generate-logo-assets.mjs"),
+      "utf8",
+    );
+    expect(generator).toContain('const SRC = path.join(root, "design", "logo-master.png")');
+    expect(generator).toContain("logo-approved.png");
+    expect(generator).toContain("logo-mark.png");
+    expect(generator).toContain('writeResponsiveVariants(mono, "logo-mono", meta)');
+    expect(generator).not.toContain("logo-full.svg");
   });
 
-  it("ASSETS.logo points at the full lockup", () => {
+  it("ASSETS.logo and logoOriginal point to the original full lockup and lossless PNG", () => {
     expect(ASSETS.logo).toBe(LOGO.full);
+    expect(ASSETS.logoOriginal).toBe(LOGO.originalPng);
   });
 
   it("social card and canonical site URL are absolute", () => {
@@ -157,8 +165,6 @@ describe("brand assets", () => {
   });
 
   it("canonical URLs are built from SITE_URL, not hardcoded", () => {
-    // Домен задаётся одной константой: при переезде на боевой хост
-    // не должно остаться страниц с зашитым адресом.
     const routesDir = join(process.cwd(), "src");
     const host = new URL(SITE_URL).origin;
     const offenders: string[] = [];
@@ -167,7 +173,6 @@ describe("brand assets", () => {
       for (const name of readdirSync(dir)) {
         const path = join(dir, name);
         if (statSync(path).isDirectory()) {
-          // сами тесты содержат домен как строку-иглу — их не проверяем
           if (path.endsWith(join("src", "test"))) continue;
           walk(path);
           continue;
