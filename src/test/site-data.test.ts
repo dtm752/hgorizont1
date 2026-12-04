@@ -204,6 +204,15 @@ describe("company brief coverage", () => {
     }
   });
 
+  it("classifies author trips without mixing combined and sports tourism into mountain routes", () => {
+    const categories = new Set(AUTHOR_ROUTES.map((route) => route.category));
+    expect(categories.has("Горные маршруты")).toBe(true);
+    expect(categories.has("Комбинированные путешествия")).toBe(true);
+    expect(categories.has("Спортивный туризм")).toBe(true);
+    expect(categories.has("Корпоративные программы")).toBe(true);
+    expect(categories.has("Семейные программы")).toBe(true);
+  });
+
   it("author route details cover all twelve routes and never invent prices", () => {
     expect(ALL_ROUTE_DETAILS).toHaveLength(12);
 
@@ -221,10 +230,10 @@ describe("company brief coverage", () => {
 describe("travel formats", () => {
   it("lists exactly the four formats that are actually sold", () => {
     expect(TRAVEL_FORMATS.map((format) => format.id)).toEqual([
-      "day",
+      "mountains",
       "rafting",
-      "multiday",
-      "winter",
+      "combined",
+      "sport",
     ]);
   });
 
@@ -243,13 +252,13 @@ describe("travel formats", () => {
     }
   });
 
-  it("keeps the winter format honest about equipment", () => {
-    const winter = TRAVEL_FORMATS.find((format) => format.id === "winter");
-    const text = JSON.stringify(winter);
-    // Снегоступы мы не обещаем «выдаём»: только обсуждаем заранее,
-    // наличие аренды уточняется (см. /zima).
-    expect(text).toContain("обсуждаем до выезда");
-    expect(text).not.toMatch(/выдаём|выдаем|бесплатн/i);
+  it("keeps winter trips as a separate seasonal page, outside the four core product groups", () => {
+    const winterPage = readFileSync(
+      join(process.cwd(), "src/routes/zima.tsx"),
+      "utf8",
+    );
+    expect(winterPage).toMatch(/зимн/i);
+    expect(TRAVEL_FORMATS.some((format) => format.id === "winter")).toBe(false);
   });
 
   it("never promises prices or dates in the format cards", () => {
