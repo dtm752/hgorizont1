@@ -73,8 +73,9 @@ function HomePage() {
               <span className="italic text-sand">Открывай больше.</span>
             </h1>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-graphite-foreground/92 sm:text-lg">
-              Пешие маршруты, летние сплавы по реке Белой и многодневные путешествия из
-              Белорецка — туда, где привычный горизонт становится шире.
+              Горные маршруты, сплавы и комбинированные путешествия по Южному Уралу.
+              Спортивный туризм, семейные поездки и программы для команд — туда,
+              где привычный горизонт становится шире.
             </p>
 
             <div className="mt-9 flex flex-wrap items-center gap-4 sm:gap-6">
@@ -316,30 +317,29 @@ function HomePage() {
         <section className="border-b border-border bg-card py-12 sm:py-16">
           <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-8">
             <div>
-              <p className="editorial-eyebrow text-turquoise">Не только маршруты</p>
+              <p className="editorial-eyebrow text-turquoise">Люди · команды · семьи</p>
               <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">
-                Путешествия не заканчиваются одним днём
+                Путешествия делают нас ближе
               </h2>
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-                Однодневные походы — только начало. В линейке есть многодневные программы,
-                сплавы, зимние выходы, семейные и командные путешествия, поездки на
-                Таганай и в Кыргызстан. На сайте представлены демонстрационные сценарии
-                и ориентировочная стоимость — их можно адаптировать под вашу группу.
+                За горами и реками всегда стоят люди. Семейные путешествия, корпоративный
+                тимбилдинг с психологом, программы для детей и подростков — создаём
+                пространство для общения, доверия и общего опыта.
               </p>
             </div>
             <div className="flex shrink-0 flex-col gap-3">
               <Link
-                to="/napravleniya"
+                to="/programmy#people"
                 className="inline-flex items-center justify-center gap-2 border border-primary bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground transition-colors hover:border-turquoise hover:bg-turquoise"
               >
-                <span>Все программы</span>
+                <span>Программы для людей</span>
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
               <Link
                 to="/zima"
                 className="inline-flex items-center justify-center gap-2 border border-border px-6 py-3.5 text-sm font-medium text-foreground transition-colors hover:border-primary"
               >
-                <span>Зимние выходы</span>
+                <span>Зимние маршруты</span>
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
             </div>
