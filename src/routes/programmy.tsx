@@ -297,25 +297,22 @@ function ProgramsPage() {
 
         <section className="border-t border-border bg-stone-warm py-14 sm:py-20">
           <div className="mx-auto max-w-5xl px-4 sm:px-8">
-            <p className="editorial-eyebrow text-turquoise">Международные путешествия</p>
+            <p className="editorial-eyebrow text-turquoise">Индивидуальные путешествия</p>
             <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">
-              Соберём путешествие в Кыргызстан
+              Соберём маршрут под вашу задачу
             </h2>
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-              Горный маршрут по Тянь-Шаню с акклиматизацией, треккингом и местным сопровождением.
-              Программа включает сезон, маршрут, подготовку, логистику и варианты перелёта.
+              Хотите соединить несколько направлений, выбрать другую продолжительность
+              или отправиться в экспедицию за пределы Южного Урала? Обсудим подготовку,
+              сезон, логистику и состав программы — от первого замысла до возвращения.
             </p>
             <Link
               to="/booking"
               className="mt-6 inline-flex items-center gap-2 bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-turquoise"
             >
-              <span>Обсудить экспедицию</span>
+              <span>Подобрать путешествие</span>
               <ArrowUpRight className="h-4 w-4" />
             </Link>
-            <p className="mt-3 text-xs text-muted-foreground">
-              При звонке или сообщении укажите «Киргизия» — так мы сразу поймём,
-              что вас интересует именно эта экспедиция.
-            </p>
           </div>
         </section>
       </main>
