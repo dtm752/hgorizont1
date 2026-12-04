@@ -467,6 +467,13 @@
     text-transform: none;
     text-shadow: 0 2px 14px oklch(0.08 0.025 195 / .26);
   }
+  /* Кириллица: более лёгкий набор и чуть больше воздуха, без изменения английской версии. */
+  .home-hero__tagline--ru {
+    font-size: clamp(1.08rem, 1.55vw, 1.32rem);
+    font-weight: 400;
+    letter-spacing: .035em;
+    line-height: 1.4;
+  }
   .home-hero__tagline::after {
     position: absolute;
     bottom: 0;
