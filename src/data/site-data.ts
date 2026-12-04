@@ -56,29 +56,37 @@ export const SITE_URL = "https://hgorizont.ru";
 export const OG_IMAGE = `${SITE_URL}/assets/og-image.jpg`;
 
 /**
- * SVG logo family. The compact header and full landscape lockup are separate
- * compositions so the brand name stays readable at small screen widths.
+ * Approved original logo artwork, exported from design/logo-master.png.
+ * Composition and lettering are preserved; only resolution/format variants
+ * are generated for different display sizes and production uses.
  */
 export const LOGO = {
-  /** Compact, wordmark-first SVG for the sticky site header. */
-  header: `${BASE}assets/logo-header.svg`,
-  headerWidth: 850,
-  headerHeight: 180,
-  /** Full landscape lockup for the footer, structured data and large applications. */
-  full: `${BASE}assets/logo-full.svg`,
-  fullWidth: 1400,
-  fullHeight: 520,
-  /** Standalone emblem for badges, avatar crops and merchandise. */
-  mark: `${BASE}assets/logo-mark.svg`,
-  markWidth: 460,
-  markHeight: 210,
-  /** One-colour variant for embroidery and single-ink print. */
-  mono: `${BASE}assets/logo-mono.svg`,
+  /** Original landscape + wordmark, cropped only before the tagline. */
+  header: `${BASE}assets/logo-header.webp`,
+  headerWidth: 1405,
+  headerHeight: 442,
+  headerSrcSet: `${BASE}assets/logo-header-640.webp 640w, ${BASE}assets/logo-header-1280.webp 1280w, ${BASE}assets/logo-header.webp 1405w`,
+  /** Complete original lockup, including “Горы. Реки. Люди.” */
+  full: `${BASE}assets/logo-approved.webp`,
+  fullWidth: 1405,
+  fullHeight: 505,
+  fullSrcSet: `${BASE}assets/logo-approved-640.webp 640w, ${BASE}assets/logo-approved-1280.webp 1280w, ${BASE}assets/logo-approved.webp 1405w`,
+  /** Original mountain/crystal/river artwork without the wordmark. */
+  mark: `${BASE}assets/logo-mark.webp`,
+  markWidth: 1405,
+  markHeight: 330,
+  markSrcSet: `${BASE}assets/logo-mark-640.webp 640w, ${BASE}assets/logo-mark-1280.webp 1280w, ${BASE}assets/logo-mark.webp 1405w`,
+  /** Same original artwork in graphite monochrome, retaining facet shading. */
+  mono: `${BASE}assets/logo-mono.webp`,
+  monoWidth: 1405,
+  monoHeight: 505,
+  /** Lossless full-size PNG for print and further professional production. */
+  originalPng: `${BASE}assets/logo-approved.png`,
 } as const;
 
 export const ASSETS = {
   logo: LOGO.full,
-  logoOriginal: LOGO.full,
+  logoOriginal: LOGO.originalPng,
   heroRidge: import.meta.env.BASE_URL + "assets/img/hero-ridge-light.jpg",
   yalangas: import.meta.env.BASE_URL + "assets/img/yalangas-ridge.jpg",
   aigir: import.meta.env.BASE_URL + "assets/img/aigir-real.jpg",
