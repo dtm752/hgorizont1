@@ -39,11 +39,26 @@ describe("rendered navigation", () => {
   it("shows Russian menu labels, not translation keys", async () => {
     const links = await renderAt("/");
 
-    for (const label of ["Путешествия", "Люди", "Команда"]) {
+    for (const label of ["Маршруты", "Программы", "Команда"]) {
       expect(links).toContain(label);
     }
     expect(links.some((label) => label.includes("header.nav."))).toBe(false);
     expect(links).not.toContain("footer.ctaRu");
+  });
+
+  it("places winter routes under mountain routes, not the people-programs teaser", async () => {
+    await renderAt("/");
+    const programsTeaser = screen
+      .getByRole("heading", { level: 2, name: /Программы, которые объединяют/i })
+      .closest("section");
+    expect(programsTeaser).toBeTruthy();
+    expect(programsTeaser?.querySelector('a[href*="/zima"]')).toBeNull();
+
+    await renderAt("/marshruty");
+    const mountainSection = screen
+      .getByRole("heading", { level: 2, name: /Горные маршруты выходного дня/i })
+      .closest("section");
+    expect(mountainSection?.querySelector('a[href*="/zima"]')?.textContent).toMatch(/Зимние маршруты/i);
   });
 
   it("builds in-page anchors from the router base path", async () => {
