@@ -182,10 +182,10 @@ function ProgramsPage() {
       <main className="flex-1">
         <section className="border-b border-border bg-stone-warm py-16 sm:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-8">
-            <p className="editorial-eyebrow text-turquoise">Люди · команды · семьи</p>
+            <p className="editorial-eyebrow text-turquoise">Программы · команды · семьи</p>
             <h1 className="mt-3 max-w-3xl text-4xl leading-[1.05] font-semibold sm:text-6xl">
-              Путешествия, которые{" "}
-              <span className="italic text-turquoise">сближают</span>
+              Программы, которые{" "}
+              <span className="italic text-turquoise">объединяют</span>
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
               Семейные путешествия, корпоративный тимбилдинг с психологом,
@@ -198,14 +198,14 @@ function ProgramsPage() {
         {[
           {
             id: "corporate-programs",
-            eyebrow: "Люди · команды",
+            eyebrow: "Для команд",
             title: "Корпоративные программы",
             description: "Командные выезды и тимбилдинг с участием психолога: общие задачи на маршруте помогают работать с доверием, коммуникацией и совместными решениями.",
             items: PROGRAMS.filter((program) => program.group === "corporate"),
           },
           {
             id: "family-programs",
-            eyebrow: "Люди · семьи",
+            eyebrow: "Для семей",
             title: "Семейные путешествия",
             description: "Совместные поездки, походы для детей и подростков, новые впечатления и опыт, который объединяет семью.",
             items: PROGRAMS.filter((program) => program.group === "family"),

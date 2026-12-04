@@ -317,30 +317,22 @@ function HomePage() {
         <section className="border-b border-border bg-card py-12 sm:py-16">
           <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-8">
             <div>
-              <p className="editorial-eyebrow text-turquoise">Люди · команды · семьи</p>
+              <p className="editorial-eyebrow text-turquoise">Программы · команды · семьи</p>
               <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">
-                Путешествия делают нас ближе
+                Программы, которые объединяют
               </h2>
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-                За горами и реками всегда стоят люди. Семейные путешествия, корпоративный
-                тимбилдинг с психологом, программы для детей и подростков — создаём
-                пространство для общения, доверия и общего опыта.
+                Для команд, семей и детей: совместные маршруты, корпоративный тимбилдинг с психологом
+                и программы, в которых участники учатся действовать вместе, договариваться
+                и создавать общий опыт.
               </p>
             </div>
             <div className="flex shrink-0 flex-col gap-3">
               <Link
                 to="/programmy"
-                hash="people"
                 className="inline-flex items-center justify-center gap-2 border border-primary bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground transition-colors hover:border-turquoise hover:bg-turquoise"
               >
-                <span>Программы для людей</span>
-                <ArrowUpRight className="h-4 w-4" />
-              </Link>
-              <Link
-                to="/zima"
-                className="inline-flex items-center justify-center gap-2 border border-border px-6 py-3.5 text-sm font-medium text-foreground transition-colors hover:border-primary"
-              >
-                <span>Зимние маршруты</span>
+                <span>Все программы</span>
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
             </div>

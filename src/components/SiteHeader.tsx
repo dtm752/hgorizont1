@@ -24,8 +24,8 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
     | { label: string; to: "/marshruty" | "/programmy"; hash?: undefined; accent?: boolean };
 
   const navLinks: NavItem[] = [
-    { to: "/marshruty", label: isEn ? "Travel" : "Путешествия" },
-    { to: "/programmy", label: isEn ? "People" : "Люди" },
+    { to: "/marshruty", label: isEn ? "Routes" : "Маршруты" },
+    { to: "/programmy", label: isEn ? "Programs" : "Программы" },
     { hash: "guide", label: isEn ? "Our team" : "Команда" },
   ];
 
