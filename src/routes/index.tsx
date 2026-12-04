@@ -53,7 +53,7 @@ function HomePage() {
 
       <main id="main" className="flex-1">
         {/* Hero */}
-        <section className="relative flex min-h-[640px] items-end overflow-hidden bg-graphite-deep text-graphite-foreground sm:min-h-[760px]">
+        <section className="home-hero relative flex min-h-[640px] items-end overflow-hidden bg-graphite-deep text-graphite-foreground sm:min-h-[760px]">
           <Picture
             name="hero-ridge-light"
             alt="Путешественники на открытом горном хребте Южного Урала"
@@ -62,17 +62,17 @@ function HomePage() {
             loading="eager"
             fetchPriority="high"
           />
-          <div className="hero-scrim absolute inset-0" />
+          <div className="hero-scrim home-hero__scrim absolute inset-0" />\n          <div className="home-hero__facets" aria-hidden="true" />
 
-          <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-14 sm:px-8 sm:py-20">
-            <p className="editorial-eyebrow text-turquoise-soft">
+          <div className="home-hero__content relative z-10 mx-auto w-full max-w-7xl px-4 py-14 sm:px-8 sm:py-20">
+            <p className="home-hero__eyebrow editorial-eyebrow text-turquoise-soft">
               Белорецк · Южный Урал
             </p>
-            <h1 className="mt-3 max-w-4xl text-5xl leading-[0.98] font-semibold tracking-tight sm:text-7xl lg:text-[5.25rem]">
+            <h1 className="home-hero__title mt-3 max-w-4xl text-5xl leading-[0.98] font-semibold tracking-tight sm:text-7xl lg:text-[5.25rem]">
               Открывай Южный Урал.{" "}
               <span className="italic text-sand">Открывай больше.</span>
             </h1>
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-graphite-foreground/92 sm:text-lg">
+            <p className="home-hero__lead mt-5 max-w-2xl text-base leading-relaxed text-graphite-foreground/92 sm:text-lg">
               Ялангас на рассвете, скалы Айгира, тихие плёсы Белой. Открываем Южный Урал
               пешком и с воды — с уважением к горам и вниманием к каждому участнику.
               Пешие маршруты ведёт лично Андрей Иванюта, лицензированный инструктор-проводник;
@@ -95,7 +95,7 @@ function HomePage() {
               </a>
             </div>
 
-            <div className="mt-8 flex flex-col gap-2 border-t border-graphite-foreground/25 pt-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8 sm:gap-y-2">
+            <div className="home-hero__facts mt-8 flex flex-col gap-2 border-t border-graphite-foreground/25 pt-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8 sm:gap-y-2">
               <p className="text-xs leading-snug text-graphite-foreground/85">
                 <span className="font-semibold text-sand">≈ 30 лет</span> в горах
               </p>
@@ -114,9 +114,9 @@ function HomePage() {
         </section>
 
         {/* Editorial Intro */}
-        <section className="border-b border-border bg-card">
+        <section className="crystal-intro border-b border-border bg-card">
           <div className="mx-auto grid max-w-7xl gap-8 px-4 py-16 sm:px-8 sm:py-24 lg:grid-cols-12">
-            <div className="lg:col-span-4">
+            <div className="crystal-intro__label lg:col-span-4">
               <p className="editorial-eyebrow text-turquoise">Хрустальный горизонт</p>
             </div>
             <div className="lg:col-span-8">
@@ -138,7 +138,7 @@ function HomePage() {
         <TrustSection />
 
         {/* Day Routes */}
-        <section id="routes" className="bg-stone-surface py-16 sm:py-24">
+        <section id="routes" className="mineral-routes bg-stone-surface py-16 sm:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-8">
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <div>
@@ -164,7 +164,7 @@ function HomePage() {
               {DAY_ROUTES.map((route, idx) => (
                 <article
                   key={route.slug}
-                  className={`group flex flex-col border border-border bg-card ${
+                  className={`mineral-route-card group flex flex-col border border-border bg-card ${
                     idx === 0
                       ? "lg:col-span-5"
                       : idx === 1
@@ -174,7 +174,7 @@ function HomePage() {
                 >
                   <Link
                     to={route.slug}
-                    className={`relative block overflow-hidden bg-graphite ${
+                    className={`mineral-route-card__media relative block overflow-hidden bg-graphite ${
                       idx === 0
                         ? "h-72 sm:h-80"
                         : idx === 1
@@ -188,13 +188,13 @@ function HomePage() {
                       sizes="(min-width: 1024px) 45vw, 100vw"
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
-                    <span className="absolute bottom-3 left-4 bg-graphite-deep/80 px-2.5 py-1 text-[10px] font-medium tracking-[0.18em] text-graphite-foreground uppercase">
+                    <span className="mineral-route-card__index absolute bottom-3 left-4 bg-graphite-deep/80 px-2.5 py-1 text-[10px] font-medium tracking-[0.18em] text-graphite-foreground uppercase">
                       {route.indexLabel}
                     </span>
                   </Link>
 
                   <div
-                    className={`flex flex-1 flex-col justify-between p-6 sm:p-7 ${
+                    className={`mineral-route-card__body flex flex-1 flex-col justify-between p-6 sm:p-7 ${
                       idx === 1 ? "lg:col-span-6" : idx === 2 ? "lg:col-span-7" : ""
                     }`}
                   >
@@ -235,9 +235,9 @@ function HomePage() {
         {/* Belaya River Rafting */}
         <section
           id="river"
-          className="grid bg-graphite text-graphite-foreground lg:grid-cols-12"
+          className="river-feature grid bg-graphite text-graphite-foreground lg:grid-cols-12"
         >
-          <div className="relative min-h-[320px] lg:col-span-6 lg:min-h-[540px]">
+          <div className="river-feature__media relative min-h-[320px] lg:col-span-6 lg:min-h-[540px]">
             <Picture
               name="rafting"
               alt="Летний сплав по реке Белой вдоль уральских скал"
@@ -245,7 +245,7 @@ function HomePage() {
               className="h-full w-full object-cover"
             />
           </div>
-          <div className="flex flex-col justify-center px-4 py-14 sm:px-10 lg:col-span-6 lg:px-16">
+          <div className="river-feature__copy flex flex-col justify-center px-4 py-14 sm:px-10 lg:col-span-6 lg:px-16">
             <p className="editorial-eyebrow text-sand">
               Река Белая · летний сезон (май — август)
             </p>
@@ -271,7 +271,7 @@ function HomePage() {
         </section>
 
         {/* Multi-day Trips */}
-        <section id="multiday" className="border-b border-border bg-stone-warm py-16 sm:py-24">
+        <section id="multiday" className="mineral-expeditions border-b border-border bg-stone-warm py-16 sm:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-8">
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <div>
@@ -291,7 +291,7 @@ function HomePage() {
               {MULTIDAY_TRIPS_RU.map((trip) => (
                 <article
                   key={trip.title}
-                  className="flex flex-col justify-between border border-border bg-card p-6"
+                  className="mineral-expedition-card flex flex-col justify-between border border-border bg-card p-6"
                 >
                   <div>
                     <span className="inline-block border border-sand bg-sand-soft px-2.5 py-1 text-[11px] font-semibold tracking-wider text-foreground uppercase">
@@ -454,7 +454,7 @@ function HomePage() {
         </section>
 
         {/* Real Photo Gallery */}
-        <section id="gallery" className="border-t border-border bg-stone-surface py-16 sm:py-24">
+        <section id="gallery" className="mineral-gallery border-t border-border bg-stone-surface py-16 sm:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-8">
             <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
               <div>
@@ -484,7 +484,7 @@ function HomePage() {
         />
 
         {/* Contacts & Booking CTA */}
-        <section id="contacts" className="bg-graphite text-graphite-foreground py-16 sm:py-24">
+        <section id="contacts" className="mineral-contact bg-graphite text-graphite-foreground py-16 sm:py-24">
           <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-8 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7">
               <p className="editorial-eyebrow text-sand">Начнём с разговора</p>
