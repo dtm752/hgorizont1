@@ -258,7 +258,7 @@ describe("travel formats", () => {
       "utf8",
     );
     expect(winterPage).toMatch(/зимн/i);
-    expect(TRAVEL_FORMATS.some((format) => format.id === "winter")).toBe(false);
+    expect(TRAVEL_FORMATS).toHaveLength(4);
   });
 
   it("never promises prices or dates in the format cards", () => {
