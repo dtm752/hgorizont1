@@ -13,13 +13,13 @@ import { Picture } from "@/components/Picture";
 export const Route = createFileRoute("/marshruty/")({
   head: () => ({
     meta: [
-      { title: "Маршруты и путешествия — Хрустальный горизонт" },
+      { title: "Маршруты Южного Урала — горы и реки | Хрустальный горизонт" },
       {
         name: "description",
         content:
           "Горные маршруты, сплавы, комбинированные путешествия и спортивный туризм на Южном Урале. Подбор маршрута и программы для групп.",
       },
-      { property: "og:title", content: "Маршруты и путешествия — Хрустальный горизонт" },
+      { property: "og:title", content: "Маршруты Южного Урала — горы и реки | Хрустальный горизонт" },
       {
         property: "og:description",
         content: "От похода на один день до многодневной экспедиции по Южному Уралу.",
@@ -89,20 +89,19 @@ function TravelCatalogPage() {
       <main className="flex-1">
         <section className="border-b border-border bg-stone-surface py-16 sm:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-8">
-            <p className="editorial-eyebrow text-turquoise">Путешествия · Горы. Реки. Люди.</p>
+            <p className="editorial-eyebrow text-turquoise">Маршруты · Горы. Реки.</p>
             <h1 className="mt-3 max-w-4xl text-4xl leading-[1.05] font-semibold sm:text-6xl">
               От горной тропы
-              <span className="italic text-turquoise"> до реки и экспедиции</span>
+              <span className="italic text-turquoise"> до большой реки</span>
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Горные маршруты, сплавы, комбинированные путешествия и спортивный туризм.
-              Выберите, что ближе: пройти хребет, увидеть Урал с воды или соединить
-              несколько впечатлений в одном путешествии.
+              Пешие и многодневные маршруты в горах, сплавы по рекам и путешествия, которые
+              соединяют несколько форматов. Выберите свой путь по Южному Уралу.
             </p>
-            <nav aria-label="Категории путешествий" className="mt-8 flex flex-wrap gap-2">
+            <nav aria-label="Категории маршрутов" className="mt-8 flex flex-wrap gap-2">
               {[
-                ["#gornye-marshruty", "Горные маршруты"],
-                ["#splavy", "Сплавы"],
+                ["#gornye-marshruty", "Горы"],
+                ["#splavy", "Реки"],
                 ["#combined-trips", "Комбинированные туры"],
                 ["#sport-tourism", "Спортивный туризм"],
                 ["#gastronomy-trips", "Гастрономические маршруты"],
@@ -162,6 +161,19 @@ function TravelCatalogPage() {
                   </div>
                 </article>
               ))}
+            </div>
+            <div className="mt-8 flex flex-col gap-4 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
+              <div className="max-w-2xl">
+                <p className="editorial-eyebrow text-turquoise">Зимний сезон</p>
+                <h3 className="mt-2 text-xl font-semibold">Южный Урал зимой — другой характер гор</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  Снег, короткий световой день и особые требования к экипировке.
+                  Зимний маршрут и темп подбираем под погоду и состав группы.
+                </p>
+              </div>
+              <Link to="/zima" className="inline-flex shrink-0 items-center gap-2 border border-primary px-5 py-3 text-sm font-medium text-primary transition-colors hover:bg-primary hover:text-primary-foreground">
+                Зимние маршруты <ArrowUpRight className="h-4 w-4" />
+              </Link>
             </div>
           </div>
         </section>
@@ -228,14 +240,14 @@ function TravelCatalogPage() {
           </div>
           <div className="flex flex-col justify-center px-4 py-12 sm:px-10 lg:col-span-7 lg:px-16">
             <p className="editorial-eyebrow text-sand">Реки · май — август</p>
-            <h2 className="mt-3 text-4xl font-semibold sm:text-5xl">Сплавы</h2>
+            <h2 className="mt-3 text-4xl font-semibold sm:text-5xl">Сплавы по рекам Южного Урала</h2>
             <p className="mt-5 max-w-2xl text-sm leading-relaxed text-graphite-foreground/85">
               Сплавы по Белой и другим рекам Южного Урала — от спокойных семейных участков до многодневных водных маршрутов. Водный этап можно соединить с наземной программой, трансфером и размещением.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-5">
               <p><span className="block text-[10px] tracking-wider text-sand uppercase">Демо-ориентир</span><strong className="mt-1 block text-2xl">от 8 900 ₽</strong><span className="text-xs text-graphite-foreground/70">за участника · 1–2 дня</span></p>
               <Link to="/programmy" className="inline-flex items-center gap-2 border border-sand/60 px-5 py-3 text-sm font-medium hover:bg-sand/10">
-                Программы для людей <ArrowUpRight className="h-4 w-4" />
+                Программы для команд и семей <ArrowUpRight className="h-4 w-4" />
               </Link>
             </div>
           </div>
@@ -245,7 +257,7 @@ function TravelCatalogPage() {
           <div className="mx-auto max-w-7xl px-4 sm:px-8">
             <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
               <div>
-                <p className="editorial-eyebrow text-turquoise">Путешествия на несколько дней</p>
+                <p className="editorial-eyebrow text-turquoise">Горы · несколько дней</p>
                 <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">Многодневные горные путешествия</h2>
               </div>
               <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
@@ -273,19 +285,16 @@ function TravelCatalogPage() {
         <section className="border-t border-border bg-stone-surface py-12 sm:py-16">
           <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-8">
             <div>
-              <p className="editorial-eyebrow text-turquoise">За пределами привычного</p>
-              <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">Зимние маршруты, Таганай и Кыргызстан</h2>
+              <p className="editorial-eyebrow text-turquoise">Дальние программы</p>
+              <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">Подготовка и экспедиции</h2>
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-                Сезонные выходы, подготовительные программы и путешествия в горы за пределами
-                Южного Урала. Для семей и компаний — отдельные сценарии и командные выезды.
+                Подготовительные выезды и путешествия в горы за пределами привычных маршрутов.
+                Отдельные сценарии подбираем для тех, кто готовится к более сложным экспедициям.
               </p>
             </div>
             <div className="flex shrink-0 flex-wrap gap-3">
-              <Link to="/zima" className="inline-flex items-center gap-2 border border-border px-5 py-3 text-sm font-medium hover:border-primary">
-                Зимние маршруты <ArrowUpRight className="h-4 w-4" />
-              </Link>
               <Link to="/programmy" className="inline-flex items-center gap-2 bg-primary px-5 py-3 text-sm font-medium text-primary-foreground hover:bg-turquoise">
-                Программы для людей <ArrowUpRight className="h-4 w-4" />
+                Программы и подготовка <ArrowUpRight className="h-4 w-4" />
               </Link>
             </div>
           </div>
