@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { cleanup, render, screen } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   RouterProvider,
@@ -14,6 +14,7 @@ import { routeTree } from "@/routeTree.gen";
  * тесты данных этого не замечали.
  */
 async function renderAt(path: string) {
+  cleanup();
   const queryClient = new QueryClient();
   const router = createRouter({
     routeTree,
