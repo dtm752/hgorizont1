@@ -66,39 +66,49 @@ function HomePage() {
 
           <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-14 sm:px-8 sm:py-20">
             <p className="editorial-eyebrow text-turquoise-soft">
-              Горы. Реки. Люди.
+              Белорецк · Южный Урал
             </p>
             <h1 className="mt-3 max-w-4xl text-5xl leading-[0.98] font-semibold tracking-tight sm:text-7xl lg:text-[5.25rem]">
-              Открывай Южный Урал.{" "}
-              <span className="italic text-sand">Открывай больше.</span>
+              Южный Урал —{" "}
+              <span className="italic text-sand">с теми, кто знает его изнутри.</span>
             </h1>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-graphite-foreground/92 sm:text-lg">
-              Горные маршруты, сплавы и комбинированные путешествия по Южному Уралу.
-              Спортивный туризм, семейные поездки и программы для команд — туда,
-              где привычный горизонт становится шире.
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-graphite-foreground/92 sm:text-lg">
+              Пешие маршруты ведёт лично Андрей Иванюта — лицензированный инструктор-проводник.
+              Около 30 лет в горах. Сплавы проводим с профильным водным партнёром.
+              Сложность, темп и план выезда подбираем под людей и реальные условия.
             </p>
 
-            <div className="mt-9 flex flex-wrap items-center gap-4 sm:gap-6">
+            <div className="mt-7 grid max-w-4xl gap-4 border-y border-graphite-foreground/25 py-5 sm:grid-cols-3 sm:gap-6">
+              <div>
+                <p className="text-lg font-semibold tracking-tight text-sand">≈ 30 лет</p>
+                <p className="mt-1 text-xs leading-snug text-graphite-foreground/85">личного опыта в горах</p>
+              </div>
+              <div>
+                <p className="text-lg font-semibold tracking-tight text-sand">Лицензия</p>
+                <p className="mt-1 text-xs leading-snug text-graphite-foreground/85">инструктора-проводника</p>
+              </div>
+              <div>
+                <p className="text-lg font-semibold tracking-tight text-sand">Внимание к группе</p>
+                <p className="mt-1 text-xs leading-snug text-graphite-foreground/85">темп и сложность — под людей</p>
+              </div>
+            </div>
+
+            <div className="mt-7 flex flex-wrap items-center gap-4 sm:gap-6">
               <a
                 href="#routes"
                 className="inline-flex items-center gap-3 bg-turquoise px-6 py-3.5 text-sm font-medium tracking-wide text-accent-foreground transition-colors hover:bg-turquoise/90"
               >
-                <span>Исследовать маршруты</span>
+                <span>Выбрать маршрут</span>
                 <ArrowUpRight className="h-4 w-4" />
               </a>
               <a
-                href="#contacts"
+                href="/guide"
                 className="inline-flex items-center gap-2 border border-graphite-foreground/40 px-6 py-3.5 text-sm font-medium tracking-wide text-graphite-foreground transition-colors hover:bg-graphite-foreground/10"
               >
-                <span>Уточнить ближайший выезд</span>
+                <span>Познакомиться с командой</span>
               </a>
             </div>
 
-            <div className="mt-12 flex items-center gap-4 text-[11px] font-medium tracking-[0.2em] text-graphite-foreground/90 uppercase">
-              <span>Белорецк</span>
-              <span className="h-px w-10 bg-turquoise-soft/70" />
-              <span>Южный Урал · Башкортостан</span>
-            </div>
           </div>
           <div
             className="pointer-events-none absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-turquoise via-sand to-transparent opacity-80"
