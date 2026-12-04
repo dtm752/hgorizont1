@@ -8,16 +8,15 @@
  * токенам сайта (--turquoise 198°, --sand 86°), без оливкового оттенка
  * и без JPEG-артефактов второго варианта.
  *
- * Скрипт не меняет дизайн, а собирает:
- *   - logo-approved.webp / -640 / -1280 — полный лок-ап с подписью
- *     «Горы. Реки. Люди.» (подвал, обложки, alt-контексты);
- *   - logo-header.webp / -640 — лок-ап без подписи (шапка): по профилю
- *     чернил подпись начинается с y≈446, поэтому обрез идёт по y=416;
- *   - og-image.jpg 1200×630 — обложка для соцсетей.
+ * SVG-файлы logo-header.svg и logo-full.svg — основные векторные версии сайта.
+ * Скрипт оставляет совместимые WebP-копии прежнего мастер-файла для старых
+ * интеграций, но формирует og-image.jpg из нового logo-full.svg, чтобы превью
+ * в мессенджерах и соцсетях соответствовало активному фирменному знаку.
  */
 import sharp from "sharp";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
+import { readFile } from "node:fs/promises";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const assets = path.join(root, "public", "assets");
@@ -71,9 +70,9 @@ async function main() {
     </svg>`,
   );
 
-  const logoForCard = await sharp(SRC)
-    .resize({ width: 900, kernel: "lanczos3" })
-    .sharpen(sharpen)
+  const fullVector = await readFile(path.join(assets, "logo-full.svg"));
+  const logoForCard = await sharp(fullVector, { density: 144 })
+    .resize({ width: 940, fit: "inside" })
     .png()
     .toBuffer();
 
