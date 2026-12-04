@@ -112,31 +112,39 @@ describe("responsive images", () => {
 });
 
 describe("brand assets", () => {
-  it("logo assets are built from BASE_URL so they survive the GitHub Pages subpath", () => {
-    // Hardcoding "/assets/..." breaks on Pages, where the app lives under
-    // /hgorizont-test/. Both logo URLs must go through BASE_URL.
-    expect(LOGO.header).toBe(`${import.meta.env.BASE_URL}assets/logo-approved.webp`);
-    expect(LOGO.full).toBe(`${import.meta.env.BASE_URL}assets/logo-approved.webp`);
+  it("registers separate responsive SVG logo compositions", () => {
+    const base = import.meta.env.BASE_URL;
+    expect(LOGO.header).toBe(`${base}assets/logo-header.svg`);
+    expect(LOGO.full).toBe(`${base}assets/logo-full.svg`);
+    expect(LOGO.mark).toBe(`${base}assets/logo-mark.svg`);
+    expect(LOGO.mono).toBe(`${base}assets/logo-mono.svg`);
+    expect(LOGO.header).not.toBe(LOGO.full);
   });
 
-  it("logo srcsets offer 640 and 1280 candidates", () => {
-    expect(LOGO.headerSrcSet).toContain("logo-approved-640.webp 640w");
-    expect(LOGO.headerSrcSet).toContain("logo-approved-1280.webp 1280w");
-    expect(LOGO.fullSrcSet).toContain("logo-approved-640.webp 640w");
-    expect(LOGO.fullSrcSet).toContain("logo-approved-1280.webp 1280w");
+  it("declares accurate intrinsic dimensions for the SVG variants", () => {
+    expect(LOGO.headerWidth).toBe(850);
+    expect(LOGO.headerHeight).toBe(180);
+    expect(LOGO.fullWidth).toBe(1400);
+    expect(LOGO.fullHeight).toBe(520);
+    expect(LOGO.markWidth).toBe(460);
+    expect(LOGO.markHeight).toBe(210);
   });
 
-  it("declares the real intrinsic logo sizes instead of a 320px thumbnail", () => {
-    // Раньше в разметке стояли width=320 height=143 при файле 1280 px —
-    // браузер резервировал место не по фактическим пропорциям логотипа.
-    expect(LOGO.fullWidth).toBe(1280);
-    expect(LOGO.fullHeight).toBe(460);
-    expect(LOGO.headerWidth).toBe(1280);
-    expect(LOGO.headerHeight).toBe(460);
-    // В шапке и подвале используется один полный лок-ап с фирменной подписью.
-    expect(LOGO.header).toBe(LOGO.full);
-    expect(LOGO.headerSrcSet).toBe(LOGO.fullSrcSet);
-    expect(LOGO.headerHeight).toBe(LOGO.fullHeight);
+  it("ships true vector logo files with readable brand text and no embedded raster", () => {
+    const headerSvg = readFileSync(join(process.cwd(), "public/assets/logo-header.svg"), "utf8");
+    const fullSvg = readFileSync(join(process.cwd(), "public/assets/logo-full.svg"), "utf8");
+    const markSvg = readFileSync(join(process.cwd(), "public/assets/logo-mark.svg"), "utf8");
+    const monoSvg = readFileSync(join(process.cwd(), "public/assets/logo-mono.svg"), "utf8");
+
+    for (const svg of [headerSvg, fullSvg, markSvg, monoSvg]) {
+      expect(svg).toContain("<svg");
+      expect(svg).toContain("<path");
+      expect(svg).not.toContain("<image");
+      expect(svg).not.toContain("data:image/");
+    }
+    expect(headerSvg).toContain("ХРУСТАЛЬНЫЙ");
+    expect(headerSvg).toContain("ГОРИЗОНТ");
+    expect(fullSvg).toContain("Горы. Реки. Люди.");
   });
 
   it("ASSETS.logo points at the full lockup", () => {
