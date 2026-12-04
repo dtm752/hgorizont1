@@ -104,7 +104,7 @@ describe("rendered navigation", () => {
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: /до реки и экспедиции/i,
+        name: /до большой реки/i,
       }),
     ).toBeTruthy();
     expect(
