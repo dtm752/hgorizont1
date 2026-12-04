@@ -17,7 +17,7 @@ export function RouteDetailPage({ route }: RouteDetailPageProps) {
       <SiteHeader lang="ru" />
 
       <main className="flex-1">
-        <section className="relative overflow-hidden bg-graphite-deep text-graphite-foreground">
+        <section className="route-detail-hero relative overflow-hidden bg-graphite-deep text-graphite-foreground">
           <Picture
             name={route.imageName}
             alt={route.imageAltRu}
@@ -27,7 +27,7 @@ export function RouteDetailPage({ route }: RouteDetailPageProps) {
             fetchPriority="high"
           />
           <div className="hero-scrim absolute inset-0" />
-          <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-8 sm:py-28">
+          <div className="route-detail-hero__content relative mx-auto max-w-7xl px-4 py-20 sm:px-8 sm:py-28">
             <Link
               to="/"
               className="inline-flex items-center gap-2 text-xs font-medium tracking-wider text-turquoise-soft uppercase hover:text-graphite-foreground"
@@ -85,7 +85,7 @@ export function RouteDetailPage({ route }: RouteDetailPageProps) {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="border border-border bg-card p-6 sm:p-8">
+              <div className="route-detail-panel border border-border bg-card p-6 sm:p-8">
                 <p className="editorial-eyebrow text-turquoise">Подготовка</p>
                 <h2 className="mt-2 text-2xl font-semibold sm:text-3xl">Что взять с собой</h2>
                 <ul className="mt-6 space-y-3.5">
