@@ -692,7 +692,7 @@ export const DIRECTIONS: DirectionInfo[] = [
     eyebrow: "Семейные и командные выезды",
     title: "Командные и семейные программы",
     summary:
-      "Совместный маршрут для команды или семьи: ориентирование, задачи на взаимодействие, общий привал и разбор опыта. Программа строится вокруг совместного опыта и не включает психологические или терапевтические услуги.",
+      "Совместная программа для команды или семьи: маршрут на природе, задачи на взаимодействие, работа с психологом и общий разбор опыта. Сценарий адаптируется под цели, возраст и состав группы.",
     forWhom: "Рабочие команды и семьи",
     format: "1–2 дня · состав группы по сценарию программы",
     status: "Для корпоративных групп",
@@ -731,18 +731,18 @@ export interface AuthorRoute {
 }
 
 export const AUTHOR_ROUTE_CATEGORIES = [
-  "Сложные тропы",
-  "Пеший + вода",
-  "Вкус и спорт",
-  "Командные программы",
-  "Для детей",
-  "Подготовка",
+  "Горные маршруты",
+  "Комбинированные путешествия",
+  "Спортивный туризм",
+  "Гастрономические путешествия",
+  "Корпоративные программы",
+  "Семейные программы",
 ] as const;
 
 export const AUTHOR_ROUTES: AuthorRoute[] = [
   {
     slug: "medvezhiy-hrebet",
-    category: "Сложные тропы",
+    category: "Горные маршруты",
     title: "Медвежий хребет",
     duration: "2 дня",
     level: "Сложный",
@@ -752,7 +752,7 @@ export const AUTHOR_ROUTES: AuthorRoute[] = [
   },
   {
     slug: "kamennyy-labirint",
-    category: "Сложные тропы",
+    category: "Горные маршруты",
     title: "Каменный лабиринт",
     duration: "1 день",
     level: "Средний",
@@ -762,7 +762,7 @@ export const AUTHOR_ROUTES: AuthorRoute[] = [
   },
   {
     slug: "siniye-skaly",
-    category: "Сложные тропы",
+    category: "Горные маршруты",
     title: "Синие скалы и Арский камень",
     duration: "1 день",
     level: "Средний",
@@ -772,7 +772,7 @@ export const AUTHOR_ROUTES: AuthorRoute[] = [
   },
   {
     slug: "dva-lica-urala",
-    category: "Пеший + вода",
+    category: "Комбинированные путешествия",
     title: "Два лица Урала",
     duration: "2 дня",
     level: "Средний",
@@ -782,7 +782,7 @@ export const AUTHOR_ROUTES: AuthorRoute[] = [
   },
   {
     slug: "gory-i-reka",
-    category: "Пеший + вода",
+    category: "Комбинированные путешествия",
     title: "Горы + река",
     duration: "3 дня",
     level: "Средний",
@@ -792,7 +792,7 @@ export const AUTHOR_ROUTES: AuthorRoute[] = [
   },
   {
     slug: "vkus-urala",
-    category: "Вкус и спорт",
+    category: "Гастрономические путешествия",
     title: "Вкус Урала",
     duration: "1 день",
     level: "Новичкам",
@@ -802,7 +802,7 @@ export const AUTHOR_ROUTES: AuthorRoute[] = [
   },
   {
     slug: "sportivnyy-ural",
-    category: "Вкус и спорт",
+    category: "Спортивный туризм",
     title: "Спортивный Урал",
     duration: "1 день",
     level: "Средний",
@@ -812,7 +812,7 @@ export const AUTHOR_ROUTES: AuthorRoute[] = [
   },
   {
     slug: "gorizont-komandy",
-    category: "Командные программы",
+    category: "Корпоративные программы",
     title: "Горизонт команды",
     duration: "1–2 дня",
     level: "Средний",
@@ -822,7 +822,7 @@ export const AUTHOR_ROUTES: AuthorRoute[] = [
   },
   {
     slug: "pervye-gory",
-    category: "Для детей",
+    category: "Семейные программы",
     title: "Первые горы",
     duration: "1 день",
     level: "Новичкам",
@@ -832,7 +832,7 @@ export const AUTHOR_ROUTES: AuthorRoute[] = [
   },
   {
     slug: "shkola-sledopyta",
-    category: "Для детей",
+    category: "Семейные программы",
     title: "Школа следопыта",
     duration: "1 день",
     level: "Новичкам",
@@ -842,7 +842,7 @@ export const AUTHOR_ROUTES: AuthorRoute[] = [
   },
   {
     slug: "taganay-podgotovka",
-    category: "Подготовка",
+    category: "Спортивный туризм",
     title: "Таганай · подготовка",
     duration: "2–3 дня",
     level: "Средний–сложный",
@@ -852,7 +852,7 @@ export const AUTHOR_ROUTES: AuthorRoute[] = [
   },
   {
     slug: "kirgiziya-podgotovka",
-    category: "Подготовка",
+    category: "Спортивный туризм",
     title: "Киргизия · подготовка на Урале",
     duration: "3–5 дней",
     level: "Средний",
