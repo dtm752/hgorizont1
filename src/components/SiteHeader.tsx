@@ -19,26 +19,39 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
     syncLanguage(lang);
   }, [lang]);
 
-  type NavItem =
-    | { label: string; hash: string; to?: undefined; accent?: boolean }
-    | { label: string; to: "/marshruty" | "/programmy"; hash?: undefined; accent?: boolean };
+  type NavItem = {
+    label: string;
+    detail: string;
+    to?: "/marshruty" | "/programmy";
+    hash?: string;
+  };
 
   const navLinks: NavItem[] = [
-    { to: "/marshruty", label: isEn ? "Routes" : "Маршруты" },
-    { to: "/programmy", label: isEn ? "Programs" : "Программы" },
-    { hash: "guide", label: isEn ? "Our team" : "Команда" },
+    {
+      to: "/marshruty",
+      label: isEn ? "Routes" : "Маршруты",
+      detail: isEn ? "Mountains · rivers" : "Горы · Реки",
+    },
+    {
+      to: "/programmy",
+      label: isEn ? "People" : "Люди",
+      detail: isEn ? "Family & corporate programs" : "Семейные и корпоративные программы",
+    },
+    {
+      hash: "guide",
+      label: isEn ? "Team" : "Команда",
+      detail: isEn ? "Guides & partners" : "Гиды и партнёры",
+    },
   ];
 
-  const navItemClass = (accent?: boolean) =>
-    `whitespace-nowrap py-2 text-[13px] font-medium tracking-wide transition-colors ${
-      accent
-        ? "text-destructive hover:text-turquoise"
-        : "text-foreground hover:text-turquoise"
-    }`;
+  const desktopNavClass =
+    "group flex min-w-0 flex-col items-start py-1.5 transition-colors";
+  const mobileNavClass =
+    "flex flex-col gap-1 py-3 text-foreground transition-colors hover:text-turquoise";
 
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-stone-surface/95 backdrop-blur-md">
-      <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-1.5 sm:px-8 sm:py-2 lg:flex lg:justify-between lg:gap-6">
+      <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-1.5 sm:px-8 sm:py-2 xl:flex xl:justify-between xl:gap-5">
         <Link
           to={homePath}
           className="flex min-w-0 shrink-0 items-center"
@@ -49,44 +62,51 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
           }
         >
           <img
-            src={LOGO.header}
-            srcSet={LOGO.headerSrcSet}
-            sizes="(min-width: 640px) 260px, 200px"
+            src={LOGO.full}
+            srcSet={LOGO.fullSrcSet}
+            sizes="(min-width: 1280px) 270px, (min-width: 640px) 240px, 220px"
             alt={t("common.logoAlt", "Хрустальный Горизонт. Горы. Реки. Люди.")}
-            className="h-[64px] w-auto max-w-[200px] object-contain object-left sm:h-[80px] sm:max-w-[260px]"
-            width={LOGO.headerWidth}
-            height={LOGO.headerHeight}
+            className="h-[72px] w-auto max-w-[220px] object-contain object-left sm:h-[92px] sm:max-w-[270px]"
+            width={LOGO.fullWidth}
+            height={LOGO.fullHeight}
             decoding="async"
           />
         </Link>
 
         <nav
-          className="hidden items-center gap-4 lg:flex"
+          className="hidden min-w-0 items-center gap-4 xl:flex"
           aria-label={isEn ? t("header.primaryNavigation") : t("header.mainNavigation")}
         >
-          {navLinks.map((item) =>
-            item.to ? (
-              <Link
-                key={item.to}
-                to={item.to}
-                className={navItemClass(item.accent)}
-              >
-                {item.label}
+          {navLinks.map((item) => {
+            const content = (
+              <>
+                <span className="text-[13px] font-semibold leading-tight tracking-wide text-foreground group-hover:text-turquoise">
+                  {item.label}
+                </span>
+                <span className="mt-1 max-w-[190px] text-[10px] leading-[1.25] text-muted-foreground group-hover:text-turquoise">
+                  {item.detail}
+                </span>
+              </>
+            );
+
+            return item.to ? (
+              <Link key={item.to} to={item.to} className={desktopNavClass}>
+                {content}
               </Link>
             ) : (
               <Link
                 key={item.hash}
                 to={homePath}
                 hash={item.hash}
-                className={navItemClass(item.accent)}
+                className={desktopNavClass}
               >
-                {item.label}
+                {content}
               </Link>
-            ),
-          )}
+            );
+          })}
         </nav>
 
-        <div className="hidden shrink-0 items-center gap-3.5 lg:flex">
+        <div className="hidden shrink-0 items-center gap-3.5 xl:flex">
           <div
             className="flex items-center border border-border bg-card/60 text-xs font-medium"
             role="group"
@@ -122,7 +142,7 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
           </Link>
         </div>
 
-        <div className="flex shrink-0 items-center gap-2 lg:hidden">
+        <div className="flex shrink-0 items-center gap-2 xl:hidden">
           <Link
             to={isEn ? "/" : "/en"}
             className="inline-flex min-h-11 min-w-11 items-center justify-center border border-border bg-card/60 px-2.5 text-xs font-medium text-foreground"
@@ -160,22 +180,25 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
         <nav
           id="mobile-nav"
           aria-label={isEn ? t("header.mobileNavigation") : t("header.mobileNavigationRu")}
-          className="border-t border-border bg-stone-surface px-4 py-4 lg:hidden"
+          className="border-t border-border bg-stone-surface px-4 py-4 xl:hidden"
         >
           <div className="flex flex-col divide-y divide-border">
-            {navLinks.map((item) =>
-              item.to ? (
+            {navLinks.map((item) => {
+              const content = (
+                <>
+                  <span className="text-sm font-semibold leading-tight">{item.label}</span>
+                  <span className="text-xs leading-snug text-muted-foreground">{item.detail}</span>
+                </>
+              );
+
+              return item.to ? (
                 <Link
                   key={item.to}
                   to={item.to}
                   onClick={() => setOpen(false)}
-                  className={`py-3 text-sm font-medium transition-colors ${
-                    item.accent
-                      ? "text-destructive hover:text-turquoise"
-                      : "text-foreground hover:text-turquoise"
-                  }`}
+                  className={mobileNavClass}
                 >
-                  {item.label}
+                  {content}
                 </Link>
               ) : (
                 <Link
@@ -183,12 +206,12 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
                   to={homePath}
                   hash={item.hash}
                   onClick={() => setOpen(false)}
-                  className="py-3 text-sm font-medium text-foreground transition-colors hover:text-turquoise"
+                  className={mobileNavClass}
                 >
-                  {item.label}
+                  {content}
                 </Link>
-              ),
-            )}
+              );
+            })}
             <div className="pt-4">
               <Link
                 to={homePath}
