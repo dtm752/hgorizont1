@@ -150,7 +150,7 @@ function DirectionsPage() {
                     </div>
                     <div>
                       <dt className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-                        Ориентировочная стоимость
+                        Демо-ориентир на участника
                       </dt>
                       <dd className="mt-1 font-semibold text-foreground/90">
                         {DEMO_DIRECTION_PRICES[direction.slug] ?? "по запросу"}

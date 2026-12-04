@@ -101,7 +101,7 @@ function BookingPage() {
               </h3>
               <ul className="mt-3 space-y-2 text-sm leading-relaxed text-foreground/90">
                 <li>маршрут и число дней;</li>
-                <li>сколько человек в группе (до 15);</li>
+                <li>число участников и подходящая конфигурация группы;</li>
                 <li>трансфер и квадро-заброска;</li>
                 <li>проживание и питание;</li>
                 <li>аренда снаряжения.</li>
@@ -109,10 +109,10 @@ function BookingPage() {
             </div>
             <div>
               <h3 className="text-xs font-semibold tracking-wider text-turquoise uppercase">
-                Всегда входит
+                Организационная основа
               </h3>
               <ul className="mt-3 space-y-2 text-sm leading-relaxed text-foreground/90">
-                <li>работа гида-проводника;</li>
+                <li>работа инструктора-проводника;</li>
                 <li>организация маршрута и логистики;</li>
                 <li>групповая безопасность: аптечка и связь;</li>
                 <li>инструктаж перед выходом.</li>

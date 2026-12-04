@@ -88,7 +88,7 @@ function TravelCatalogPage() {
               </div>
               <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
                 Выезд из Белорецка, сопровождение гида и возвращение в тот же день.
-                Группы до 15 участников.
+                Вместимость и состав сопровождения зависят от выбранного маршрута и конфигурации выезда.
               </p>
             </div>
 
