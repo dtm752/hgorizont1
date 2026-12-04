@@ -19,12 +19,19 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
     syncLanguage(lang);
   }, [lang]);
 
-  type NavItem = {
-    label: string;
-    detail: string;
-    to?: "/marshruty" | "/programmy";
-    hash?: string;
-  };
+  type NavItem =
+    | {
+        label: string;
+        detail: string;
+        to: "/marshruty" | "/programmy";
+        hash?: undefined;
+      }
+    | {
+        label: string;
+        detail: string;
+        hash: string;
+        to?: undefined;
+      };
 
   const navLinks: NavItem[] = [
     {
