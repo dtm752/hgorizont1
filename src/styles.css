@@ -910,7 +910,11 @@
     border-color: color-mix(in oklch, var(--border) 75%, var(--sand));
     box-shadow: 14px 14px 0 color-mix(in oklch, var(--sand) 28%, transparent);
   }
-  .guide-portrait-frame::after {
+  .guide-portrait-shell {
+    position: relative;
+    isolation: isolate;
+  }
+  .guide-portrait-shell::after {
     position: absolute;
     top: -1px;
     right: -1px;
