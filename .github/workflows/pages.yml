@@ -55,7 +55,7 @@ jobs:
           for page in $(find dist -name index.html); do
             grep -q '<meta name="robots" content="noindex,nofollow" />' "$page"
           done
-          echo "prerender ok: $page_count pages; noindex verified on every page""
+          echo "prerender ok: $page_count pages; noindex verified on every page"
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact
