@@ -10,7 +10,7 @@ export function FormatComparison() {
   return (
     <section
       id="formats"
-      className="border-b border-border bg-background py-16 sm:py-24"
+      className="format-comparison border-b border-border bg-background py-16 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -27,7 +27,7 @@ export function FormatComparison() {
           </p>
         </div>
 
-        <ul className="mt-10 grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="format-comparison-grid mt-10 grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
           {TRAVEL_FORMATS.map((format) => (
             <li
               key={format.id}
