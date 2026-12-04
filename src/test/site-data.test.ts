@@ -115,13 +115,13 @@ describe("brand assets", () => {
   it("logo assets are built from BASE_URL so they survive the GitHub Pages subpath", () => {
     // Hardcoding "/assets/..." breaks on Pages, where the app lives under
     // /hgorizont-test/. Both logo URLs must go through BASE_URL.
-    expect(LOGO.header).toBe(`${import.meta.env.BASE_URL}assets/logo-header.webp`);
+    expect(LOGO.header).toBe(`${import.meta.env.BASE_URL}assets/logo-approved.webp`);
     expect(LOGO.full).toBe(`${import.meta.env.BASE_URL}assets/logo-approved.webp`);
   });
 
   it("logo srcsets offer 640 and 1280 candidates", () => {
-    expect(LOGO.headerSrcSet).toContain("logo-header-640.webp 640w");
-    expect(LOGO.headerSrcSet).toContain("logo-header-1280.webp 1280w");
+    expect(LOGO.headerSrcSet).toContain("logo-approved-640.webp 640w");
+    expect(LOGO.headerSrcSet).toContain("logo-approved-1280.webp 1280w");
     expect(LOGO.fullSrcSet).toContain("logo-approved-640.webp 640w");
     expect(LOGO.fullSrcSet).toContain("logo-approved-1280.webp 1280w");
   });
@@ -132,9 +132,11 @@ describe("brand assets", () => {
     expect(LOGO.fullWidth).toBe(1280);
     expect(LOGO.fullHeight).toBe(460);
     expect(LOGO.headerWidth).toBe(1280);
-    expect(LOGO.headerHeight).toBe(403);
-    // Лок-ап без подписи ниже полного: в шапке название крупнее.
-    expect(LOGO.headerHeight).toBeLessThan(LOGO.fullHeight);
+    expect(LOGO.headerHeight).toBe(460);
+    // В шапке и подвале используется один полный лок-ап с фирменной подписью.
+    expect(LOGO.header).toBe(LOGO.full);
+    expect(LOGO.headerSrcSet).toBe(LOGO.fullSrcSet);
+    expect(LOGO.headerHeight).toBe(LOGO.fullHeight);
   });
 
   it("ASSETS.logo points at the full lockup", () => {
