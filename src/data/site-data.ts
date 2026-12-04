@@ -56,14 +56,8 @@ export const SITE_URL = "https://hgorizont.ru";
 export const OG_IMAGE = `${SITE_URL}/assets/og-image.jpg`;
 
 /**
- * Утверждённый полный логотип с подписью «Горы. Реки. Люди.».
- * Одна и та же версия используется в шапке и подвале, чтобы слоган
- * оставался неотделимой частью фирменного знака.
- */
-/**
- * Утверждённый полный логотип с подписью «Горы. Реки. Люди.».
- * В шапке и подвале используется одна и та же версия, чтобы слоган
- * оставался неотделимой частью фирменного знака.
+ * SVG logo family. The compact header and full landscape lockup are separate
+ * compositions so the brand name stays readable at small screen widths.
  */
 export const LOGO = {
   /** Compact, wordmark-first SVG for the sticky site header. */
