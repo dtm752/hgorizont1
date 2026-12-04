@@ -87,7 +87,7 @@ function TravelCatalogPage() {
       <SiteHeader lang="ru" />
 
       <main className="flex-1">
-        <section className="border-b border-border bg-stone-surface py-16 sm:py-20">
+        <section className="catalog-hero border-b border-border bg-stone-surface py-16 sm:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-8">
             <p className="editorial-eyebrow text-turquoise">Маршруты · Горы. Реки.</p>
             <h1 className="mt-3 max-w-4xl text-4xl leading-[1.05] font-semibold sm:text-6xl">
@@ -106,7 +106,7 @@ function TravelCatalogPage() {
                 ["#sport-tourism", "Спортивный туризм"],
                 ["#gastronomy-trips", "Гастрономические маршруты"],
               ].map(([href, label]) => (
-                <a key={href} href={href} className="border border-border bg-card/70 px-3 py-2 text-xs font-medium text-foreground transition-colors hover:border-primary hover:text-turquoise">
+                <a key={href} href={href} className="catalog-pill border border-border bg-card/70 px-3 py-2 text-xs font-medium text-foreground transition-colors hover:border-primary hover:text-turquoise">
                   {label}
                 </a>
               ))}
@@ -122,7 +122,7 @@ function TravelCatalogPage() {
             <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div>
                 <p className="editorial-eyebrow text-turquoise">Горы</p>
-                <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">Горные маршруты выходного дня</h2>
+                <h2 className="catalog-section-heading mt-2 text-3xl font-semibold sm:text-4xl">Горные маршруты выходного дня</h2>
               </div>
               <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
                 Выезд из Белорецка, сопровождение гида и возвращение в тот же день.
@@ -132,7 +132,7 @@ function TravelCatalogPage() {
 
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {DAY_ROUTES.map((route) => (
-                <article key={route.slug} className="flex flex-col border border-border bg-card">
+                <article key={route.slug} className="catalog-route-card flex flex-col border border-border bg-card">
                   <Link to={route.slug} className="block overflow-hidden">
                     <Picture
                       name={route.imageName}
@@ -178,7 +178,7 @@ function TravelCatalogPage() {
           </div>
         </section>
 
-        <section className="border-y border-border bg-stone-warm py-14 sm:py-20">
+        <section className="catalog-format-section border-y border-border bg-stone-warm py-14 sm:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-8">
             <div className="mb-10">
               <p className="editorial-eyebrow text-turquoise">Форматы путешествий</p>
@@ -198,12 +198,12 @@ function TravelCatalogPage() {
                   <section key={group.id} id={group.id} className="scroll-mt-24">
                     <div className="mb-6">
                       <p className="editorial-eyebrow text-turquoise">{group.category}</p>
-                      <h3 className="mt-2 text-2xl font-semibold sm:text-3xl">{group.title}</h3>
+                      <h3 className="catalog-section-heading mt-2 text-2xl font-semibold sm:text-3xl">{group.title}</h3>
                       <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">{group.description}</p>
                     </div>
                     <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
                       {routes.map((route) => (
-                        <article key={route.slug} id={route.slug} className="flex scroll-mt-24 flex-col border border-border bg-card p-6">
+                        <article key={route.slug} id={route.slug} className="catalog-route-card flex scroll-mt-24 flex-col border border-border bg-card p-6">
                           <div className="flex items-center justify-between gap-3">
                             <span className="text-[10px] font-semibold tracking-[0.14em] text-turquoise uppercase">{route.level}</span>
                             <span className="shrink-0 text-xs text-muted-foreground">{route.duration}</span>
@@ -234,7 +234,7 @@ function TravelCatalogPage() {
           </div>
         </section>
 
-        <section id="splavy" className="scroll-mt-24 grid bg-graphite text-graphite-foreground lg:grid-cols-12">
+        <section id="splavy" className="catalog-river-feature scroll-mt-24 grid bg-graphite text-graphite-foreground lg:grid-cols-12">
           <div className="relative min-h-[300px] lg:col-span-5 lg:min-h-[480px]">
             <Picture name="rafting" alt="Сплав по реке Белой среди скал Южного Урала" sizes="(min-width: 1024px) 42vw, 100vw" className="h-full w-full object-cover" />
           </div>
@@ -271,7 +271,7 @@ function TravelCatalogPage() {
                 { title: "Большой Урал", duration: "3 дня", price: "от 27 900 ₽", description: "Ялангас, Инзерские Зубчатки и Айгир — три разных характера Южного Урала." },
                 { title: "Горная неделя", duration: "7 дней", price: "от 54 900 ₽", description: "Неделя радиальных выходов из Белорецка: Малиновая, Каменная река, Ялангас, Инзерские Зубчатки и Айгир." },
               ].map((trip) => (
-                <article key={trip.title} className="flex flex-col border border-border bg-card p-6">
+                <article key={trip.title} className="mineral-expedition-card flex flex-col border border-border bg-card p-6">
                   <p className="text-xs font-semibold tracking-wider text-turquoise uppercase">{trip.duration}</p>
                   <h3 className="mt-3 text-xl font-semibold">{trip.title}</h3>
                   <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{trip.description}</p>

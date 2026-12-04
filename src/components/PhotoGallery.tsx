@@ -46,7 +46,7 @@ export function PhotoGallery({ lang = "ru" }: PhotoGalleryProps) {
               key={item.src}
               type="button"
               onClick={() => setActiveIndex(idx)}
-              className={`group relative overflow-hidden bg-graphite text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${spanClass} ${heightClass}`}
+              className={`mineral-gallery__item group relative overflow-hidden bg-graphite text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${spanClass} ${heightClass}`}
             >
               <Picture
                 name={item.imageName}

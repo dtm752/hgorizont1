@@ -349,3 +349,681 @@
   font-display: swap;
   src: url('./assets/fonts/q5uCsoe9Lv5t7Meb31EcExN8hA.woff2') format('woff2');
 }
+
+
+/* ===== Хрустальный горизонт · минеральная визуальная система ===== */
+:root {
+  --mineral-paper: oklch(0.963 0.012 86);
+  --mineral-chalk: oklch(0.987 0.006 92);
+  --mineral-ink: oklch(0.225 0.038 197);
+  --mineral-water: oklch(0.605 0.074 190);
+  --mineral-water-soft: oklch(0.82 0.052 190);
+  --mineral-sand: oklch(0.835 0.052 82);
+  --mineral-line: oklch(0.82 0.018 178);
+  --mineral-shadow: 0 22px 54px oklch(0.24 0.03 195 / 0.12);
+}
+
+@layer components {
+  /* Навигация: тонкая грань, а не тяжёлая панель */
+  .site-header {
+    position: relative;
+    isolation: isolate;
+    box-shadow: 0 8px 26px oklch(0.22 0.03 195 / 0.045);
+  }
+  .site-header::after {
+    position: absolute;
+    z-index: 2;
+    right: max(1rem, calc((100vw - 80rem) / 2));
+    bottom: -1px;
+    left: max(1rem, calc((100vw - 80rem) / 2));
+    height: 1px;
+    content: "";
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, var(--turquoise-soft) 18%, var(--sand) 52%, transparent 88%);
+    opacity: .75;
+  }
+  .site-header__nav-item {
+    position: relative;
+    transition: background-color .24s ease, color .24s ease;
+  }
+  .site-header__nav-item[aria-current="page"] {
+    background: color-mix(in oklch, var(--card) 76%, transparent);
+  }
+  .site-header__nav-item[aria-current="page"]::before {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 38px;
+    height: 1px;
+    content: "";
+    transform: translateX(-50%);
+    background: linear-gradient(90deg, transparent, var(--turquoise), transparent);
+  }
+  .site-header__mobile-item {
+    border-image: linear-gradient(180deg, var(--turquoise), var(--sand)) 1;
+  }
+
+  /* Первый экран: фотография — главный герой, кристалл — тихая геометрия */
+  .home-hero {
+    isolation: isolate;
+    min-height: clamp(640px, 76vw, 790px);
+    background:
+      radial-gradient(ellipse at 72% 22%, oklch(0.67 0.035 190 / .20), transparent 38%),
+      var(--graphite-deep);
+  }
+  .home-hero__scrim {
+    background:
+      linear-gradient(96deg,
+        oklch(0.16 0.035 196 / .92) 0%,
+        oklch(0.19 0.04 196 / .73) 43%,
+        oklch(0.19 0.04 196 / .20) 100%),
+      linear-gradient(0deg, oklch(0.15 0.04 196 / .72), transparent 48%);
+  }
+  .home-hero__facets {
+    position: absolute;
+    z-index: 1;
+    top: 8%;
+    right: -4.5rem;
+    width: min(56vw, 760px);
+    height: 88%;
+    pointer-events: none;
+    opacity: .48;
+    clip-path: polygon(50% 0, 100% 18%, 87% 82%, 50% 100%, 13% 82%, 0 18%);
+    border: 1px solid oklch(0.9 0.025 185 / .55);
+    background:
+      linear-gradient(31deg, transparent 49.75%, oklch(0.91 0.035 188 / .22) 49.9%, transparent 50.1%),
+      linear-gradient(149deg, transparent 49.75%, oklch(0.91 0.035 188 / .18) 49.9%, transparent 50.1%),
+      linear-gradient(90deg, transparent 49.8%, oklch(0.91 0.035 188 / .14) 50%, transparent 50.2%);
+    background-size: 100% 100%;
+  }
+  .home-hero__facets::before,
+  .home-hero__facets::after {
+    position: absolute;
+    content: "";
+    inset: 10% 12%;
+    border: 1px solid oklch(0.9 0.025 185 / .24);
+    clip-path: polygon(50% 0, 100% 22%, 79% 100%, 20% 100%, 0 22%);
+  }
+  .home-hero__facets::after {
+    inset: 21% 24%;
+    transform: rotate(180deg);
+    opacity: .65;
+  }
+  .home-hero__content {
+    padding-top: clamp(4.5rem, 10vw, 8rem);
+    padding-bottom: clamp(3.5rem, 7vw, 6rem);
+  }
+  .home-hero__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: .9rem;
+    padding: .55rem .8rem;
+    border: 1px solid oklch(0.9 0.025 185 / .26);
+    background: oklch(0.15 0.035 196 / .28);
+    backdrop-filter: blur(8px);
+  }
+  .home-hero__eyebrow::before {
+    width: 7px;
+    height: 7px;
+    content: "";
+    transform: rotate(45deg);
+    background: var(--sand);
+    box-shadow: 0 0 0 4px oklch(0.83 0.05 82 / .12);
+  }
+  .home-hero__title {
+    max-width: 920px;
+    text-shadow: 0 5px 28px oklch(0.12 0.03 195 / .22);
+    letter-spacing: -.052em;
+  }
+  .home-hero__title span {
+    display: inline;
+    text-shadow: none;
+  }
+  .home-hero__lead {
+    max-width: 650px;
+    padding-left: 1.15rem;
+    border-left: 1px solid color-mix(in oklch, var(--turquoise-soft) 72%, transparent);
+    color: color-mix(in oklch, var(--graphite-foreground) 94%, transparent);
+  }
+  .home-hero__facts {
+    max-width: 760px;
+    border-color: oklch(0.9 0.025 185 / .3);
+  }
+  .home-hero__facts p {
+    display: inline-flex;
+    align-items: baseline;
+    gap: .35rem;
+    min-height: 25px;
+  }
+  .home-hero__facts p + p {
+    position: relative;
+  }
+  .home-hero__facts p + p::before {
+    width: 1px;
+    height: 16px;
+    margin-right: .5rem;
+    content: "";
+    background: oklch(0.9 0.025 185 / .25);
+  }
+
+  /* Интро: кристаллическая структура в фоне, текст остаётся главным */
+  .crystal-intro {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background:
+      linear-gradient(110deg, var(--mineral-chalk), oklch(0.97 0.012 88) 58%, oklch(0.94 0.018 180));
+  }
+  .crystal-intro::before {
+    position: absolute;
+    z-index: -1;
+    top: -35%;
+    right: -5%;
+    width: min(48vw, 640px);
+    height: 170%;
+    content: "";
+    transform: rotate(18deg);
+    opacity: .42;
+    background:
+      repeating-linear-gradient(132deg, transparent 0 34px, oklch(0.58 0.055 190 / .13) 35px, transparent 36px 72px),
+      linear-gradient(145deg, transparent 30%, oklch(0.84 0.05 85 / .17) 30.2% 30.7%, transparent 31%);
+    clip-path: polygon(50% 0, 100% 20%, 82% 82%, 50% 100%, 18% 82%, 0 20%);
+  }
+  .crystal-intro__label {
+    position: relative;
+    padding-top: .5rem;
+  }
+  .crystal-intro__label::after {
+    display: block;
+    width: 42px;
+    height: 1px;
+    margin-top: 1.35rem;
+    content: "";
+    background: linear-gradient(90deg, var(--turquoise), var(--sand));
+  }
+
+  /* Маршруты — редакторская галерея, не однотипная сетка карточек */
+  .mineral-routes {
+    position: relative;
+    overflow: hidden;
+    background:
+      linear-gradient(180deg, var(--mineral-paper), oklch(0.95 0.012 170));
+  }
+  .mineral-routes::before {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: min(34vw, 440px);
+    height: 1px;
+    content: "";
+    background: linear-gradient(90deg, transparent, var(--sand), var(--turquoise));
+    opacity: .7;
+  }
+  .mineral-route-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-color: color-mix(in oklch, var(--border) 78%, var(--sand));
+    box-shadow: 0 1px 0 oklch(1 0 0 / .72);
+    transition: transform .35s cubic-bezier(.2,.75,.25,1), box-shadow .35s ease, border-color .35s ease;
+  }
+  .mineral-route-card::before {
+    position: absolute;
+    z-index: 3;
+    top: 0;
+    right: 0;
+    width: 48px;
+    height: 48px;
+    content: "";
+    pointer-events: none;
+    background: linear-gradient(135deg, transparent 49%, color-mix(in oklch, var(--turquoise) 72%, var(--sand)) 50%, color-mix(in oklch, var(--turquoise) 72%, var(--sand)) 52%, transparent 53%);
+    opacity: .72;
+  }
+  .mineral-route-card:hover {
+    transform: translateY(-5px);
+    border-color: color-mix(in oklch, var(--turquoise) 44%, var(--border));
+    box-shadow: var(--mineral-shadow);
+  }
+  .mineral-route-card__media {
+    isolation: isolate;
+    min-height: 250px;
+    background: var(--graphite-deep);
+  }
+  .mineral-route-card__media picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .mineral-route-card__media::after {
+    position: absolute;
+    z-index: 1;
+    inset: 42% 0 0;
+    content: "";
+    pointer-events: none;
+    background: linear-gradient(0deg, oklch(0.16 0.035 196 / .48), transparent);
+  }
+  .mineral-route-card__index {
+    z-index: 2;
+    border: 1px solid oklch(0.94 0.02 185 / .22);
+    backdrop-filter: blur(8px);
+  }
+  .mineral-route-card__body {
+    position: relative;
+    z-index: 1;
+    background: linear-gradient(145deg, var(--card), color-mix(in oklch, var(--card) 95%, var(--sand)));
+  }
+
+  /* Река — второй большой визуальный герой. Линии напоминают течение и горизонтали карты */
+  .river-feature {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at 95% 18%, oklch(0.52 0.06 190 / .22), transparent 34%),
+      var(--graphite-deep);
+  }
+  .river-feature::before {
+    position: absolute;
+    z-index: -1;
+    top: -12%;
+    right: -12%;
+    width: 72%;
+    height: 125%;
+    content: "";
+    pointer-events: none;
+    opacity: .26;
+    background:
+      repeating-radial-gradient(ellipse at 82% 45%, transparent 0 24px, oklch(0.83 0.045 190 / .34) 25px, transparent 26px 48px);
+    transform: rotate(-11deg);
+  }
+  .river-feature__media {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .river-feature__media::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+    pointer-events: none;
+    background:
+      linear-gradient(90deg, transparent 70%, oklch(0.19 0.04 196 / .20)),
+      linear-gradient(0deg, oklch(0.16 0.035 196 / .16), transparent 45%);
+  }
+  .river-feature__copy {
+    position: relative;
+    z-index: 1;
+    padding-top: clamp(3.5rem, 7vw, 6rem);
+    padding-bottom: clamp(3.5rem, 7vw, 6rem);
+  }
+  .river-feature__kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: .7rem;
+  }
+  .river-feature__kicker::before {
+    width: 28px;
+    height: 1px;
+    content: "";
+    background: var(--sand);
+  }
+  .river-feature h2 {
+    max-width: 620px;
+    letter-spacing: -.045em;
+  }
+
+  /* Многодневные форматы и программы — карточки с каменной кромкой */
+  .mineral-expeditions {
+    background:
+      linear-gradient(180deg, var(--mineral-chalk), var(--mineral-paper));
+  }
+  .mineral-expedition-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-color: color-mix(in oklch, var(--border) 82%, var(--sand));
+    background:
+      linear-gradient(150deg, var(--card) 0%, color-mix(in oklch, var(--card) 94%, var(--sand)) 100%);
+    transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+  }
+  .mineral-expedition-card::after {
+    position: absolute;
+    z-index: -1;
+    top: -1px;
+    right: -1px;
+    width: 66px;
+    height: 66px;
+    content: "";
+    background: linear-gradient(135deg, transparent 49%, oklch(0.62 0.07 190 / .16) 50% 51%, transparent 52%);
+  }
+  .mineral-expedition-card:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in oklch, var(--turquoise) 45%, var(--border));
+    box-shadow: 0 14px 35px oklch(0.24 0.03 195 / .08);
+  }
+
+  /* Четыре маршрута выбора — разный ритм внутри единой системы */
+  .format-comparison-grid > li {
+    position: relative;
+    overflow: hidden;
+    background:
+      linear-gradient(150deg, var(--card), color-mix(in oklch, var(--card) 94%, var(--sand)));
+    transition: background-color .25s ease, transform .3s ease, box-shadow .3s ease;
+  }
+  .format-comparison-grid > li::before {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 2px;
+    content: "";
+    transform: scaleX(.24);
+    transform-origin: left;
+    background: linear-gradient(90deg, var(--turquoise), var(--sand));
+    transition: transform .35s ease;
+  }
+  .format-comparison-grid > li:hover {
+    z-index: 1;
+    transform: translateY(-4px);
+    box-shadow: var(--mineral-shadow);
+  }
+  .format-comparison-grid > li:hover::before {
+    transform: scaleX(1);
+  }
+
+  /* Блок доверия: собранная минеральная матрица */
+  .trust-story {
+    position: relative;
+    overflow: hidden;
+    background:
+      linear-gradient(110deg, var(--mineral-chalk), var(--card) 65%);
+  }
+  .trust-facts {
+    box-shadow: 0 0 0 1px color-mix(in oklch, var(--border) 76%, var(--sand));
+  }
+  .trust-fact {
+    position: relative;
+    min-height: 190px;
+    background:
+      linear-gradient(135deg, var(--card), color-mix(in oklch, var(--card) 97%, var(--mineral-water-soft)));
+    transition: background-color .25s ease;
+  }
+  .trust-fact::after {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 30px;
+    height: 30px;
+    content: "";
+    background: linear-gradient(135deg, transparent 49%, color-mix(in oklch, var(--sand) 55%, transparent) 50% 52%, transparent 53%);
+  }
+  .trust-fact:hover {
+    background: color-mix(in oklch, var(--card) 91%, var(--mineral-water-soft));
+  }
+
+  /* Каталог маршрутов */
+  .catalog-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at 86% 10%, oklch(0.76 0.045 185 / .32), transparent 32%),
+      linear-gradient(118deg, var(--mineral-paper), oklch(0.94 0.018 175));
+  }
+  .catalog-hero::before {
+    position: absolute;
+    z-index: -1;
+    top: -30%;
+    right: -8%;
+    width: min(54vw, 720px);
+    height: 170%;
+    content: "";
+    opacity: .42;
+    transform: rotate(17deg);
+    background:
+      repeating-radial-gradient(ellipse at 70% 45%, transparent 0 28px, oklch(0.56 0.055 190 / .18) 29px, transparent 30px 58px);
+    clip-path: polygon(50% 0, 100% 18%, 88% 80%, 50% 100%, 12% 80%, 0 18%);
+  }
+  .catalog-hero__inner {
+    position: relative;
+    z-index: 1;
+    padding-top: clamp(4rem, 7vw, 6.2rem);
+    padding-bottom: clamp(4rem, 7vw, 6.2rem);
+  }
+  .catalog-pill {
+    border-color: color-mix(in oklch, var(--border) 72%, var(--turquoise));
+    background: color-mix(in oklch, var(--card) 78%, transparent);
+    backdrop-filter: blur(8px);
+    transition: background-color .2s ease, border-color .2s ease, transform .2s ease;
+  }
+  .catalog-pill:hover {
+    transform: translateY(-2px);
+    border-color: var(--turquoise);
+    background: var(--card);
+  }
+  .catalog-section-heading {
+    position: relative;
+    padding-left: 1rem;
+    border-left: 1px solid var(--turquoise);
+  }
+  .catalog-route-card {
+    position: relative;
+    overflow: hidden;
+    border-color: color-mix(in oklch, var(--border) 80%, var(--sand));
+    transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+  }
+  .catalog-route-card:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in oklch, var(--turquoise) 42%, var(--border));
+    box-shadow: var(--mineral-shadow);
+  }
+  .catalog-river-feature {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at 92% 20%, oklch(0.55 0.065 190 / .18), transparent 34%),
+      var(--graphite-deep);
+  }
+  .catalog-river-feature::after {
+    position: absolute;
+    z-index: -1;
+    top: -20%;
+    right: -12%;
+    width: 55%;
+    height: 140%;
+    content: "";
+    opacity: .22;
+    background: repeating-radial-gradient(ellipse at 65% 50%, transparent 0 22px, oklch(0.82 0.04 190 / .35) 23px, transparent 24px 46px);
+    transform: rotate(-10deg);
+  }
+
+  /* Детальная страница маршрута */
+  .route-detail-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 560px;
+    display: flex;
+    align-items: flex-end;
+  }
+  .route-detail-hero::after {
+    position: absolute;
+    z-index: 1;
+    top: 8%;
+    right: -2rem;
+    width: min(42vw, 520px);
+    height: 80%;
+    content: "";
+    pointer-events: none;
+    border: 1px solid oklch(0.9 0.025 185 / .18);
+    clip-path: polygon(50% 0, 100% 20%, 86% 82%, 50% 100%, 14% 82%, 0 20%);
+  }
+  .route-detail-hero__content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding-top: clamp(5rem, 9vw, 8rem);
+    padding-bottom: clamp(4rem, 8vw, 7rem);
+  }
+  .route-detail-panel {
+    position: relative;
+    overflow: hidden;
+    border-color: color-mix(in oklch, var(--border) 80%, var(--sand));
+    background: linear-gradient(145deg, var(--card), color-mix(in oklch, var(--card) 95%, var(--sand)));
+  }
+  .route-detail-panel::before {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 52px;
+    height: 52px;
+    content: "";
+    background: linear-gradient(135deg, transparent 49%, oklch(0.62 0.07 190 / .15) 50% 52%, transparent 53%);
+  }
+
+  .mineral-gallery button {
+    position: relative;
+    isolation: isolate;
+    border: 1px solid oklch(0.95 0.01 185 / .16);
+    transition: border-color .25s ease, transform .35s ease, box-shadow .35s ease;
+  }
+  .mineral-gallery button:hover {
+    z-index: 1;
+    transform: translateY(-3px);
+    border-color: var(--turquoise-soft);
+    box-shadow: 0 18px 42px oklch(0.16 0.035 196 / .18);
+  }
+
+
+  .guide-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at 88% 14%, oklch(0.76 0.045 185 / .24), transparent 34%),
+      var(--mineral-paper);
+  }
+  .guide-portrait-frame {
+    position: relative;
+    isolation: isolate;
+    border-color: color-mix(in oklch, var(--border) 75%, var(--sand));
+    box-shadow: 14px 14px 0 color-mix(in oklch, var(--sand) 28%, transparent);
+  }
+  .guide-portrait-shell {
+    position: relative;
+    isolation: isolate;
+  }
+  .guide-portrait-shell::after {
+    position: absolute;
+    top: -1px;
+    right: -1px;
+    width: 64px;
+    height: 64px;
+    content: "";
+    pointer-events: none;
+    background: linear-gradient(135deg, transparent 49%, var(--turquoise-soft) 50% 51%, transparent 52%);
+  }
+  .program-detail-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at 90% 4%, oklch(0.56 0.065 190 / .2), transparent 35%),
+      var(--graphite);
+  }
+  .program-detail-hero::after {
+    position: absolute;
+    z-index: -1;
+    top: -17%;
+    right: -4rem;
+    width: min(48vw, 600px);
+    height: 130%;
+    content: "";
+    opacity: .3;
+    border: 1px solid oklch(0.9 0.025 185 / .28);
+    clip-path: polygon(50% 0, 100% 18%, 86% 82%, 50% 100%, 14% 82%, 0 18%);
+    background:
+      linear-gradient(32deg, transparent 49.8%, oklch(0.9 0.025 185 / .18) 50%, transparent 50.2%),
+      linear-gradient(148deg, transparent 49.8%, oklch(0.9 0.025 185 / .14) 50%, transparent 50.2%);
+  }
+  .program-detail-hero__inner {
+    position: relative;
+    z-index: 1;
+  }
+
+  .mineral-contact {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at 92% 6%, oklch(0.57 0.065 190 / .22), transparent 32%),
+      var(--graphite);
+  }
+  .mineral-contact::after {
+    position: absolute;
+    z-index: -1;
+    right: -6rem;
+    bottom: -18rem;
+    width: 38rem;
+    height: 38rem;
+    content: "";
+    transform: rotate(25deg);
+    border: 1px solid oklch(0.87 0.035 188 / .13);
+    clip-path: polygon(50% 0, 100% 20%, 85% 80%, 50% 100%, 15% 80%, 0 20%);
+  }
+
+  @media (max-width: 767px) {
+    .home-hero {
+      min-height: 680px;
+    }
+    .home-hero__facets {
+      top: 12%;
+      right: -35%;
+      width: 92%;
+      height: 72%;
+      opacity: .3;
+    }
+    .home-hero__content {
+      padding-top: 4.5rem;
+      padding-bottom: 3rem;
+    }
+    .home-hero__facts {
+      display: grid;
+      gap: .65rem;
+    }
+    .home-hero__facts p + p::before {
+      display: none;
+    }
+    .mineral-route-card__media {
+      min-height: 225px;
+    }
+    .river-feature::before,
+    .catalog-river-feature::after {
+      right: -42%;
+      width: 105%;
+    }
+    .route-detail-hero {
+      min-height: 610px;
+    }
+    .route-detail-hero::after {
+      right: -35%;
+      width: 80%;
+      opacity: .65;
+    }
+    .trust-fact {
+      min-height: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mineral-route-card,
+    .mineral-expedition-card,
+    .format-comparison-grid > li,
+    .catalog-pill,
+    .catalog-route-card,
+    .mineral-gallery button {
+      transition: none !important;
+    }
+  }
+}

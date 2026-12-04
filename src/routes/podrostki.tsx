@@ -60,8 +60,8 @@ function TeensPage() {
       <SiteHeader lang="ru" />
 
       <main className="flex-1">
-        <section className="border-b border-border bg-graphite py-16 text-graphite-foreground sm:py-24">
-          <div className="mx-auto max-w-7xl px-4 sm:px-8">
+        <section className="program-detail-hero border-b border-border bg-graphite py-16 text-graphite-foreground sm:py-24">
+          <div className="program-detail-hero__inner mx-auto max-w-7xl px-4 sm:px-8">
             <p className="editorial-eyebrow text-sand">Семейная программа · один день</p>
             <h1 className="mt-3 max-w-4xl text-4xl leading-[1.03] font-semibold sm:text-6xl">
               Родители и подростки:{" "}

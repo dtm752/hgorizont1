@@ -203,8 +203,8 @@ function ProgramsPage() {
       <SiteHeader lang="ru" />
 
       <main className="flex-1">
-        <section className="border-b border-border bg-stone-warm py-16 sm:py-20">
-          <div className="mx-auto max-w-7xl px-4 sm:px-8">
+        <section className="catalog-hero border-b border-border bg-stone-warm py-16 sm:py-20">
+          <div className="catalog-hero__inner mx-auto max-w-7xl px-4 sm:px-8">
             <p className="editorial-eyebrow text-turquoise">Программы · команды · семьи</p>
             <h1 className="mt-3 max-w-3xl text-4xl leading-[1.05] font-semibold sm:text-6xl">
               Программы, которые{" "}
@@ -253,7 +253,7 @@ function ProgramsPage() {
                   <article
                     key={program.slug}
                     id={program.slug}
-                    className="scroll-mt-24 border border-border bg-card p-6 sm:p-9"
+                    className="catalog-route-card scroll-mt-24 border border-border bg-card p-6 sm:p-9"
                   >
                     <p className="editorial-eyebrow text-turquoise">{program.eyebrow}</p>
                     <h3 className="mt-2 text-3xl font-semibold sm:text-4xl">

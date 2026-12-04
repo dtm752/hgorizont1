@@ -48,7 +48,7 @@ function BookingPage() {
           Информация для участников путешествий «Хрустальный горизонт»
         </p>
 
-        <section className="mt-12 border border-border bg-card p-6 sm:p-8">
+        <section className="route-detail-panel mt-12 border border-border bg-card p-6 sm:p-8">
           <p className="editorial-eyebrow text-turquoise">Связаться с организатором</p>
           <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">
             Уточнить ближайший выезд
@@ -81,7 +81,7 @@ function BookingPage() {
           </div>
         </section>
 
-        <section className="mt-12 border border-border bg-stone-warm p-6 sm:p-8">
+        <section className="route-detail-panel mt-12 border border-border bg-stone-warm p-6 sm:p-8">
           <p className="editorial-eyebrow text-turquoise">Цены и условия</p>
           <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">
             Из чего складывается стоимость

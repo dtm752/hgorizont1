@@ -7,7 +7,7 @@ import { TRUST_FACTS } from "@/data/site-data";
  */
 export function TrustSection() {
   return (
-    <section id="trust" className="border-b border-border bg-card py-16 sm:py-24">
+    <section id="trust" className="trust-story border-b border-border bg-card py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
@@ -29,9 +29,9 @@ export function TrustSection() {
           </div>
 
           <div className="lg:col-span-7 lg:pl-8">
-            <ul className="grid gap-px border border-border bg-border sm:grid-cols-2">
+            <ul className="trust-facts grid gap-px border border-border bg-border sm:grid-cols-2">
               {TRUST_FACTS.map((fact) => (
-                <li key={fact.title} className="bg-card p-6">
+                <li key={fact.title} className="trust-fact bg-card p-6">
                   <BadgeCheck className="h-5 w-5 text-turquoise" />
                   <h3 className="mt-3 text-lg font-semibold text-foreground">
                     {fact.title}

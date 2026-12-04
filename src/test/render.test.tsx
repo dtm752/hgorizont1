@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { cleanup, render, screen } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   RouterProvider,
@@ -14,6 +14,7 @@ import { routeTree } from "@/routeTree.gen";
  * тесты данных этого не замечали.
  */
 async function renderAt(path: string) {
+  cleanup();
   const queryClient = new QueryClient();
   const router = createRouter({
     routeTree,
@@ -36,6 +37,39 @@ async function renderAt(path: string) {
 }
 
 describe("rendered navigation", () => {
+  it("uses the South Ural mineral visual system on the homepage", async () => {
+    await renderAt("/");
+    expect(document.querySelector(".home-hero__facets")).toBeTruthy();
+    expect(document.querySelector(".crystal-intro")).toBeTruthy();
+    expect(document.querySelectorAll(".mineral-route-card").length).toBe(3);
+    expect(document.querySelector(".river-feature")).toBeTruthy();
+    expect(document.querySelector(".mineral-contact")).toBeTruthy();
+  });
+
+  it("carries the crystal and river visual language into the catalogue and route detail", async () => {
+    await renderAt("/marshruty");
+    expect(document.querySelector(".catalog-hero")).toBeTruthy();
+    expect(document.querySelector(".catalog-pill")).toBeTruthy();
+    expect(document.querySelector(".catalog-river-feature")).toBeTruthy();
+
+    await renderAt("/marshrut-yalangas");
+    expect(document.querySelector(".route-detail-hero")).toBeTruthy();
+    expect(document.querySelector(".route-detail-panel")).toBeTruthy();
+  });
+
+  it("uses the same visual shell on programmes, guide and family detail pages", async () => {
+    await renderAt("/programmy");
+    expect(document.querySelector(".catalog-hero")).toBeTruthy();
+    expect(document.querySelector(".catalog-route-card")).toBeTruthy();
+
+    await renderAt("/guide");
+    expect(document.querySelector(".guide-hero")).toBeTruthy();
+    expect(document.querySelector(".guide-portrait-frame")).toBeTruthy();
+
+    await renderAt("/podrostki");
+    expect(document.querySelector(".program-detail-hero")).toBeTruthy();
+  });
+
   it("shows expanded Russian menu labels, not translation keys", async () => {
     const links = await renderAt("/");
 

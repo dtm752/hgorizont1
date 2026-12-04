@@ -67,12 +67,12 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
   };
 
   const desktopNavClass =
-    "group relative flex min-w-0 flex-1 flex-col items-center justify-center border-x border-transparent px-3 py-2.5 text-center transition-all duration-200 hover:border-border/70 hover:bg-card/60 after:absolute after:bottom-0 after:left-1/2 after:h-[3px] after:w-0 after:-translate-x-1/2 after:bg-turquoise after:transition-[width] after:duration-300 hover:after:w-2/3 focus-visible:after:w-2/3";
+    "site-header__nav-item group relative flex min-w-0 flex-1 flex-col items-center justify-center border-x border-transparent px-3 py-2.5 text-center transition-all duration-200 hover:border-border/70 hover:bg-card/60 after:absolute after:bottom-0 after:left-1/2 after:h-[3px] after:w-0 after:-translate-x-1/2 after:bg-turquoise after:transition-[width] after:duration-300 hover:after:w-2/3 focus-visible:after:w-2/3";
   const mobileNavClass =
-    "group flex items-center gap-4 border-l-2 border-transparent py-4 pl-3 pr-2 text-foreground transition-colors hover:border-turquoise hover:bg-card/50 hover:text-primary";
+    "site-header__mobile-item group flex items-center gap-4 border-l-2 border-transparent py-4 pl-3 pr-2 text-foreground transition-colors hover:border-turquoise hover:bg-card/50 hover:text-primary";
 
   return (
-    <header className="sticky top-0 z-30 border-b border-border bg-stone-surface/95 backdrop-blur-md">
+    <header className="site-header sticky top-0 z-30 border-b border-border bg-stone-surface/95 backdrop-blur-md">
       <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-1.5 sm:px-8 sm:py-2 xl:flex xl:justify-between xl:gap-5">
         <Link
           to={homePath}
