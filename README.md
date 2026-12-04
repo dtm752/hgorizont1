@@ -25,7 +25,7 @@ npm run preview
 SITE_TARGET=test npm run build
 ```
 
-## Проверки GitHub Actions
+## Проверки и публикация GitHub Pages
 
 При push в `main`, pull request в `main` и ручном запуске выполняются:
 
@@ -36,14 +36,18 @@ SITE_TARGET=test npm run build
 - production-сборка с `SITE_TARGET=test`;
 - проверка prerender-страниц и canonical для маршрута Айгир.
 
-Workflow проверяет качество сборки, но **не публикует сайт**.
+После успешных проверок push в `main` автоматически публикует демонстрационную копию на GitHub Pages:
 
-Последний успешный запуск: [Validate demonstration site](https://github.com/dtm752/hgorizont1/actions).
+**https://dtm752.github.io/hgorizont1/**
+
+Для публикации используется отдельная тестовая сборка с `noindex,nofollow`. GitHub Pages — только временная площадка для просмотра, не production-хостинг.
+
+Последние сборки и публикации: [GitHub Actions](https://github.com/dtm752/hgorizont1/actions).
 
 ## Публикация и домен
 
 Репозиторий `hgorizont1` — отдельная демонстрационная площадка разработки.
-GitHub Pages для него не включён; автоматического деплоя нет.
+Публикация выполняется GitHub Actions в GitHub Pages по адресу выше.
 
 В конфигурации проекта `SITE_URL` в `src/data/site-data.ts` используется для canonical,
 Open Graph, JSON-LD и адресов материалов. Сейчас это значение не означает, что сайт
