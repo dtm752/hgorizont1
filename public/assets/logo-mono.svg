@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 180" role="img" aria-labelledby="title desc" shape-rendering="geometricPrecision">
+  <title id="title">Хрустальный Горизонт — монохромная версия</title>
+  <desc id="desc">Одноцветный фирменный знак для печати, вышивки и нанесения на сувенирную продукцию</desc>
+  <defs>
+    <g id="mark" fill="#183D43">
+      <path d="M10 155 44 124 82 132 119 101 151 109 190 68 222 25 251 68 279 60 301 83 329 77 352 99 378 95 404 116 430 112 456 155Z"/>
+      <path d="M145 121c36-13 82-13 114-5 29 7 34 20 1 26-30 6-79-1-112 7 31 6 75 8 105 17 25 8 29 18 7 27-34 14-100 8-162 5 58-7 112-6 139-16 12-4 5-8-16-11-36-5-74-5-101-14-28-9-22-27 25-36Z"/>
+    </g>
+  </defs>
+  <use href="#mark" transform="translate(5 5) scale(.42 .84)"/>
+  <g fill="#183D43" font-family="Arial, Helvetica, sans-serif" font-weight="800">
+    <text x="215" y="78" font-size="64" letter-spacing="1">ХРУСТАЛЬНЫЙ</text>
+    <text x="215" y="146" font-size="64" letter-spacing="1.6">ГОРИЗОНТ</text>
+  </g>
+</svg>
