@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title" shape-rendering="geometricPrecision">
-  <title id="title">Хрустальный Горизонт</title>
-  <path fill="#183D43" d="M6 83 20 68 34 71 48 56 62 60 78 35 91 12 103 35 114 31 122 47 116 64 99 59 86 64 73 77 53 77 40 90Z"/>
-  <path fill="#D7D5C7" d="m78 35 13-23 12 23-11 10-9-4Z"/>
-  <path fill="#6C9B94" d="m91 12 12 23 11-4 8 16-16 8-15-9-10-11Z"/>
-  <path fill="#209A94" d="M48 73c16-6 32-5 43-1 9 4 8 9-5 11-12 2-26 0-38 4 16 3 31 5 39 10 7 4 4 9-7 12-15 4-34 3-52 1 17-3 34-2 41-6 4-2 1-4-8-5-14-2-27-2-35-7-7-5 4-15 22-19Z"/>
-  <path d="M30 82c14-5 29-5 43-3" fill="none" stroke="#E8F0E7" stroke-width="3" stroke-linecap="round"/>
-</svg>
