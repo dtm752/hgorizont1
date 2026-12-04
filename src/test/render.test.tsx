@@ -153,7 +153,7 @@ describe("rendered navigation", () => {
     await renderAt("/programmy");
 
     expect(screen.getByText("от 94 900 ₽ / участник · без перелёта")).toBeTruthy();
-    expect(screen.getByText("от 9 900 ₽ / участник")).toBeTruthy();
+    expect(screen.getAllByText("от 9 900 ₽ / участник").length).toBeGreaterThanOrEqual(2);
     expect(screen.getAllByText("Обсудить программу").length).toBeGreaterThan(0);
   });
 
@@ -169,7 +169,7 @@ describe("rendered navigation", () => {
         name: /Родители и подростки: общий маршрут/i,
       }),
     ).toBeTruthy();
-    expect(screen.getByText(/от 9 900 ₽ \/ участник/)).toBeTruthy();
+    expect(screen.getAllByText(/от 9 900 ₽ \/ участник/).length).toBeGreaterThan(0);
     expect(screen.getByText(/Это не терапевтическая группа/i)).toBeTruthy();
     expect(screen.queryByText(/набор не открыт/i)).toBeNull();
   });
