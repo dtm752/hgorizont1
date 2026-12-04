@@ -92,10 +92,10 @@ describe("rendered navigation", () => {
     expect(links).not.toContain("footer.ctaRu");
   });
 
-  it("shows the full brand lockup and concrete reasons to choose the team in the hero", async () => {
+  it("uses the compact vector wordmark and shows concrete reasons to choose the team in the hero", async () => {
     await renderAt("/");
     const headerLogo = document.querySelector("header img");
-    expect(headerLogo?.getAttribute("src")).toContain("logo-approved.webp");
+    expect(headerLogo?.getAttribute("src")).toBe("/assets/logo-header.svg");
 
     expect(
       screen.getByRole("heading", {
