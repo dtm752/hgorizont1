@@ -211,14 +211,14 @@ function EnglishHomePage() {
                 Andrey Ivanyuta — guide and organizer
               </h2>
               <p className="mt-5 text-base leading-relaxed text-muted-foreground">
-                Andrey leads every route personally. Transfers, accommodation options,
-                and daily schedules are arranged in advance — with optional campfire
-                evenings, local cuisine, or a traditional Bashkir herbal banya. You
-                speak with him directly: no call centre and no subcontractors.
+                Andrey personally leads the walking routes and coordinates each trip. Water
+                sections of rafting programmes are operated by a partner organiser and
+                identified as such before confirmation. Transport, accommodation and
+                daily schedules are agreed for each programme. You speak with Andrey directly.
               </p>
               <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-                Andrey holds one of the first mountain-guide licences issued in
-                Bashkortostan and has spent about 30 years in the mountains. His
+                Andrey is a licensed mountain instructor-guide and has spent about 30 years
+                in the mountains. His
                 credentials: 2nd category in mountaineering, participation in
                 category A6 routes, and an ascent of <strong>Lenin Peak (7,134 m)</strong>{" "}
                 in the Pamirs — the same rope work, done in half the air.

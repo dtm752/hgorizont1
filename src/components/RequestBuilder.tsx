@@ -17,7 +17,7 @@ const ROUTE_OPTIONS = [
   { value: "Индивидуальный запрос", label: "Другой формат · уточнить возможность" },
 ];
 
-const PEOPLE_OPTIONS = ["1", "2", "3–5", "6–10", "11–15"];
+const PEOPLE_OPTIONS = ["1", "2", "3–5", "6–10", "11–15", "16–20", "21–30", "Более 30"];
 
 function formatDate(iso: string): string {
   if (!iso) return "";
@@ -33,6 +33,7 @@ export function RequestBuilder() {
   const [name, setName] = useState("");
   const [comment, setComment] = useState("");
   const [copied, setCopied] = useState(false);
+  const [copyError, setCopyError] = useState(false);
 
   const message = useMemo(() => {
     const lines = [
@@ -49,11 +50,14 @@ export function RequestBuilder() {
 
   const copyMessage = async () => {
     try {
+      if (!navigator.clipboard?.writeText) throw new Error("Clipboard API is unavailable");
       await navigator.clipboard.writeText(message);
+      setCopyError(false);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2500);
     } catch {
       setCopied(false);
+      setCopyError(true);
     }
   };
 
@@ -133,8 +137,9 @@ export function RequestBuilder() {
           </div>
 
           <p className="text-xs leading-relaxed text-muted-foreground">
-            Группа — до 15 человек: это ограничение по безопасности, а не
-            маркетинг. Если вас больше, напишите — обсудим, как разделить выезд.
+            Вместимость зависит от маршрута, техники, транспорта и числа сопровождающих.
+            Укажите размер вашей компании — организатор предложит подходящую конфигурацию
+            или несколько согласованных выездов.
           </p>
 
           <div>
@@ -193,6 +198,13 @@ export function RequestBuilder() {
               )}
               <span>{copied ? "Заявка скопирована" : "Скопировать заявку"}</span>
             </button>
+            <p role="status" aria-live="polite" className="text-xs text-muted-foreground">
+              {copyError
+                ? "Браузер не разрешил копирование. Выделите текст заявки выше и скопируйте его вручную."
+                : copied
+                  ? "Текст заявки скопирован."
+                  : ""}
+            </p>
             <div className="grid gap-3 sm:grid-cols-2">
               <a
                 href={CONTACTS.vkUrl}

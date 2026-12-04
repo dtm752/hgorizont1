@@ -50,7 +50,12 @@ jobs:
           grep -q 'Айгир' dist/marshrut-aigir/index.html
           grep -q '<link rel="canonical" href="https://hgorizont.ru/marshrut-aigir" />' dist/marshrut-aigir/index.html
           test -f dist/marshruty/index.html
-          echo "prerender ok: $(find dist -name index.html | wc -l) pages"
+          page_count=$(find dist -name index.html | wc -l)
+          test "$page_count" -eq 27
+          for page in $(find dist -name index.html); do
+            grep -q '<meta name="robots" content="noindex,nofollow" />' "$page"
+          done
+          echo "prerender ok: $page_count pages; noindex verified on every page"
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact

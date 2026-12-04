@@ -4,13 +4,13 @@ import { tanstackRouter } from "@tanstack/router-plugin/vite";
 import tailwindcss from "@tailwindcss/vite";
 import tsconfigPaths from "vite-tsconfig-paths";
 
-const BASE = "/hgorizont1/";
+const BASE = process.env["VITE_BASE_PATH"] ?? (process.env["SITE_TARGET"] === "test" ? "/hgorizont1/" : "/");
 
 /**
  * GitHub Pages не умеет SPA-фолбэк: на глубокий URL он отдаёт 404.html.
- * Раньше этот файл лежал в public/ с вручную вписанным base — при смене
- * base редирект уводил в никуда. Теперь 404.html генерируется из этого же
- * base, поэтому разъехаться они не могут.
+ * Для тестовой площадки используется /hgorizont1/, а production-сборка
+ * по умолчанию рассчитана на корень собственного домена. При необходимости
+ * путь можно переопределить через VITE_BASE_PATH.
  */
 function spaFallback(): Plugin {
   return {

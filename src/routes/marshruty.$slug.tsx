@@ -145,7 +145,7 @@ function RouteDetail() {
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
               <span className="text-xs text-muted-foreground">
-                Группа до 15 человек · выезд из Белорецка ·{" "}
+                Выезд из Белорецка · размер группы согласуется под маршрут ·{" "}
                 {detail.priceFrom
                   ? `стоимость ${detail.priceFrom}`
                   : `демо-ориентир: ${DEMO_ROUTE_PRICES[detail.slug] ?? "по запросу"}`}

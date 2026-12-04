@@ -181,7 +181,8 @@ describe("company brief coverage", () => {
     expect(text).toContain("Лицензия");
     expect(text).toContain("ИП");
     expect(text).toContain("30 лет");
-    expect(text).toContain("15 человек");
+    expect(text).toContain("Конфигурация группы");
+    expect(text).not.toMatch(/групп\w*\s+до\s+15\s+(?:человек|участник)/i);
   });
 
   it("lists the full product portfolio, not only the three day routes", () => {

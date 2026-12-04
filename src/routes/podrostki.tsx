@@ -153,7 +153,7 @@ function TeensPage() {
                 <p className="editorial-eyebrow text-turquoise">Кто ведёт</p>
                 <p className="mt-3 text-sm leading-relaxed text-foreground/90">
                   <span className="font-semibold">Гид</span> — Андрей Иванюта:
-                  лицензия гида-проводника, около 30 лет в горах. Отвечает за
+                  лицензия инструктора-проводника есть, около 30 лет в горах. Отвечает за
                   маршрут, безопасность, темп и границы группы.
                 </p>
                 <p className="mt-3 text-sm leading-relaxed text-foreground/90">
