@@ -39,9 +39,25 @@ describe("rendered navigation", () => {
   it("shows Russian menu labels, not translation keys", async () => {
     const links = await renderAt("/");
 
-    for (const label of ["Маршруты", "Программы", "Команда"]) {
-      expect(links).toContain(label);
-    }
+    expect(links.some((label) => label.includes("Маршруты") && label.includes("Горы") && label.includes("Реки"))).toBe(true);
+    expect(links.some((label) => label.includes("Люди") && label.includes("Семейные и корпоративные программы"))).toBe(true);
+    expect(links.some((label) => label.includes("Команда") && label.includes("Гиды и партнёры"))).toBe(true);
+
+  it("shows the full brand lockup and concrete reasons to choose the team in the hero", async () => {
+    await renderAt("/");
+    const headerLogo = document.querySelector("header img");
+    expect(headerLogo?.getAttribute("src")).toContain("logo-approved.webp");
+
+    expect(
+      screen.getByRole("heading", {
+        level: 1,
+        name: /Южный Урал — с теми, кто знает его изнутри/i,
+      }),
+    ).toBeTruthy();
+    expect(screen.getByText(/лицензированный инструктор-проводник/i)).toBeTruthy();
+    expect(screen.getByText(/профильным водным партнёром/i)).toBeTruthy();
+    expect(screen.getByText("≈ 30 лет")).toBeTruthy();
+  });
     expect(links.some((label) => label.includes("header.nav."))).toBe(false);
     expect(links).not.toContain("footer.ctaRu");
   });
