@@ -72,6 +72,7 @@ async function main() {
   const mark = () =>
     sharp(SRC).extract({ left: 0, top: 0, width: meta.width, height: MARK_HEIGHT });
   const mono = () => sharp(SRC).greyscale().tint({ r: 24, g: 52, b: 60 });
+  await mono().png({ compressionLevel: 9 }).toFile(path.join(assets, "logo-mono.png"));
 
   await writeResponsiveVariants(full, "logo-approved", meta);
   await writeResponsiveVariants(header, "logo-header", meta);
