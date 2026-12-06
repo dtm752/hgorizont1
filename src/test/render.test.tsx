@@ -48,16 +48,16 @@ describe("static site metadata", () => {
     const page = readFileSync("src/routes/kyrgyzstan.tsx", "utf8");
     const programs = readFileSync("src/data/programs.ts", "utf8");
     const directions = readFileSync("src/data/site-data.ts", "utf8");
-    const content = [page, programs, directions].join("\\n");
+    const content = [page, programs, directions].join("\n");
 
-    expect(content).not.toMatch(/8\\s*[–-]\\s*9\\s*дней/i);
+    expect(content).not.toMatch(/8\s*[–-]\s*9\s*дней/i);
     expect(page).toContain("Помощь в организации путешествий в Киргизию с партнёрами на месте.");
     expect(page).toContain("Это самостоятельная возможность, а не обязательное условие поездки в Киргизию.");
   });
 
   it("does not assign an unconfirmed age range to children's programmes", () => {
     const directions = readFileSync("src/data/site-data.ts", "utf8");
-    expect(directions).not.toMatch(/7\\s*[–-]\\s*14\\s*лет/i);
+    expect(directions).not.toMatch(/7\s*[–-]\s*14\s*лет/i);
   });
 });
 
