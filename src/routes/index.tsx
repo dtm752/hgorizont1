@@ -58,7 +58,7 @@ function HomePage() {
       <SiteHeader lang="ru" />
 
       <main id="main" className="flex-1">
-        <section className="home-hero relative flex min-h-[620px] items-end overflow-hidden bg-graphite-deep text-graphite-foreground sm:min-h-[720px]">
+        <section className="home-hero relative flex min-h-[560px] items-end overflow-hidden bg-graphite-deep text-graphite-foreground sm:min-h-[720px]">
           <Picture
             name="hero-ridge-light"
             alt="Путешественники на открытом горном хребте Южного Урала"
@@ -74,27 +74,27 @@ function HomePage() {
             <p className="home-hero__eyebrow">
               Горы. Реки. Люди.
             </p>
-            <h1 className="home-hero__title mt-3 max-w-4xl text-5xl leading-[0.98] font-semibold tracking-tight sm:text-7xl">
-              Открывай Южный Урал.{" "}
-              <span className="home-hero__title-accent italic text-sand">Открывай больше.</span>
+            <h1 className="home-hero__title mt-3 max-w-4xl text-5xl leading-[0.98] font-semibold tracking-normal sm:text-7xl">
+              Давайте откроем{" "}
+              <span className="home-hero__title-accent italic text-sand">Южный Урал.</span>
             </h1>
-            <p className="home-hero__lead mt-6 max-w-xl text-base leading-relaxed text-graphite-foreground/85 sm:text-lg">
-              Ялангас, скалы Айгира и река Белая. Пешие маршруты и летние сплавы по Южному Уралу — с вниманием к людям, погоде и пути.
+            <p className="home-hero__lead mt-6 max-w-2xl text-base leading-relaxed text-graphite-foreground/85 sm:text-lg">
+              Пешие маршруты из Белорецка, знакомые вершины и новые тропы, летние сплавы по Белой. Поможем выбрать путешествие по душе, разобраться с подготовкой и продумать детали поездки.
             </p>
-            <div className="mt-9 flex flex-wrap items-center gap-4">
+            <div className="mt-8 flex flex-wrap items-center gap-3">
               <a
                 href="#routes"
-                className="inline-flex items-center gap-3 bg-turquoise px-6 py-3.5 text-sm font-medium text-accent-foreground hover:bg-turquoise/90"
+                className="inline-flex min-h-12 items-center gap-3 bg-turquoise px-6 py-3.5 text-sm font-medium text-accent-foreground transition-colors hover:bg-turquoise/90"
               >
-                <span>Смотреть маршруты</span>
+                <span>Посмотреть маршруты</span>
                 <ArrowUpRight className="h-4 w-4" />
               </a>
-              <a
-                href="#contacts"
-                className="inline-flex items-center gap-2 border border-graphite-foreground/40 px-6 py-3.5 text-sm font-medium text-graphite-foreground hover:bg-graphite-foreground/10"
+              <Link
+                to="/booking"
+                className="inline-flex min-h-12 items-center gap-2 border border-graphite-foreground/45 px-6 py-3.5 text-sm font-medium text-graphite-foreground transition-colors hover:bg-graphite-foreground/10"
               >
-                <span>Обсудить поездку</span>
-              </a>
+                <span>Помочь выбрать поездку</span>
+              </Link>
             </div>
             <div className="home-hero__facts mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-graphite-foreground/25 pt-4 text-xs text-graphite-foreground/80">
               <p>Белорецк — точка старта</p>
