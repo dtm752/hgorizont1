@@ -209,19 +209,6 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
         </div>
       </div>
 
-      <div className="border-t border-graphite/15 bg-graphite-deep px-4 py-1.5 text-graphite-foreground sm:px-8">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-1">
-          <p className="font-display text-[15px] leading-snug tracking-normal text-graphite-foreground text-balance sm:text-base">
-            {t("common.headerQuote")}
-          </p>
-          <span className="hidden shrink-0 text-[10px] font-medium tracking-[0.2em] text-sand uppercase lg:inline">
-            {isEn
-              ? t("common.locationEn")
-              : t("common.locationRu")}
-          </span>
-        </div>
-      </div>
-
       {open && (
         <nav
           id="mobile-nav"
