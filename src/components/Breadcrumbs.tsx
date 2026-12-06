@@ -37,7 +37,7 @@ export function Breadcrumbs({ items }: BreadcrumbsProps) {
             <li key={`${item.label}-${index}`} className="flex min-w-0 items-center gap-2">
               <ChevronRight className="h-3 w-3 shrink-0 text-muted-foreground/60" aria-hidden="true" />
               {item.to ? (
-                <Link to={item.to} className="transition-colors hover:text-primary">
+                <Link to={item.to} activeOptions={{ exact: true }} className="transition-colors hover:text-primary">
                   {item.label}
                 </Link>
               ) : (
