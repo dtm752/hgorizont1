@@ -3,10 +3,23 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import type { QueryClient } from "@tanstack/react-query";
 import { MobileActionBar } from "@/components/MobileActionBar";
+
+function RootLayout() {
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const lang = pathname === "/en" || pathname.startsWith("/en/") ? "en" : "ru";
+
+  return (
+    <>
+      <Outlet />
+      <MobileActionBar lang={lang} />
+    </>
+  );
+}
 
 function NotFoundComponent() {
   return (
@@ -34,12 +47,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  component: () => (
-    <>
-      <Outlet />
-      <MobileActionBar />
-    </>
-  ),
+  component: RootLayout,
   notFoundComponent: NotFoundComponent,
   errorComponent: ErrorComponent,
 });

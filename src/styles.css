@@ -406,7 +406,7 @@
   /* Первый экран: фотография — главный герой, кристалл — тихая геометрия */
   .home-hero {
     isolation: isolate;
-    min-height: clamp(640px, 76vw, 790px);
+    min-height: clamp(620px, 68vw, 760px);
     background:
       radial-gradient(ellipse at 72% 22%, oklch(0.67 0.035 190 / .20), transparent 38%),
       var(--graphite-deep);
@@ -427,7 +427,7 @@
     width: min(56vw, 760px);
     height: 88%;
     pointer-events: none;
-    opacity: .48;
+    opacity: .18;
     clip-path: polygon(50% 0, 100% 18%, 87% 82%, 50% 100%, 13% 82%, 0 18%);
     border: 1px solid oklch(0.9 0.025 185 / .55);
     background:
@@ -453,58 +453,18 @@
     padding-top: clamp(4.5rem, 10vw, 8rem);
     padding-bottom: clamp(3.5rem, 7vw, 6rem);
   }
-  .home-hero__tagline {
-    display: table;
-    position: relative;
-    margin: 0 0 1.15rem;
-    padding: 0 0 .48rem;
-    color: oklch(0.93 0.012 105);
-    font-family: "Manrope", "Golos Text", system-ui, sans-serif;
-    font-size: clamp(1.12rem, 1.65vw, 1.42rem);
-    font-weight: 500;
-    line-height: 1.3;
-    letter-spacing: .015em;
-    text-transform: none;
-    text-shadow: 0 2px 14px oklch(0.08 0.025 195 / .26);
-  }
-  /* Кириллица: более лёгкий набор и чуть больше воздуха, без изменения английской версии. */
-  .home-hero__tagline--ru {
-    font-size: clamp(1.08rem, 1.55vw, 1.32rem);
-    font-weight: 400;
-    letter-spacing: .035em;
-    line-height: 1.4;
-  }
-  .home-hero__tagline::after {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 2.8rem;
-    height: 1px;
-    content: "";
-    background: oklch(0.72 0.09 185 / .82);
-    box-shadow: 0 0 10px oklch(0.72 0.09 185 / .18);
-  }
   .home-hero__eyebrow {
     display: inline-flex;
     align-items: center;
-    gap: .9rem;
-    padding: .55rem .8rem;
-    border: 1px solid oklch(0.9 0.025 185 / .26);
-    background: oklch(0.15 0.035 196 / .28);
-    backdrop-filter: blur(8px);
+    padding: 0;
+    border: 0;
+    background: transparent;
   }
   .home-hero__eyebrow::before {
-    width: 7px;
-    height: 7px;
-    content: "";
-    transform: rotate(45deg);
-    background: var(--sand);
-    box-shadow: 0 0 0 4px oklch(0.83 0.05 82 / .12);
+    display: none;
   }
   .home-hero__title {
     max-width: 920px;
-    text-shadow: 0 5px 28px oklch(0.12 0.03 195 / .22);
-    letter-spacing: -.052em;
   }
   .home-hero__title span {
     display: inline;
@@ -512,8 +472,6 @@
   }
   .home-hero__lead {
     max-width: 650px;
-    padding-left: 1.15rem;
-    border-left: 1px solid color-mix(in oklch, var(--turquoise-soft) 72%, transparent);
     color: color-mix(in oklch, var(--graphite-foreground) 94%, transparent);
   }
   .home-hero__facts {
