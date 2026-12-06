@@ -121,7 +121,7 @@ describe("rendered navigation", () => {
     ).toBeTruthy();
     expect(screen.getAllByText(/лицензированный инструктор-проводник/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/Сплавы по Белой проводит команда нашего партнёра/i).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/команда, специализирующаяся на водном туризме/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/специалисты по водному туризму/i).length).toBeGreaterThan(0);
     expect(screen.getByText(/около 30 лет в горах/i)).toBeTruthy();
     expect(screen.getByRole("heading", { level: 1, name: /Открывай Южный Урал\. Открывай больше\./i })).toBeTruthy();
   });
