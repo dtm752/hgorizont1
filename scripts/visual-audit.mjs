@@ -44,7 +44,7 @@ try {
       const url = new URL(route.path, baseUrl).toString();
       const response = await page.goto(url, { waitUntil: "networkidle", timeout: 45000 });
       await page.locator("main h1").first().waitFor({ state: "visible", timeout: 15000 });
-      await page.evaluate(() => document.fonts.ready);
+      await page.evaluate(() => document.fonts.ready.then(() => true));
 
       const layout = await page.evaluate(() => {
         const doc = document.documentElement;
