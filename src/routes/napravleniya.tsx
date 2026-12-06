@@ -75,7 +75,7 @@ function DirectionsIndexPage() {
           </div>
         </section>
         <section className="py-14 sm:py-20">
-          <div className="mx-auto grid max-w-7xl gap-6 px-4 sm:px-8 md:grid-cols-2">
+          <div className="mx-auto grid max-w-7xl gap-6 px-4 sm:px-8 md:grid-cols-2 xl:grid-cols-3">
             {DIRECTIONS.map((direction) => (
               <Link key={direction.to} to={direction.to} className="group grid overflow-hidden border border-border bg-card sm:grid-cols-5">
                 <div className="overflow-hidden sm:col-span-2">
