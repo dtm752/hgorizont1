@@ -96,6 +96,19 @@ try {
       const screenshotPath = path.join(outputDir, `${viewport.name}-${route.name}.jpg`);
       await page.screenshot({ path: screenshotPath, type: "jpeg", quality: 78, fullPage: false });
 
+      const fullPageRoutes = new Set([
+        "home", "gory", "reki", "lyudi", "marshruty", "programmy",
+        "obshchiy-marshrut", "team-programmes", "about", "kyrgyzstan",
+      ]);
+      if (fullPageRoutes.has(route.name) && ["390x844", "1440x900"].includes(viewport.name)) {
+        await page.screenshot({
+          path: path.join(outputDir, `${viewport.name}-${route.name}-full.jpg`),
+          type: "jpeg",
+          quality: 68,
+          fullPage: true,
+        });
+      }
+
       if (viewport.width < 1280 && route.name === "home") {
         const menuButton = page.locator('header button[aria-controls="mobile-nav"]');
         await menuButton.click();
