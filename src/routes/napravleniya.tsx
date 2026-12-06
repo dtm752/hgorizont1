@@ -91,6 +91,22 @@ function DirectionsIndexPage() {
             ))}
           </div>
         </section>
+        <section className="border-y border-border bg-card py-12 sm:py-16">
+          <div className="mx-auto grid max-w-7xl gap-6 px-4 sm:px-8 md:grid-cols-2">
+            <article className="border border-border bg-stone-surface p-6 sm:p-8">
+              <p className="editorial-eyebrow text-turquoise">Каталог маршрутов</p>
+              <h2 className="mt-2 text-2xl font-semibold">Конкретные места и путешествия</h2>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">В каталоге собраны отдельные маршруты, многодневные и комбинированные путешествия. Направление помогает выбрать тип поездки, каталог — рассмотреть конкретные варианты.</p>
+              <Link to="/marshruty" className="mt-5 inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise">Открыть маршруты <ArrowUpRight className="h-3.5 w-3.5" /></Link>
+            </article>
+            <article className="border border-border bg-stone-surface p-6 sm:p-8">
+              <p className="editorial-eyebrow text-turquoise">Каталог программ</p>
+              <h2 className="mt-2 text-2xl font-semibold">Сценарии для людей и команд</h2>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Семейные, детские, корпоративные и образовательные форматы раскрыты отдельно от каталога географических маршрутов.</p>
+              <Link to="/programmy" className="mt-5 inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise">Открыть программы <ArrowUpRight className="h-3.5 w-3.5" /></Link>
+            </article>
+          </div>
+        </section>
         <section className="border-t border-border bg-stone-warm py-10 sm:py-14">
           <div className="mx-auto flex max-w-7xl flex-col gap-5 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-8">
             <div>
