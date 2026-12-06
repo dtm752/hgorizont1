@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, HeartHandshake, Users, Sprout } from "lucide-react";
-import { OG_IMAGE, SITE_URL } from "@/data/site-data";
+import { AUTHOR_ROUTES, OG_IMAGE, SITE_URL } from "@/data/site-data";
 import { PROGRAMS } from "@/data/programs";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -31,6 +31,8 @@ export const Route = createFileRoute("/lyudi")({
 function PeoplePage() {
   const familyProgram = PROGRAMS.find((program) => program.slug === "podrostki")!;
   const teamProgram = PROGRAMS.find((program) => program.slug === "teambuilding")!;
+  const firstHillsProgram = AUTHOR_ROUTES.find((route) => route.slug === "pervye-gory")!;
+  const trackerProgram = AUTHOR_ROUTES.find((route) => route.slug === "shkola-sledopyta")!;
 
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
@@ -103,14 +105,16 @@ function PeoplePage() {
             </div>
             <div className="mt-8 grid gap-5 md:grid-cols-2">
               <article className="border border-border bg-card p-6">
-                <h3 className="text-xl font-semibold">Первые горы</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Первый поход для ребёнка: знакомство с тропой, природой и простыми туристскими навыками. Возраст, маршрут, сопровождение взрослых и состав группы определяются для конкретного выезда.</p>
-                <Link to="/marshruty/$slug" params={{ slug: "pervye-gory" }} className="mt-5 inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise">Описание маршрута <ArrowUpRight className="h-3.5 w-3.5" /></Link>
+                <h3 className="text-xl font-semibold">{firstHillsProgram.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{firstHillsProgram.pitch}</p>
+                <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{firstHillsProgram.forWhom} · {firstHillsProgram.duration}</p>
+                <Link to="/marshruty/$slug" params={{ slug: firstHillsProgram.slug }} className="mt-5 inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise">Описание маршрута <ArrowUpRight className="h-3.5 w-3.5" /></Link>
               </article>
               <article className="border border-border bg-card p-6">
-                <h3 className="text-xl font-semibold">Школа следопыта</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Образовательный выход с ориентированием, наблюдением за природой и основами туристских навыков. Программа согласуется со школой или организатором группы.</p>
-                <Link to="/marshruty/$slug" params={{ slug: "shkola-sledopyta" }} className="mt-5 inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise">Описание программы <ArrowUpRight className="h-3.5 w-3.5" /></Link>
+                <h3 className="text-xl font-semibold">{trackerProgram.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{trackerProgram.pitch}</p>
+                <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{trackerProgram.forWhom} · {trackerProgram.duration}</p>
+                <Link to="/marshruty/$slug" params={{ slug: trackerProgram.slug }} className="mt-5 inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise">Описание программы <ArrowUpRight className="h-3.5 w-3.5" /></Link>
               </article>
             </div>
           </div>
