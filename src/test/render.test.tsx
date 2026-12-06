@@ -43,8 +43,9 @@ describe("rendered navigation", () => {
     expect(hero?.querySelector("picture img")).toBeTruthy();
     expect(hero?.querySelector(".home-hero__scrim")).toBeTruthy();
     expect(hero?.querySelector("h1")).toBeTruthy();
-    expect(document.querySelectorAll("#directions a.mineral-route-card").length).toBe(3);
     expect(document.querySelectorAll("#routes article").length).toBe(3);
+    expect(document.querySelector(".home-hero a[href$='#routes']")).toBeTruthy();
+    expect(document.querySelector("#directions")).toBeNull();
     expect(document.querySelector("#trust")).toBeTruthy();
     expect(document.querySelector("#river picture img")).toBeTruthy();
     expect(document.querySelector("#contacts")).toBeTruthy();
@@ -234,7 +235,7 @@ describe("rendered navigation", () => {
   it("keeps the Russian homepage section hierarchy aligned with the English page", async () => {
     await renderAt("/");
     const ids = Array.from(document.querySelectorAll("main section[id]"), (section) => section.id);
-    expect(ids).toEqual(["directions", "trust", "routes", "river", "multiday", "people-programs", "guide", "kyrgyzstan", "gallery", "faq", "contacts"]);
+    expect(ids).toEqual(["routes", "river", "multiday", "people-programs", "guide", "trust", "kyrgyzstan", "gallery", "faq", "contacts"]);
   });
 
   it("shows the expanded travel catalogue without unconfirmed prices", async () => {
