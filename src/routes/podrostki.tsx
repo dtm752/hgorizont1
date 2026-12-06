@@ -3,6 +3,7 @@ import { ArrowUpRight, Check, HeartHandshake, ShieldCheck } from "lucide-react";
 import { CONTACTS, OG_IMAGE, SITE_URL } from "@/data/site-data";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Picture } from "@/components/Picture";
 
 export const Route = createFileRoute("/podrostki")({
@@ -35,6 +36,7 @@ function FamilyRoutePage() {
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <SiteHeader lang="ru" />
       <main className="flex-1">
+        <Breadcrumbs items={[{ label: "Люди", to: "/lyudi" }, { label: "Общий маршрут" }]} />
         <section className="program-detail-hero relative overflow-hidden border-b border-border bg-graphite text-graphite-foreground">
           <div className="absolute inset-0">
             <Picture name="gallery-1" alt="Природный ландшафт Южного Урала — место для совместного путешествия" sizes="100vw" className="h-full w-full object-cover opacity-35" />

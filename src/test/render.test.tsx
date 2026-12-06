@@ -105,6 +105,50 @@ describe("rendered navigation", () => {
     expect(screen.getByText(/Сценарий подбирается не по шаблону/i)).toBeTruthy();
   });
 
+  it("provides working breadcrumbs across direction and programme pages", async () => {
+    const cases = [
+      ["/gory", "Горы"],
+      ["/reki", "Реки"],
+      ["/lyudi", "Люди"],
+      ["/kyrgyzstan", "Киргизия"],
+      ["/napravleniya", "Направления"],
+      ["/guide", "О компании"],
+    ] as const;
+
+    for (const [path, current] of cases) {
+      await renderAt(path);
+      const breadcrumb = screen.getByRole("navigation", { name: "Навигационная цепочка" });
+      expect(breadcrumb.textContent).toContain("Главная");
+      expect(breadcrumb.textContent).toContain(current);
+      expect(breadcrumb.querySelector('a[href="/"]')).toBeTruthy();
+      expect(breadcrumb.querySelector('[aria-current="page"]')?.textContent).toBe(current);
+    }
+
+    await renderAt("/komandnye-programmy");
+    let breadcrumb = screen.getByRole("navigation", { name: "Навигационная цепочка" });
+    expect(breadcrumb.querySelector('a[href="/lyudi"]')?.textContent).toBe("Люди");
+    expect(breadcrumb.querySelector('[aria-current="page"]')?.textContent).toBe("Командные программы");
+
+    await renderAt("/podrostki");
+    breadcrumb = screen.getByRole("navigation", { name: "Навигационная цепочка" });
+    expect(breadcrumb.querySelector('a[href="/lyudi"]')?.textContent).toBe("Люди");
+    expect(breadcrumb.querySelector('[aria-current="page"]')?.textContent).toBe("Общий маршрут");
+  });
+
+  it("keeps the route catalogue reachable from route details and removes unconfirmed demo prices", async () => {
+    await renderAt("/marshrut-yalangas");
+    let breadcrumb = screen.getByRole("navigation", { name: "Навигационная цепочка" });
+    expect(breadcrumb.querySelector('a[href="/marshruty"]')?.textContent).toBe("Все маршруты");
+    expect(breadcrumb.querySelector('[aria-current="page"]')?.textContent).toBe("Ялангас");
+
+    await renderAt("/marshruty/medvezhiy-hrebet");
+    breadcrumb = screen.getByRole("navigation", { name: "Навигационная цепочка" });
+    expect(breadcrumb.querySelector('a[href="/marshruty"]')?.textContent).toBe("Все маршруты");
+    expect(breadcrumb.querySelector('[aria-current="page"]')?.textContent).toBe("Медвежий хребет: два хребта за два дня");
+    expect(screen.queryByText(/демо-ориентир/i)).toBeNull();
+    expect(screen.getByText(/стоимость и состав услуг согласуются до подтверждения участия/i)).toBeTruthy();
+  });
+
   it("uses the approved original logo artwork in the header and footer", async () => {
     await renderAt("/");
     const headerLogo = document.querySelector("header img");
