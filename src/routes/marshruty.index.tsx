@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import {
   AUTHOR_ROUTES,
   DAY_ROUTES,
+  MULTIDAY_TRIPS_RU,
   OG_IMAGE,
   SITE_URL,
 } from "@/data/site-data";
@@ -251,11 +252,7 @@ function TravelCatalogPage() {
               </p>
             </div>
             <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {[
-                { title: "Первые горы Урала", duration: "2 дня", description: "Белорецк как база, лесные тропы, кварцитовые останцы и Каменная река. Подойдёт для первого путешествия с ночёвкой." },
-                { title: "Большой Урал", duration: "3 дня", description: "Ялангас, Инзерские Зубчатки и Айгир — три разных характера Южного Урала." },
-                { title: "Горная неделя", duration: "7 дней", description: "Неделя радиальных выходов из Белорецка: Малиновая, Каменная река, Ялангас, Инзерские Зубчатки и Айгир." },
-              ].map((trip) => (
+              {MULTIDAY_TRIPS_RU.filter((trip) => trip.kind === "mountain").map((trip) => (
                 <article key={trip.title} className="mineral-expedition-card flex flex-col border border-border bg-card p-6">
                   <p className="text-xs font-semibold tracking-wider text-turquoise uppercase">{trip.duration}</p>
                   <h3 className="mt-3 text-xl font-semibold">{trip.title}</h3>
