@@ -53,6 +53,22 @@ describe("rendered navigation", () => {
     expect(document.querySelector("#multiday.mineral-expeditions")).toBeTruthy();
   });
 
+  it("keeps the editorial hero typography aligned across Russian and English", async () => {
+    await renderAt("/");
+    const russianHero = document.querySelector(".home-hero");
+    expect(russianHero?.querySelector(".home-hero__eyebrow")).toBeTruthy();
+    expect(russianHero?.querySelector(".home-hero__title-accent")).toBeTruthy();
+    expect(russianHero?.querySelector(".home-hero__lead")).toBeTruthy();
+    expect(russianHero?.querySelector(".home-hero__facts")).toBeTruthy();
+
+    await renderAt("/en");
+    const englishHero = document.querySelector(".home-hero");
+    expect(englishHero?.querySelector(".home-hero__eyebrow")).toBeTruthy();
+    expect(englishHero?.querySelector(".home-hero__title-accent")).toBeTruthy();
+    expect(englishHero?.querySelector(".home-hero__lead")).toBeTruthy();
+    expect(englishHero?.querySelector(".home-hero__facts")).toBeTruthy();
+  });
+
   it("carries the crystal and river visual language into the catalogue and route detail", async () => {
     await renderAt("/marshruty");
     expect(document.querySelector(".catalog-hero")).toBeTruthy();
