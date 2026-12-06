@@ -238,7 +238,8 @@ describe("rendered navigation", () => {
     const mobileNav = document.querySelector("#mobile-nav");
     expect(mobileNav?.querySelector('a[href="/gory"]')).toBeTruthy();
     expect(mobileNav?.querySelector('a[href="/reki"]')).toBeTruthy();
-    expect(mobileNav?.querySelectorAll("a")).toHaveLength(4);
+    expect(mobileNav?.querySelectorAll("a")).toHaveLength(5);
+    expect(mobileNav?.querySelector('a[href="/#contacts"]')).toBeTruthy();
 
     await renderAt("/reki");
     nav = document.querySelector('header nav[aria-label="Основная навигация"]');
