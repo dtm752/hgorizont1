@@ -118,7 +118,7 @@ describe("rendered navigation", () => {
     expect(screen.getAllByText(/лицензированный инструктор-проводник/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/надёжными партнёрами/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/специалистами по водному туризму/i).length).toBeGreaterThan(0);
-    expect(screen.getByText(/≈ 30 лет/)).toBeTruthy();
+    expect(screen.getByText(/около 30 лет в горах/i)).toBeTruthy();
     expect(screen.getByRole("heading", { level: 1, name: /Открывай Южный Урал\. Открывай больше\./i })).toBeTruthy();
   });
 
