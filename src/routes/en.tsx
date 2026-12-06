@@ -162,7 +162,7 @@ function EnglishHomePage() {
               See the Urals <span className="italic text-turquoise-soft">from the water.</span>
             </h2>
             <p className="mt-5 max-w-lg text-base leading-relaxed text-graphite-foreground/85">
-              Belaya River rafting is run by our specialist partner team. We help choose a suitable stretch and coordinate dates, group size and trip format before confirming your place.
+              Our partner’s team of water-tourism specialists runs the Belaya River rafting trips. We help choose a suitable stretch and coordinate dates, group size and trip format before confirming your place.
             </p>
           </div>
         </section>
@@ -217,7 +217,7 @@ function EnglishHomePage() {
                 Andrey Ivanyuta — guide and organizer
               </h2>
               <p className="mt-5 text-base leading-relaxed text-muted-foreground">
-                Andrey personally leads the walking routes and coordinates each trip. Belaya River rafting is run by our specialist partner team. Transport, accommodation and schedules are agreed in advance for each programme. You speak directly with the organiser.
+                Andrey personally leads the walking routes and coordinates each trip. Our partner’s water-tourism team operates the rafting. Transport, accommodation and schedules are agreed in advance for each programme. You speak directly with the organiser.
               </p>
               <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
                 Andrey is a licensed mountain instructor-guide and has spent about 30 years
