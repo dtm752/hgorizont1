@@ -44,15 +44,17 @@ describe("static site metadata", () => {
     expect(html).not.toMatch(/инструктор-проводник с лицензией/i);
   });
 
-  it("does not publish an unconfirmed fixed duration for Kyrgyzstan", () => {
+  it("labels the confirmed Kyrgyzstan duration as a partner offer", () => {
     const page = readFileSync("src/routes/kyrgyzstan.tsx", "utf8");
     const programs = readFileSync("src/data/programs.ts", "utf8");
     const directions = readFileSync("src/data/site-data.ts", "utf8");
     const content = [page, programs, directions].join("\n");
 
-    expect(content).not.toMatch(/8\s*[–-]\s*9\s*дней/i);
-    expect(page).toContain("Помощь в организации путешествий в Киргизию с партнёрами на месте.");
+    expect(content).toMatch(/8\s*[–-]\s*9\s*дней/i);
+    expect(page).toContain("Партнёрское предложение продолжительностью 8–9 дней.");
+    expect(page).toContain("с партнёрами на месте");
     expect(page).toContain("Это самостоятельная возможность, а не обязательное условие поездки в Киргизию.");
+    expect(page).not.toContain("собственная экспедиция");
   });
 
   it("does not assign an unconfirmed age range to children's programmes", () => {
