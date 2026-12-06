@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, Mountain, ShieldCheck } from "lucide-react";
-import { AUTHOR_ROUTES, DAY_ROUTES, OG_IMAGE, SITE_URL } from "@/data/site-data";
+import { AUTHOR_ROUTES, DAY_ROUTES, MULTIDAY_TRIPS_RU, OG_IMAGE, SITE_URL } from "@/data/site-data";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -89,15 +89,13 @@ function MountainsPage() {
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Можно выбрать знакомство с горами с базой в Белорецке или более насыщенную программу с несколькими хребтами. Детали, логистика и размещение согласуются под состав группы.</p>
             </div>
             <div className="grid gap-5 md:grid-cols-3">
-              {[
-                ["По согласованию", "Первые горы Урала", "Знакомство с регионом: лесные тропы, кварцитовые останцы и Каменная река. Продолжительность, размещение и нагрузка согласуются под группу."],
-                ["По согласованию", "Большой Урал", "Возможное сочетание маршрутов Ялангас, Инзерские Зубчатки и Айгир. Состав путешествия и логистика согласуются под группу."],
-                ["По согласованию", "Горная неделя", "Несколько радиальных выходов из Белорецка. Конкретные маршруты, продолжительность, размещение и нагрузка согласуются под группу."],
-              ].map(([duration, title, description]) => (
-                <article key={title} className="mineral-expedition-card flex flex-col border border-border bg-card p-6">
-                  <p className="text-xs font-semibold tracking-wider text-turquoise uppercase">{duration}</p>
-                  <h3 className="mt-3 text-xl font-semibold">{title}</h3>
-                  <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{description}</p>
+              {MULTIDAY_TRIPS_RU.filter((trip) =>
+                ["Первые горы Урала", "Большой Урал", "Горная неделя"].includes(trip.title),
+              ).map((trip) => (
+                <article key={trip.title} className="mineral-expedition-card flex flex-col border border-border bg-card p-6">
+                  <p className="text-xs font-semibold tracking-wider text-turquoise uppercase">{trip.duration}</p>
+                  <h3 className="mt-3 text-xl font-semibold">{trip.title}</h3>
+                  <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{trip.description}</p>
                   <Link to="/booking" className="mt-5 inline-flex items-center gap-2 border-t border-border pt-4 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise">
                     Обсудить программу <ArrowUpRight className="h-3.5 w-3.5" />
                   </Link>
