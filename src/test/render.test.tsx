@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   RouterProvider,
@@ -234,7 +234,7 @@ describe("rendered navigation", () => {
 
     const mobileButton = document.querySelector('header button[aria-controls="mobile-nav"]') as HTMLButtonElement | null;
     expect(mobileButton).toBeTruthy();
-    mobileButton?.click();
+    if (mobileButton) fireEvent.click(mobileButton);
     const mobileNav = document.querySelector("#mobile-nav");
     expect(mobileNav?.querySelector('a[href="/gory"]')).toBeTruthy();
     expect(mobileNav?.querySelector('a[href="/reki"]')).toBeTruthy();
@@ -269,8 +269,8 @@ describe("rendered navigation", () => {
     expect(document.querySelector('a[href="/programmy#pervye-gory"]')).toBeTruthy();
     expect(document.querySelector('a[href="/programmy#shkola-sledopyta"]')).toBeTruthy();
     expect(document.querySelector('a[href="/marshruty/pervye-gory"]')).toBeNull();
-    expect(screen.getByText(/Для родителей/i)).toBeTruthy();
-    expect(screen.getByText(/Для организаций и партнёров/i)).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Для родителей" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Для организаций и партнёров" })).toBeTruthy();
 
     await renderAt("/programmy");
     expect(screen.getByRole("heading", { name: "Первые горы" })).toBeTruthy();
