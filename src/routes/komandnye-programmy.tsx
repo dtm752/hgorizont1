@@ -3,6 +3,7 @@ import { ArrowUpRight, Compass, Users, ShieldCheck, MessageSquareText } from "lu
 import { CONTACTS, OG_IMAGE, SITE_URL } from "@/data/site-data";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Picture } from "@/components/Picture";
 
 export const Route = createFileRoute("/komandnye-programmy")({
@@ -27,6 +28,7 @@ function TeamProgramsPage() {
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <SiteHeader lang="ru" />
       <main className="flex-1">
+        <Breadcrumbs items={[{ label: "Люди", to: "/lyudi" }, { label: "Командные программы" }]} />
         <section className="relative overflow-hidden border-b border-border bg-graphite text-graphite-foreground">
           <div className="absolute inset-0">
             <Picture name="gallery-1" alt="Долина Белой — природная среда для командного путешествия" sizes="100vw" className="h-full w-full object-cover opacity-35" />
