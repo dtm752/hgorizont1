@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   RouterProvider,
@@ -95,7 +95,7 @@ describe("rendered navigation", () => {
     await renderAt("/gory");
     expect(screen.getByRole("heading", { level: 1, name: /от первой тропы до большого горизонта/i })).toBeTruthy();
     expect(screen.getByText("Ялангас")).toBeTruthy();
-    expect(screen.getByRole("heading", { level: 2, name: /Южный Урал — на два, три или семь дней/i })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 2, name: /Многодневные путешествия по Южному Уралу/i })).toBeTruthy();
     expect(screen.getAllByText(/Стоимость и состав услуг согласуются отдельно/i).length).toBeGreaterThan(0);
 
     await renderAt("/reki");
@@ -110,6 +110,8 @@ describe("rendered navigation", () => {
     await renderAt("/kyrgyzstan");
     expect(screen.getByRole("heading", { level: 1, name: /Киргизия\. Новый масштаб гор/i })).toBeTruthy();
     expect(screen.getByText(/Помощь в организации/i)).toBeTruthy();
+    expect(screen.getByText(/Ориентир партнёрского предложения — 8–9 дней/i)).toBeTruthy();
+    expect(screen.getByText(/принимающая сторона/i)).toBeTruthy();
 
     await renderAt("/komandnye-programmy");
     expect(screen.getByRole("heading", { level: 1, name: /Команда раскрывается в совместном пути/i })).toBeTruthy();
@@ -194,17 +196,21 @@ describe("rendered navigation", () => {
   it("shows expanded Russian menu labels, not translation keys", async () => {
     const links = await renderAt("/");
 
-    expect(links.some((label) => label.includes("Горы · Реки") && label.includes("Маршруты и сплавы"))).toBe(true);
-    expect(links.some((label) => label.includes("Горы") && label.includes("Реки"))).toBe(true);
+    expect(links.some((label) => label.includes("Горы") && label.includes("Пешие маршруты"))).toBe(true);
+    expect(links.some((label) => label.includes("Реки") && label.includes("Сплавы и вода"))).toBe(true);
     expect(links.some((label) => label.includes("Люди") && label.includes("Семьи, дети, команды"))).toBe(true);
     expect(links.some((label) => label.includes("О нас") && label.includes("Команда и подход"))).toBe(true);
     const headerLinks = Array.from(document.querySelectorAll("header nav a"));
     expect(headerLinks.some((link) => link.getAttribute("href")?.includes("/kyrgyzstan"))).toBe(false);
     expect(headerLinks.some((link) => link.textContent?.includes("О нас"))).toBe(true);
+    expect(headerLinks.some((link) => link.getAttribute("href") === "/gory")).toBe(true);
+    expect(headerLinks.some((link) => link.getAttribute("href") === "/reki")).toBe(true);
+    expect(headerLinks.some((link) => link.getAttribute("href") === "/lyudi")).toBe(true);
+    expect(headerLinks.some((link) => link.getAttribute("href") === "/guide")).toBe(true);
     const desktopCaptions = Array.from(
       document.querySelectorAll("header nav:not(#mobile-nav) a > span:nth-child(3)"),
     );
-    expect(desktopCaptions).toHaveLength(3);
+    expect(desktopCaptions).toHaveLength(4);
     expect(desktopCaptions.every((caption) => caption.classList.contains("text-[12px]"))).toBe(true);
     expect(desktopCaptions.every((caption) => caption.classList.contains("font-medium"))).toBe(true);
     expect(desktopCaptions.every((caption) => caption.classList.contains("italic"))).toBe(true);
@@ -215,6 +221,82 @@ describe("rendered navigation", () => {
     expect(separateDestination?.textContent).toContain("Киргизия");
     expect(links.some((label) => label.includes("header.nav."))).toBe(false);
     expect(links).not.toContain("footer.ctaRu");
+  });
+
+  it("keeps the four Russian directions separate and preserves the English navigation", async () => {
+    await renderAt("/gory");
+    let nav = document.querySelector('header nav[aria-label="Основная навигация"]');
+    expect(nav?.querySelector('a[href="/gory"]')?.getAttribute("aria-current")).toBe("page");
+    expect(nav?.querySelector('a[href="/reki"]')).toBeTruthy();
+    expect(nav?.querySelector('a[href="/lyudi"]')).toBeTruthy();
+    expect(nav?.querySelector('a[href="/guide"]')).toBeTruthy();
+    expect(nav?.querySelector('a[href="/marshruty"]')).toBeNull();
+
+    const mobileButton = document.querySelector('header button[aria-controls="mobile-nav"]') as HTMLButtonElement | null;
+    expect(mobileButton).toBeTruthy();
+    if (mobileButton) fireEvent.click(mobileButton);
+    const mobileNav = document.querySelector("#mobile-nav");
+    expect(mobileNav?.querySelector('a[href="/gory"]')).toBeTruthy();
+    expect(mobileNav?.querySelector('a[href="/reki"]')).toBeTruthy();
+    expect(mobileNav?.querySelectorAll("a")).toHaveLength(5);
+    expect(mobileNav?.querySelector('a[href="/#contacts"]')).toBeTruthy();
+
+    await renderAt("/reki");
+    nav = document.querySelector('header nav[aria-label="Основная навигация"]');
+    expect(nav?.querySelector('a[href="/reki"]')?.getAttribute("aria-current")).toBe("page");
+
+    await renderAt("/lyudi");
+    nav = document.querySelector('header nav[aria-label="Основная навигация"]');
+    expect(nav?.querySelector('a[href="/lyudi"]')?.getAttribute("aria-current")).toBe("page");
+
+    await renderAt("/guide");
+    nav = document.querySelector('header nav[aria-label="Основная навигация"]');
+    expect(nav?.querySelector('a[href="/guide"]')?.getAttribute("aria-current")).toBe("page");
+
+    await renderAt("/en");
+    const englishNav = document.querySelector("header nav:not(#mobile-nav)");
+    expect(englishNav?.textContent).toContain("Mountains · Rivers");
+    expect(englishNav?.textContent).toContain("People");
+    expect(englishNav?.textContent).toContain("Team");
+    expect(englishNav?.querySelector('a[href="/gory"]')).toBeNull();
+  });
+
+  it("keeps the route catalogue focused on mountain and combined journeys", async () => {
+    await renderAt("/marshruty");
+    expect(screen.getByRole("heading", { name: "Авторские горные маршруты" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Комбинированные путешествия" })).toBeTruthy();
+    expect(screen.queryByRole("heading", { name: "Спортивный туризм" })).toBeNull();
+    expect(screen.queryByRole("heading", { name: "Гастрономические путешествия" })).toBeNull();
+
+    await renderAt("/gory");
+    expect(screen.queryByRole("heading", { name: "Спортивный туризм и подготовка" })).toBeNull();
+    expect(document.querySelector('a[href="/programmy#special-programs"]')).toBeTruthy();
+  });
+
+  it("uses one programme source for child offers on People and Programmes pages", async () => {
+    await renderAt("/lyudi");
+    expect(document.querySelector('a[href="/programmy#pervye-gory"]')).toBeTruthy();
+    expect(document.querySelector('a[href="/programmy#shkola-sledopyta"]')).toBeTruthy();
+    expect(document.querySelector('a[href="/marshruty/pervye-gory"]')).toBeNull();
+    expect(screen.getByRole("heading", { name: "Для родителей" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Для организаций и партнёров" })).toBeTruthy();
+
+    await renderAt("/programmy");
+    expect(screen.getByRole("heading", { name: "Первые горы" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Школа следопыта" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Спортивный Урал" })).toBeTruthy();
+
+    await renderAt("/marshruty/pervye-gory");
+    expect(screen.getByRole("heading", { name: /Первые горы/i })).toBeTruthy();
+    expect(screen.queryByText(/7–14|8–14/)).toBeNull();
+
+    await renderAt("/marshruty/shkola-sledopyta");
+    expect(screen.getByRole("heading", { name: /Школа следопыта/i })).toBeTruthy();
+    expect(screen.queryByText(/8–14/)).toBeNull();
+
+    await renderAt("/marshruty/kirgiziya-podgotovka");
+    expect(screen.getByRole("heading", { name: "Подготовительные маршруты на Южном Урале" })).toBeTruthy();
+    expect(screen.getByText(/не является обязательным условием обращения за поездкой в Киргизию/i)).toBeTruthy();
   });
 
   it("uses the original header artwork and shows concrete reasons to choose the team in the hero", async () => {
@@ -289,7 +371,7 @@ describe("rendered navigation", () => {
 
   it("shows three core directions and keeps Kyrgyzstan as a separate destination", async () => {
     await renderAt("/napravleniya");
-    expect(screen.getByRole("heading", { level: 1, name: /Горы\. Реки\. Люди\./i })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 1, name: /Какое путешествие вам ближе\?/i })).toBeTruthy();
     expect(screen.getByRole("link", { name: /Горы.*Открыть направление/i })).toBeTruthy();
     expect(screen.getByRole("link", { name: /Реки.*Открыть направление/i })).toBeTruthy();
     expect(screen.getByRole("link", { name: /Люди.*Открыть направление/i })).toBeTruthy();

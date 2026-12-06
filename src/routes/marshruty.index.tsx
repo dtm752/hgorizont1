@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import {
   AUTHOR_ROUTES,
   DAY_ROUTES,
+  MULTIDAY_TRIPS_RU,
   OG_IMAGE,
   SITE_URL,
 } from "@/data/site-data";
@@ -51,18 +52,6 @@ const TRAVEL_ROUTE_GROUPS = [
     category: "Комбинированные путешествия",
     description: "Один тур — несколько стихий: пеший этап в горах и сплав по реке в рамках одной программы.",
   },
-  {
-    id: "sport-tourism",
-    title: "Спортивный туризм",
-    category: "Спортивный туризм",
-    description: "Спортивные походы, обучение, подготовка к сложным маршрутам и экспедициям.",
-  },
-  {
-    id: "gastronomy-trips",
-    title: "Гастрономические путешествия",
-    category: "Гастрономические путешествия",
-    description: "Маршруты, в которых знакомство с Южным Уралом дополняют местная кухня и традиции.",
-  },
 ] as const;
 
 
@@ -90,8 +79,6 @@ function TravelCatalogPage() {
                 ["#gornye-marshruty", "Горы"],
                 ["#splavy", "Реки"],
                 ["#combined-trips", "Комбинированные туры"],
-                ["#sport-tourism", "Спортивный туризм"],
-                ["#gastronomy-trips", "Гастрономические маршруты"],
               ].map(([href, label]) => (
                 <a key={href} href={href} className="catalog-pill border border-border bg-card/70 px-3 py-2 text-xs font-medium text-foreground transition-colors hover:border-primary hover:text-turquoise">
                   {label}
@@ -246,16 +233,12 @@ function TravelCatalogPage() {
                 <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">Многодневные горные путешествия</h2>
               </div>
               <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
-                Готовые маршруты для тех, кто приезжает на Южный Урал не на один выходной.
-                Трансфер, размещение и питание можно собрать в единый пакет.
+                Варианты путешествий для тех, кто приезжает на Южный Урал не на один выходной.
+                Состав маршрута, трансфер, размещение и питание согласуются под группу до подтверждения поездки.
               </p>
             </div>
             <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {[
-                { title: "Первые горы Урала", duration: "2 дня", description: "Белорецк как база, лесные тропы, кварцитовые останцы и Каменная река. Подойдёт для первого путешествия с ночёвкой." },
-                { title: "Большой Урал", duration: "3 дня", description: "Ялангас, Инзерские Зубчатки и Айгир — три разных характера Южного Урала." },
-                { title: "Горная неделя", duration: "7 дней", description: "Неделя радиальных выходов из Белорецка: Малиновая, Каменная река, Ялангас, Инзерские Зубчатки и Айгир." },
-              ].map((trip) => (
+              {MULTIDAY_TRIPS_RU.filter((trip) => trip.kind === "mountain").map((trip) => (
                 <article key={trip.title} className="mineral-expedition-card flex flex-col border border-border bg-card p-6">
                   <p className="text-xs font-semibold tracking-wider text-turquoise uppercase">{trip.duration}</p>
                   <h3 className="mt-3 text-xl font-semibold">{trip.title}</h3>

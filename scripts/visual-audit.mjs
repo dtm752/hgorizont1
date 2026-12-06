@@ -1,0 +1,174 @@
+import { chromium } from "playwright";
+import { mkdir, writeFile } from "node:fs/promises";
+import path from "node:path";
+
+const baseUrl = (process.env.SITE_PREVIEW_URL ?? "http://127.0.0.1:4173/hgorizont1/").replace(/\/?$/, "/");
+const outputDir = path.resolve("artifacts/visual-audit");
+const routes = [
+  { path: "", name: "home" },
+  { path: "gory", name: "gory" },
+  { path: "reki", name: "reki" },
+  { path: "lyudi", name: "lyudi" },
+  { path: "marshruty", name: "marshruty" },
+  { path: "programmy", name: "programmy" },
+  { path: "podrostki", name: "obshchiy-marshrut" },
+  { path: "komandnye-programmy", name: "team-programmes" },
+  { path: "guide", name: "about" },
+  { path: "kyrgyzstan", name: "kyrgyzstan" },
+  { path: "napravleniya", name: "directions-overview" },
+  { path: "booking", name: "booking" },
+  { path: "inogorodnim", name: "visitors" },
+  { path: "zima", name: "winter" },
+];
+const viewports = [
+  { name: "360x800", width: 360, height: 800 },
+  { name: "390x844", width: 390, height: 844 },
+  { name: "1366x768", width: 1366, height: 768 },
+  { name: "1440x900", width: 1440, height: 900 },
+  { name: "1920x1080", width: 1920, height: 1080 },
+  { name: "2560x1440", width: 2560, height: 1440 },
+];
+
+await mkdir(outputDir, { recursive: true });
+const browser = await chromium.launch({ headless: true });
+const results = [];
+const failures = [];
+
+try {
+  for (const viewport of viewports) {
+    const context = await browser.newContext({
+      viewport: { width: viewport.width, height: viewport.height },
+      deviceScaleFactor: 1,
+    });
+
+    for (const route of routes) {
+      const page = await context.newPage();
+      const pageErrors = [];
+      page.on("pageerror", (error) => pageErrors.push(error.message));
+      page.on("requestfailed", (request) => {
+        if (request.url().includes("/assets/") && /\.(css|js|mjs)(\?|$)/.test(request.url())) {
+          pageErrors.push("asset request failed: " + request.url());
+        }
+      });
+      const url = new URL(route.path, baseUrl).toString();
+      const response = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 30000 });
+      await page.locator("main h1").first().waitFor({ state: "visible", timeout: 15000 });
+      await page.evaluate(() => document.fonts.ready.then(() => true));
+      await page.waitForTimeout(350);
+
+      const layout = await page.evaluate(() => {
+        const doc = document.documentElement;
+        const header = document.querySelector("header");
+        const desktopNav = header?.querySelector('nav[aria-label="Основная навигация"]:not(#mobile-nav)');
+        const navLinks = desktopNav ? [...desktopNav.querySelectorAll("a")] : [];
+        const rects = navLinks.map((link) => {
+          const rect = link.getBoundingClientRect();
+          return { left: rect.left, right: rect.right };
+        });
+        const overlaps = rects.slice(1).some((rect, index) => rect.left < rects[index].right - 1);
+        return {
+          title: document.title,
+          heading: document.querySelector("main h1")?.textContent?.trim() ?? "",
+          stylesheets: document.styleSheets.length,
+          viewportWidth: doc.clientWidth,
+          documentWidth: doc.scrollWidth,
+          horizontalOverflow: doc.scrollWidth > doc.clientWidth + 1,
+          desktopNavVisible: desktopNav ? getComputedStyle(desktopNav).display !== "none" : false,
+          desktopNavLinks: navLinks.length,
+          desktopNavOverlaps: overlaps,
+          logoLoaded: (header?.querySelector("img"))?.naturalWidth > 0,
+        };
+      });
+
+      const errors = [];
+      if (!response || response.status() >= 400) errors.push(`document status ${response?.status() ?? "no response"}`);
+      if (!layout.heading) errors.push("missing visible H1");
+      if (layout.stylesheets === 0) errors.push("site stylesheet did not load");
+      if (layout.horizontalOverflow) errors.push(`horizontal overflow: ${layout.documentWidth}px > ${layout.viewportWidth}px`);
+      if (!layout.logoLoaded) errors.push("header logo did not load");
+      if (layout.desktopNavVisible && layout.desktopNavLinks !== 4) errors.push(`expected 4 desktop navigation links, got ${layout.desktopNavLinks}`);
+      if (layout.desktopNavVisible && layout.desktopNavOverlaps) errors.push("desktop navigation items overlap");
+      if (route.name === "booking") {
+        const contacts = await page.evaluate(() => ({
+          phone: document.querySelectorAll('a[href^="tel:"]').length,
+          vk: document.querySelectorAll('a[href^="https://vk.ru/"]').length,
+          forms: document.querySelectorAll("form").length,
+        }));
+        if (contacts.phone < 1) errors.push("booking page has no working telephone link");
+        if (contacts.vk < 1) errors.push("booking page has no VK contact link");
+        if (contacts.forms !== 0) errors.push("unexpected online form; this site is intentionally direct-contact only");
+      }
+      if (pageErrors.length) errors.push(...pageErrors.map((error) => `page error: ${error}`));
+
+      const screenshotPath = path.join(outputDir, `${viewport.name}-${route.name}.jpg`);
+      await page.screenshot({ path: screenshotPath, type: "jpeg", quality: 78, fullPage: false });
+
+      const fullPageRoutes = new Set([
+        "home", "gory", "reki", "lyudi", "marshruty", "programmy",
+        "obshchiy-marshrut", "team-programmes", "about", "kyrgyzstan",
+      ]);
+      if (fullPageRoutes.has(route.name) && ["390x844", "1440x900"].includes(viewport.name)) {
+        const brokenImages = await page.evaluate(async () => {
+          const images = [...document.images];
+          images.forEach((img) => { img.loading = "eager"; });
+          const pageHeight = document.documentElement.scrollHeight;
+          for (let y = 0; y < pageHeight; y += Math.max(600, window.innerHeight)) {
+            window.scrollTo(0, y);
+            await new Promise((resolve) => requestAnimationFrame(resolve));
+          }
+          window.scrollTo(0, 0);
+          await Promise.all(images.map((img) => img.decode().catch(() => null)));
+          return images
+            .filter((img) => img.src && img.complete && img.naturalWidth === 0)
+            .map((img) => img.currentSrc || img.src);
+        });
+        if (brokenImages.length) {
+          errors.push(...brokenImages.map((src) => "broken image: " + src));
+        }
+        await page.screenshot({
+          path: path.join(outputDir, `${viewport.name}-${route.name}-full.jpg`),
+          type: "jpeg",
+          quality: 68,
+          fullPage: true,
+        });
+      }
+
+      if (viewport.width < 1280 && route.name === "home") {
+        const menuButton = page.locator('header button[aria-controls="mobile-nav"]');
+        await menuButton.click();
+        const mobileNav = page.locator("#mobile-nav");
+        await mobileNav.waitFor({ state: "visible", timeout: 5000 });
+        const mobileLinks = await mobileNav.locator("a").count();
+        const hasFourDirections = await Promise.all(
+          ["/gory", "/reki", "/lyudi", "/guide"].map(async (suffix) =>
+            (await mobileNav.locator(`a[href$="${suffix}"]`).count()) === 1,
+          ),
+        );
+        if (mobileLinks !== 5 || hasFourDirections.some((value) => !value)) {
+          errors.push(`mobile menu should have 4 directions plus contact CTA; found ${mobileLinks} links`);
+        }
+        await page.screenshot({
+          path: path.join(outputDir, `${viewport.name}-home-mobile-menu.jpg`),
+          type: "jpeg",
+          quality: 78,
+          fullPage: false,
+        });
+      }
+
+      results.push({ viewport: viewport.name, route: route.path || "/", ...layout, errors });
+      if (errors.length) failures.push({ viewport: viewport.name, route: route.path || "/", errors });
+      await page.close();
+    }
+
+    await context.close();
+  }
+} finally {
+  await browser.close();
+}
+
+await writeFile(path.join(outputDir, "report.json"), JSON.stringify({ results, failures }, null, 2));
+console.log(`[visual-audit] ${results.length} page/viewport combinations; ${failures.length} failed`);
+if (failures.length) {
+  for (const failure of failures) console.error(JSON.stringify(failure));
+  process.exitCode = 1;
+}
