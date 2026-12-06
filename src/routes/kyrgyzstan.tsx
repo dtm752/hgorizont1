@@ -3,7 +3,6 @@ import { ArrowUpRight, Globe2, Mountain, Handshake } from "lucide-react";
 import { OG_IMAGE, SITE_URL } from "@/data/site-data";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { Picture } from "@/components/Picture";
 
 export const Route = createFileRoute("/kyrgyzstan")({
   head: () => ({
@@ -33,8 +32,8 @@ function KyrgyzstanPage() {
       <main className="flex-1">
         <section className="relative overflow-hidden border-b border-border bg-graphite text-graphite-foreground">
           <div className="absolute inset-0">
-            <Picture name="malinovaya" alt="Горный ландшафт с открытыми каменными склонами" sizes="100vw" className="h-full w-full object-cover opacity-35" />
-            <div className="absolute inset-0 bg-gradient-to-r from-graphite-deep/95 via-graphite-deep/80 to-graphite-deep/35" />
+            <div className="home-hero__facets absolute inset-0 opacity-70" aria-hidden="true" />
+            <div className="absolute inset-0 bg-gradient-to-r from-graphite-deep/95 via-graphite-deep/80 to-graphite-deep/45" />
           </div>
           <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-8 sm:py-24">
             <p className="editorial-eyebrow text-sand">Международные путешествия · Центральная Азия</p>
