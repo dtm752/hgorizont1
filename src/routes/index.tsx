@@ -90,7 +90,7 @@ function HomePage() {
               </a>
               <Link
                 to="/booking"
-                className="hidden items-center gap-2 border border-graphite-foreground/40 px-6 py-3.5 text-sm font-medium text-graphite-foreground hover:bg-graphite-foreground/10 sm:inline-flex"
+                className="hidden items-center gap-2 border border-graphite-foreground/40 px-6 py-3.5 text-sm font-medium text-graphite-foreground hover:bg-graphite-foreground/10 lg:inline-flex"
               >
                 <span>Помочь выбрать поездку</span>
               </Link>
