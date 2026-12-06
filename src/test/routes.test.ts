@@ -6,6 +6,11 @@ import { SITE_URL } from "@/data/site-data";
 const expectedRoutes = [
   "/",
   "/en",
+  "/gory",
+  "/reki",
+  "/lyudi",
+  "/kyrgyzstan",
+  "/komandnye-programmy",
   "/napravleniya",
   "/programmy",
   "/marshruty",
@@ -29,7 +34,7 @@ describe("route structure", () => {
   });
 
   it("route count matches expected", () => {
-    expect(expectedRoutes).toHaveLength(15);
+    expect(expectedRoutes).toHaveLength(20);
   });
 
   it("sitemap lists the known routes plus author route pages", () => {
