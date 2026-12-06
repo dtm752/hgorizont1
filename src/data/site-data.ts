@@ -312,7 +312,7 @@ export const MULTIDAY_TRIPS_RU = [
       "Несколько радиальных выходов из Белорецка. Конкретные маршруты, продолжительность, размещение, трансферы и нагрузка согласуются под группу.",
   },
   {
-    duration: "По согласованию",
+    duration: "7 дней",
     title: "Маршрут № 59 по Белой",
     description:
       "Недельное водное путешествие по следам исторического маршрута № 59. Участок, даты и условия подтверждаются водной командой-партнёром.",
@@ -321,31 +321,31 @@ export const MULTIDAY_TRIPS_RU = [
 
 export const MULTIDAY_TRIPS_EN = [
   {
-    duration: "By arrangement",
+    duration: "2 days",
     title: "First Mountains of the Urals",
     description:
       "An introduction to the region: forest trails, quartzite outcrops, and the Stone River. Route, duration, accommodation, and activity level are agreed for each group."
   },
   {
-    duration: "By arrangement",
+    duration: "2 days",
     title: "Two Faces of the Urals",
     description:
       "A mountain route and a river stage in one trip. The sequence, duration, and rafting availability are confirmed with the partner team."
   },
   {
-    duration: "By arrangement",
+    duration: "3 days",
     title: "Grand Urals",
     description:
       "A possible combination of Yalangas, Inzer Zubchatki, and Aigir. The itinerary, duration, and logistics are agreed for each group."
   },
   {
-    duration: "By arrangement",
+    duration: "7 days",
     title: "Mountain Week",
     description:
       "A series of day hikes from a Beloretsk base. Routes, duration, accommodation, transfers, and activity level are agreed for each group."
   },
   {
-    duration: "By arrangement",
+    duration: "7 days",
     title: "Route No. 59 on the Belaya",
     description:
       "A possible river journey following historic Route No. 59. The section, duration, dates, and conditions are confirmed with the rafting partner team."
@@ -667,7 +667,7 @@ export const DIRECTIONS: DirectionInfo[] = [
     eyebrow: "2–7 дней",
     title: "Многодневные программы",
     summary:
-      "База в Белорецке и радиальные выходы или многодневный водный маршрут по следам исторического маршрута № 59. Состав и продолжительность подтверждаются отдельно.",
+      "База в Белорецке и радиальные выходы или многодневный водный маршрут по следам исторического маршрута № 59. Продолжительность многодневных программ — от 2 до 7 дней; состав согласуется под группу.",
     forWhom: "Те, кому мало одного дня; приезжие группы",
     format: "2–7 дней · по запросу",
     status: "По запросу",
@@ -707,7 +707,7 @@ export const DIRECTIONS: DirectionInfo[] = [
     eyebrow: "Семейные и командные выезды",
     title: "Командные и семейные программы",
     summary:
-      "Совместная программа для команды или семьи: маршрут на природе, задачи на взаимодействие, работа с психологом и общий разбор опыта. Сценарий адаптируется под цели, возраст и состав группы.",
+      "Совместная программа для команды или семьи: маршрут на природе, задачи на взаимодействие и общий разбор опыта. Психолог может быть подключён по отдельной договорённости; сценарий адаптируется под цели, возраст и состав группы.",
     forWhom: "Рабочие команды и семьи",
     format: "1–2 дня · сценарий по запросу",
     status: "Для корпоративных групп",
@@ -899,7 +899,7 @@ export const TRAVEL_FORMATS: TravelFormat[] = [
     id: "mountains",
     number: "01",
     title: "Горные маршруты",
-    duration: "Однодневные и многодневные форматы",
+    duration: "От одного до семи дней",
     season: "По сезону и условиям маршрута",
     summary:
       "Ялангас, Айгир, Яндык, Инзерские Зубчатки и другие хребты Южного Урала: походы выходного дня, многодневные маршруты и горные путешествия.",
@@ -915,7 +915,7 @@ export const TRAVEL_FORMATS: TravelFormat[] = [
     id: "rafting",
     number: "02",
     title: "Сплавы",
-    duration: "Продолжительность согласуется с водной командой-партнёром",
+    duration: "1–4 дня · с водной командой-партнёром",
     season: "Май — август",
     summary:
       "Водные маршруты по Белой, Инзеру и другим рекам Южного Урала. Участок, формат и продолжительность согласуются с водной командой-партнёром.",
@@ -931,8 +931,8 @@ export const TRAVEL_FORMATS: TravelFormat[] = [
     id: "combined",
     number: "03",
     title: "Комбинированные туры",
-    duration: "Продолжительность согласуется с партнёрами",
-    season: "По сезону и условиям партнёрской программы",
+    duration: "2–3 дня · водный этап по согласованию",
+    season: "По сезону и доступности водного партнёра",
     summary:
       "Возможное сочетание горного перехода и сплава. Состав, последовательность, продолжительность и доступность водного этапа согласуются с партнёрами.",
     fits: [
