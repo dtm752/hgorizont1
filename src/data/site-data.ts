@@ -303,13 +303,13 @@ export const MULTIDAY_TRIPS_RU = [
     duration: "3 дня",
     title: "Большой Урал",
     description:
-      "Трёхдневное сочетание маршрутов Ялангас, Инзерские Зубчатки и Айгир. Последовательность, логистика и размещение согласуются под группу.",
+      "Трёхдневное путешествие с сочетанием маршрутов Ялангас, Инзерские Зубчатки и Айгир. Последовательность, логистика и размещение согласуются под группу.",
   },
   {
     duration: "7 дней",
     title: "Горная неделя",
     description:
-      "Несколько радиальных выходов из Белорецка. Конкретные маршруты, продолжительность, размещение, трансферы и нагрузка согласуются под группу.",
+      "Семидневный формат с радиальными выходами из Белорецка. Конкретные маршруты, размещение, трансферы и нагрузка согласуются под группу.",
   },
   {
     duration: "7 дней",
@@ -324,31 +324,31 @@ export const MULTIDAY_TRIPS_EN = [
     duration: "2 days",
     title: "First Mountains of the Urals",
     description:
-      "An introduction to the region: forest trails, quartzite outcrops, and the Stone River. Route, duration, accommodation, and activity level are agreed for each group."
+      "A two-day introduction to the region: forest trails, quartzite outcrops, and the Stone River. The route, accommodation, and activity level are agreed for each group."
   },
   {
     duration: "2 days",
     title: "Two Faces of the Urals",
     description:
-      "A mountain route and a river stage in one trip. The sequence, duration, and rafting availability are confirmed with the partner team."
+      "A two-day combined trip with a mountain route and a river stage. The water section and conditions are confirmed with the partner team."
   },
   {
     duration: "3 days",
     title: "Grand Urals",
     description:
-      "A possible combination of Yalangas, Inzer Zubchatki, and Aigir. The itinerary, duration, and logistics are agreed for each group."
+      "A three-day combination of Yalangas, Inzer Zubchatki, and Aigir. The itinerary and logistics are agreed for each group."
   },
   {
     duration: "7 days",
     title: "Mountain Week",
     description:
-      "A series of day hikes from a Beloretsk base. Routes, duration, accommodation, transfers, and activity level are agreed for each group."
+      "A seven-day series of day hikes from a Beloretsk base. Routes, accommodation, transfers, and activity level are agreed for each group."
   },
   {
     duration: "7 days",
     title: "Route No. 59 on the Belaya",
     description:
-      "A possible river journey following historic Route No. 59. The section, duration, dates, and conditions are confirmed with the rafting partner team."
+      "A seven-day river journey following historic Route No. 59. The section, dates, and conditions are confirmed with the rafting partner team."
   },
 ];
 
@@ -802,7 +802,7 @@ export const AUTHOR_ROUTES: AuthorRoute[] = [
     duration: "3 дня",
     level: "Средний",
     pitch:
-      "Возможное сочетание горного маршрута и сплава по реке. Конкретные участки, последовательность и продолжительность согласуются с водной командой-партнёром.",
+      "Трёхдневное сочетание горного маршрута и сплава по реке. Конкретные участки, последовательность и доступность водного этапа подтверждаются с водной командой-партнёром.",
     forWhom: "Компаниям друзей и семьям с подростками",
   },
   {
@@ -833,7 +833,7 @@ export const AUTHOR_ROUTES: AuthorRoute[] = [
     level: "Средний",
     pitch:
       "Командный выезд с маршрутом, ориентированием, распределением ролей и совместными задачами. Природная среда помогает увидеть, как группа договаривается, принимает решения и действует вместе.",
-    forWhom: "Рабочим командам и семьям",
+    forWhom: "Рабочим командам и корпоративным группам",
   },
   {
     slug: "pervye-gory",
