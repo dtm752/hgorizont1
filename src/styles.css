@@ -1043,3 +1043,47 @@
   font-display: swap;
   src: url("./assets/fonts/Manrope[wght].ttf") format("truetype");
 }
+
+
+/* RU / EN editorial parity: keep the Russian layout as composed as the English page. */
+.home-hero__title-accent {
+  display: block;
+  margin-top: 0.045em;
+}
+.home-hero__title {
+  text-wrap: balance;
+}
+.home-page[lang="ru"] .home-hero__title {
+  max-width: 900px;
+  font-size: clamp(2.7rem, 5.05vw, 4.2rem);
+  line-height: 0.99;
+  letter-spacing: -0.045em;
+}
+.home-page[lang="ru"] .home-hero__lead {
+  max-width: 590px;
+  font-size: clamp(1rem, 1.15vw, 1.08rem);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+.home-page[lang="ru"] .home-hero__facts {
+  max-width: 800px;
+}
+.home-page[lang="ru"] .site-header__nav-item .font-display {
+  font-size: clamp(1.12rem, 1.25vw, 1.3rem);
+}
+.home-page[lang="ru"] .site-header__nav-item .text-muted-foreground {
+  max-width: 170px;
+  min-height: 2.15em;
+  text-wrap: balance;
+}
+@media (max-width: 767px) {
+  .home-page[lang="ru"] .home-hero__title {
+    font-size: clamp(2.55rem, 10.4vw, 3.35rem);
+    line-height: 1.02;
+  }
+  .home-page[lang="ru"] .home-hero__lead {
+    max-width: 34rem;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+}
