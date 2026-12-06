@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, Mountain, ShieldCheck } from "lucide-react";
-import { AUTHOR_ROUTES, DAY_ROUTES, OG_IMAGE, SITE_URL } from "@/data/site-data";
+import { AUTHOR_ROUTES, DAY_ROUTES, MULTIDAY_TRIPS_RU, OG_IMAGE, SITE_URL } from "@/data/site-data";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -33,18 +33,6 @@ const ROUTE_GROUPS = [
     title: "Авторские горные маршруты",
     description: "Скальные участки, каменные реки, открытые гребни и маршруты с ночёвкой.",
     category: "Горные маршруты",
-  },
-  {
-    id: "combined-trips",
-    title: "Комбинированные путешествия",
-    description: "Пеший этап в горах и водный маршрут в одной поездке — несколько способов увидеть Южный Урал.",
-    category: "Комбинированные путешествия",
-  },
-  {
-    id: "sport-tourism",
-    title: "Спортивный туризм и подготовка",
-    description: "Развитие туристских навыков и подготовительные программы для более сложных маршрутов.",
-    category: "Спортивный туризм",
   },
 ] as const;
 
@@ -89,15 +77,11 @@ function MountainsPage() {
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Можно выбрать знакомство с горами с базой в Белорецке или более насыщенную программу с несколькими хребтами. Детали, логистика и размещение согласуются под состав группы.</p>
             </div>
             <div className="grid gap-5 md:grid-cols-3">
-              {[
-                ["2 дня", "Первые горы Урала", "Белорецк как база, лесные тропы, кварцитовые останцы и Каменная река. Подойдёт для первого путешествия с ночёвкой."],
-                ["3 дня", "Большой Урал", "Три разных характера Южного Урала: Ялангас, Инзерские Зубчатки и Айгир. Последовательность маршрутов и логистика согласуются под группу."],
-                ["7 дней", "Горная неделя", "Несколько радиальных выходов из Белорецка. Состав маршрутов, размещение, трансферы и нагрузка согласуются под группу."],
-              ].map(([duration, title, description]) => (
+              {MULTIDAY_TRIPS_RU.filter((trip) => trip.kind === "mountain").map((trip) => (
                 <article key={title} className="mineral-expedition-card flex flex-col border border-border bg-card p-6">
-                  <p className="text-xs font-semibold tracking-wider text-turquoise uppercase">{duration}</p>
-                  <h3 className="mt-3 text-xl font-semibold">{title}</h3>
-                  <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{description}</p>
+                  <p className="text-xs font-semibold tracking-wider text-turquoise uppercase">{trip.duration}</p>
+                  <h3 className="mt-3 text-xl font-semibold">{trip.title}</h3>
+                  <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{trip.description}</p>
                   <Link to="/booking" className="mt-5 inline-flex items-center gap-2 border-t border-border pt-4 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise">
                     Обсудить программу <ArrowUpRight className="h-3.5 w-3.5" />
                   </Link>
@@ -199,7 +183,10 @@ function MountainsPage() {
               <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">Выберем маршрут под вашу группу</h2>
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-graphite-foreground/80">Обсудим подготовку, сезон, нагрузку, трансфер и продолжительность. Никаких обязательств до согласования условий конкретного выезда.</p>
             </div>
-            <Link to="/booking" className="inline-flex shrink-0 items-center gap-2 bg-turquoise px-6 py-3.5 text-sm font-medium text-accent-foreground hover:bg-turquoise/90">Обсудить маршрут <ArrowUpRight className="h-4 w-4" /></Link>
+            <div className="flex shrink-0 flex-wrap gap-3">
+              <Link to="/booking" className="inline-flex items-center gap-2 bg-turquoise px-6 py-3.5 text-sm font-medium text-accent-foreground hover:bg-turquoise/90">Обсудить маршрут <ArrowUpRight className="h-4 w-4" /></Link>
+              <Link to="/programmy" hash="special-programs" className="inline-flex items-center gap-2 border border-graphite-foreground/40 px-5 py-3.5 text-sm font-medium text-graphite-foreground hover:bg-graphite-foreground/10">Подготовительные программы</Link>
+            </div>
           </div>
         </section>
       </main>
