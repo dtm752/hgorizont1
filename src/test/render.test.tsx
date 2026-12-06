@@ -273,8 +273,8 @@ describe("rendered navigation", () => {
     expect(screen.getByText(/Для организаций и партнёров/i)).toBeTruthy();
 
     await renderAt("/programmy");
-    expect(document.getByRole("heading", { name: "Первые горы" })).toBeTruthy();
-    expect(document.getByRole("heading", { name: "Школа следопыта" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Первые горы" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Школа следопыта" })).toBeTruthy();
   });
 
   it("uses the original header artwork and shows concrete reasons to choose the team in the hero", async () => {
