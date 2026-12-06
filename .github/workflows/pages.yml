@@ -69,7 +69,7 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Run responsive browser audit
         run: |
-          npm run preview -- --host 127.0.0.1 --port 4173 > /tmp/hgorizont-preview.log 2>&1 &
+          node scripts/visual-preview-server.mjs > /tmp/hgorizont-preview.log 2>&1 &
           for attempt in $(seq 1 30); do
             if curl --fail --silent http://127.0.0.1:4173/hgorizont1/ > /dev/null; then break; fi
             sleep 1
