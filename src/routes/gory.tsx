@@ -66,8 +66,8 @@ function MountainsPage() {
               Однодневные походы из Белорецка, авторские маршруты по хребтам и многодневные путешествия. Андрей лично ведёт пешие маршруты и подбирает путь под сезон, условия и возможности группы.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link to="/marshruty" className="inline-flex items-center gap-2 bg-turquoise px-5 py-3 text-sm font-medium text-accent-foreground hover:bg-turquoise/90">
-                Все горные маршруты <ArrowUpRight className="h-4 w-4" />
+              <Link to="#multi-day" className="inline-flex items-center gap-2 bg-turquoise px-5 py-3 text-sm font-medium text-accent-foreground hover:bg-turquoise/90">
+                Многодневные маршруты <ArrowUpRight className="h-4 w-4" />
               </Link>
               <Link to="/booking" className="inline-flex items-center gap-2 border border-graphite-foreground/40 px-5 py-3 text-sm font-medium text-graphite-foreground hover:bg-graphite-foreground/10">
                 Подобрать путешествие
@@ -75,6 +75,33 @@ function MountainsPage() {
             </div>
             <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 border-t border-graphite-foreground/25 pt-4 text-xs text-graphite-foreground/75">
               <span>Из Белорецка</span><span>От одного дня до недели</span><span>Круглый год с учётом условий</span>
+            </div>
+          </div>
+        </section>
+
+        <section id="multi-day" className="scroll-mt-24 py-14 sm:py-20">
+          <div className="mx-auto max-w-7xl px-4 sm:px-8">
+            <div className="mb-8 max-w-3xl">
+              <p className="editorial-eyebrow text-turquoise">Многодневные путешествия</p>
+              <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">Южный Урал — на два, три или семь дней</h2>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Можно выбрать знакомство с горами с базой в Белорецке или более насыщенную программу с несколькими хребтами. Детали, логистика и размещение согласуются под состав группы.</p>
+            </div>
+            <div className="grid gap-5 md:grid-cols-3">
+              {[
+                ["2 дня", "Первые горы Урала", "Белорецк как база, лесные тропы, кварцитовые останцы и Каменная река. Подойдёт для первого путешествия с ночёвкой."],
+                ["3 дня", "Большой Урал", "Ялангас, Инзерские Зубчатки и Айгир — три разных характера Южного Урала."],
+                ["7 дней", "Горная неделя", "Радиальные выходы из Белорецка: Малиновая, Каменная река, Ялангас, Инзерские Зубчатки и Айгир."],
+              ].map(([duration, title, description]) => (
+                <article key={title} className="mineral-expedition-card flex flex-col border border-border bg-card p-6">
+                  <p className="text-xs font-semibold tracking-wider text-turquoise uppercase">{duration}</p>
+                  <h3 className="mt-3 text-xl font-semibold">{title}</h3>
+                  <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{description}</p>
+                  <Link to="/booking" className="mt-5 inline-flex items-center gap-2 border-t border-border pt-4 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise">
+                    Обсудить программу <ArrowUpRight className="h-3.5 w-3.5" />
+                  </Link>
+                  <p className="mt-3 text-xs text-muted-foreground">Стоимость и состав услуг согласуются отдельно.</p>
+                </article>
+              ))}
             </div>
           </div>
         </section>
