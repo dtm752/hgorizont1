@@ -336,6 +336,7 @@ describe("rendered navigation", () => {
         name: /Открывай Южный Урал\. Открывай больше\./i,
       }),
     ).toBeTruthy();
+    expect(document.querySelector(".home-hero__title-accent")?.textContent).toBe("Открывай больше.");
     expect(document.querySelector(".home-hero__title-accent")?.classList.contains("italic")).toBe(true);
     expect(screen.getAllByText(/аттестованный инструктор-проводник/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/сведения о действующей аттестации внесены в единый федеральный реестр/i).length).toBeGreaterThan(0);
