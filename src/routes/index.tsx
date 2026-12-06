@@ -53,7 +53,7 @@ function HomePage() {
       <SiteHeader lang="ru" />
 
       <main id="main" className="flex-1">
-        <section className="home-hero relative flex min-h-[620px] items-end overflow-hidden bg-graphite-deep text-graphite-foreground sm:min-h-[720px]">
+        <section className="relative flex min-h-[620px] items-end overflow-hidden bg-graphite-deep text-graphite-foreground sm:min-h-[720px]">
           <Picture
             name="hero-ridge-light"
             alt="Путешественники на открытом горном хребте Южного Урала"
@@ -62,9 +62,9 @@ function HomePage() {
             loading="eager"
             fetchPriority="high"
           />
-          <div className="hero-scrim home-hero__scrim absolute inset-0" />
+          <div className="hero-scrim absolute inset-0" />
 
-          <div className="home-hero__content relative z-10 mx-auto w-full max-w-7xl px-4 py-14 sm:px-8 sm:py-20">
+          <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-14 sm:px-8 sm:py-20">
             <p className="editorial-eyebrow text-turquoise-soft">
               Горы. Реки. Люди.
             </p>
@@ -72,7 +72,7 @@ function HomePage() {
               Открывай Южный Урал.{" "}
               <span className="italic text-sand">Открывай больше.</span>
             </h1>
-            <p className="home-hero__lead mt-6 max-w-xl text-base leading-relaxed text-graphite-foreground/85 sm:text-lg">
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-graphite-foreground/85 sm:text-lg">
               Ялангас на рассвете, скалы Айгира, тихие плёсы Белой. Открываем Южный Урал пешком и с воды — с уважением к горам и вниманием к каждому участнику. Пешие маршруты лично ведёт Андрей Иванюта, лицензированный инструктор-проводник с опытом около 30 лет.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-4">

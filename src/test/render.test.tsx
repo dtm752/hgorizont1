@@ -37,14 +37,16 @@ async function renderAt(path: string) {
 }
 
 describe("rendered navigation", () => {
-  it("uses the South Ural mineral visual system on the homepage", async () => {
+  it("uses the same homepage visual structure in Russian as in English", async () => {
     await renderAt("/");
-    expect(document.querySelector(".home-hero__facets")).toBeTruthy();
-    expect(screen.getByText("Горы. Реки. Люди.").closest(".home-hero__content")).toBeTruthy();
-    expect(document.querySelector(".crystal-intro")).toBeTruthy();
-    expect(document.querySelectorAll(".mineral-route-card").length).toBe(3);
-    expect(document.querySelector(".river-feature")).toBeTruthy();
-    expect(document.querySelector(".mineral-contact")).toBeTruthy();
+    const hero = document.querySelector("main > section");
+    expect(hero?.querySelector("picture img")).toBeTruthy();
+    expect(hero?.querySelector(".hero-scrim")).toBeTruthy();
+    expect(hero?.querySelector("h1")).toBeTruthy();
+    expect(document.querySelectorAll("#routes article").length).toBe(3);
+    expect(document.querySelector("#river picture img")).toBeTruthy();
+    expect(document.querySelector("#contacts")).toBeTruthy();
+    expect(document.querySelector(".home-hero")).toBeNull();
   });
 
   it("carries the crystal and river visual language into the catalogue and route detail", async () => {
@@ -120,19 +122,11 @@ describe("rendered navigation", () => {
     expect(screen.getByRole("heading", { level: 1, name: /Открывай Южный Урал\. Открывай больше\./i })).toBeTruthy();
   });
 
-  it("places winter routes under mountain routes, not the people-programs teaser", async () => {
+  it("keeps the homepage focused on mountain routes and river trips", async () => {
     await renderAt("/");
-    const programsTeaser = screen
-      .getByRole("heading", { level: 2, name: /Программы, которые объединяют/i })
-      .closest("section");
-    expect(programsTeaser).toBeTruthy();
-    expect(programsTeaser?.querySelector('a[href*="/zima"]')).toBeNull();
-
-    await renderAt("/marshruty");
-    const mountainSection = screen
-      .getByRole("heading", { level: 2, name: /Горные маршруты выходного дня/i })
-      .closest("section");
-    expect(mountainSection?.querySelector('a[href*="/zima"]')?.textContent).toMatch(/Зимние маршруты/i);
+    expect(screen.getByRole("heading", { level: 2, name: /Ялангас, Айгир, Яндык/i })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 2, name: /Увидеть Урал с воды/i })).toBeTruthy();
+    expect(screen.queryByRole("heading", { level: 2, name: /Программы, которые объединяют/i })).toBeNull();
   });
 
   it("builds in-page anchors from the router base path", async () => {
@@ -152,24 +146,10 @@ describe("rendered navigation", () => {
     }
   });
 
-  it("shows the four travel formats with working links", async () => {
-    const links = await renderAt("/");
-
-    expect(
-      screen.getByRole("heading", {
-        level: 2,
-        name: /Четыре формата открывать Урал/,
-      }),
-    ).toBeTruthy();
-
-    for (const label of [
-      "Выбрать горный маршрут",
-      "Выбрать сплав",
-      "Найти комбинированный тур",
-      "Открыть спортивный туризм",
-    ]) {
-      expect(links).toContain(label);
-    }
+  it("keeps the Russian homepage section hierarchy aligned with the English page", async () => {
+    await renderAt("/");
+    const ids = Array.from(document.querySelectorAll("main section[id]"), (section) => section.id);
+    expect(ids).toEqual(["routes", "river", "multiday", "guide", "gallery", "faq", "contacts"]);
   });
 
   it("shows the expanded demonstration travel catalog and sample prices", async () => {
