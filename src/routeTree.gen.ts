@@ -164,7 +164,6 @@ export interface FileRoutesByFullPath {
   '/programmy': typeof ProgrammyRoute
   '/reki': typeof RekiRoute
   '/zima': typeof ZimaRoute
-  '/komandnye-programmy': typeof KomandnyeProgrammyRoute
   '/marshruty/$slug': typeof MarshrutySlugRoute
   '/marshruty/': typeof MarshrutyIndexRoute
 }
