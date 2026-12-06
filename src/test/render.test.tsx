@@ -160,13 +160,16 @@ describe("rendered navigation", () => {
     expect(footerLogo?.getAttribute("srcset")).toContain("logo-approved-640.webp 640w");
   });
 
-  it("does not mark the Contacts anchor as active on a fresh homepage load", async () => {
+  it("keeps the contact action in the header CTA, not the primary navigation", async () => {
     await renderAt("/");
-    const contactsLink = screen.getByRole("link", {
-      name: /Контакты.*Связаться с организатором/i,
-    });
-    expect(contactsLink.getAttribute("aria-current")).toBeNull();
-    expect(contactsLink.className).not.toContain("bg-card/60");
+    const header = document.querySelector("header");
+    const primaryNav = header?.querySelector("nav:not(#mobile-nav)");
+    const primaryLinks = Array.from(primaryNav?.querySelectorAll("a") ?? []);
+    expect(primaryLinks.some((link) => link.textContent?.includes("Контакты"))).toBe(false);
+    expect(primaryLinks.some((link) => link.textContent?.includes("Связаться"))).toBe(false);
+
+    const contactCtas = Array.from(header?.querySelectorAll('a[href*="#contacts"]') ?? []);
+    expect(contactCtas.length).toBeGreaterThan(0);
   });
 
   it("links author routes directly to their catalogue section", async () => {
@@ -183,10 +186,11 @@ describe("rendered navigation", () => {
     expect(links.some((label) => label.includes("Горы · Реки") && label.includes("Маршруты и сплавы"))).toBe(true);
     expect(links.some((label) => label.includes("Люди") && label.includes("Семьи, дети, команды"))).toBe(true);
     expect(links.some((label) => label.includes("О нас") && label.includes("Команда и подход"))).toBe(true);
-    expect(links.some((label) => label.includes("Контакты") && label.includes("Связаться с организатором"))).toBe(true);
     const headerLinks = Array.from(document.querySelectorAll("header nav a"));
     expect(headerLinks.some((link) => link.getAttribute("href")?.includes("/kyrgyzstan"))).toBe(false);
     expect(headerLinks.some((link) => link.textContent?.includes("О нас"))).toBe(true);
+    expect(headerLinks.some((link) => link.textContent?.includes("Контакты"))).toBe(false);
+    expect(headerLinks.some((link) => link.textContent?.includes("Связаться"))).toBe(false);
     const separateDestination = document.querySelector("#footer-beyond-urals");
     expect(separateDestination?.textContent).toContain("Другие путешествия");
     expect(separateDestination?.textContent).toContain("Киргизия");
