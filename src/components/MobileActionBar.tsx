@@ -6,7 +6,12 @@ import { CONTACTS } from "@/data/site-data";
  * Мобильная панель быстрых действий: на телефоне главное — позвонить,
  * написать организатору или перейти к порядку записи.
  */
-interface MobileActionBarProps {\n  lang: "ru" | "en";\n}\n\nexport function MobileActionBar({ lang }: MobileActionBarProps) {\n  const isEn = lang === "en";
+interface MobileActionBarProps {
+  lang: "ru" | "en";
+}
+
+export function MobileActionBar({ lang }: MobileActionBarProps) {
+  const isEn = lang === "en";
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-stone-surface/95 backdrop-blur-md lg:hidden">
       <div className="mx-auto flex max-w-7xl items-stretch gap-px px-2 py-2">
