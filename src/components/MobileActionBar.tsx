@@ -2,8 +2,8 @@ import { MessageCircle, Phone } from "lucide-react";
 import { CONTACTS } from "@/data/site-data";
 
 /**
- * Мобильная панель быстрых действий: на телефоне главное — позвонить,
- * написать организатору или перейти к порядку записи.
+ * Мобильная панель только для быстрой связи.
+ * Обсуждение поездки остаётся в основном содержимом страницы.
  */
 interface MobileActionBarProps {
   lang: "ru" | "en";
@@ -16,7 +16,7 @@ export function MobileActionBar({ lang }: MobileActionBarProps) {
       <div className="mx-auto flex max-w-7xl items-stretch gap-px px-2 py-2">
         <a
           href={CONTACTS.phonePrimaryHref}
-          className="flex flex-1 flex-col items-center justify-center gap-1 border border-border bg-card py-2 text-[11px] font-medium text-foreground"
+          className="flex flex-1 items-center justify-center gap-2 border border-border bg-card px-3 py-3 text-sm font-semibold text-foreground"
         >
           <Phone className="h-4 w-4 text-turquoise" />
           <span>{isEn ? "Call" : "Позвонить"}</span>
@@ -25,17 +25,11 @@ export function MobileActionBar({ lang }: MobileActionBarProps) {
           href={CONTACTS.vkUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex flex-1 flex-col items-center justify-center gap-1 border border-border bg-card py-2 text-[11px] font-medium text-foreground"
+          className="flex flex-1 items-center justify-center gap-2 border border-border bg-card px-3 py-3 text-sm font-semibold text-foreground"
         >
           <MessageCircle className="h-4 w-4 text-turquoise" />
           <span>{isEn ? "Message" : "Написать"}</span>
         </a>
-        <Link
-          to="/booking"
-          className="flex flex-[1.4] items-center justify-center gap-2 bg-primary px-3 py-2 text-[12px] font-semibold text-primary-foreground"
-        >
-          <span>{isEn ? "Plan a trip" : "Обсудить выезд"}</span>
-        </Link>
       </div>
     </div>
   );
