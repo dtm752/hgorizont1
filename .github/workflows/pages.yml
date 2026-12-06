@@ -46,12 +46,17 @@ jobs:
       - name: Verify prerender
         run: |
           test -f dist/index.html
+          test -f dist/gory/index.html
+          test -f dist/reki/index.html
+          test -f dist/lyudi/index.html
+          test -f dist/kyrgyzstan/index.html
+          test -f dist/komandnye-programmy/index.html
           test -f dist/marshrut-aigir/index.html
           grep -q 'Айгир' dist/marshrut-aigir/index.html
           grep -q '<link rel="canonical" href="https://hgorizont.ru/marshrut-aigir" />' dist/marshrut-aigir/index.html
           test -f dist/marshruty/index.html
           page_count=$(find dist -name index.html | wc -l)
-          test "$page_count" -eq 27
+          test "$page_count" -eq 32
           for page in $(find dist -name index.html); do
             grep -q '<meta name="robots" content="noindex,nofollow" />' "$page"
           done

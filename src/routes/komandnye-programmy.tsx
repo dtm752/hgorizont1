@@ -1,0 +1,159 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowUpRight, Compass, Users, ShieldCheck, MessageSquareText } from "lucide-react";
+import { CONTACTS, OG_IMAGE, SITE_URL } from "@/data/site-data";
+import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
+import { Picture } from "@/components/Picture";
+
+export const Route = createFileRoute("/komandnye-programmy")({
+  head: () => ({
+    meta: [
+      { title: "Командные программы и тимбилдинг на Южном Урале — Хрустальный горизонт" },
+      { name: "description", content: "Авторские программы командного взаимодействия в природной среде Южного Урала. Маршрут, совместные задачи и работа ведущих подбираются под цели и состав команды." },
+      { property: "og:title", content: "Командные программы — Хрустальный горизонт" },
+      { property: "og:description", content: "Не просто корпоративный поход, а продуманная программа совместного опыта на природе." },
+      { property: "og:url", content: `${SITE_URL}/komandnye-programmy` },
+      { property: "og:type", content: "website" },
+      { property: "og:image", content: OG_IMAGE },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: [{ rel: "canonical", href: `${SITE_URL}/komandnye-programmy` }],
+  }),
+  component: TeamProgramsPage,
+});
+
+function TeamProgramsPage() {
+  return (
+    <div className="flex min-h-screen flex-col bg-background text-foreground">
+      <SiteHeader lang="ru" />
+      <main className="flex-1">
+        <section className="relative overflow-hidden border-b border-border bg-graphite text-graphite-foreground">
+          <div className="absolute inset-0">
+            <Picture name="gallery-1" alt="Долина Белой — природная среда для командного путешествия" sizes="100vw" className="h-full w-full object-cover opacity-35" />
+            <div className="absolute inset-0 bg-gradient-to-r from-graphite-deep/95 via-graphite-deep/75 to-graphite-deep/35" />
+          </div>
+          <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-8 sm:py-24">
+            <p className="editorial-eyebrow text-sand">Люди · для организаций и команд</p>
+            <h1 className="mt-3 max-w-4xl text-4xl leading-[1.04] font-semibold sm:text-6xl">Команда раскрывается <span className="italic text-turquoise-soft">в совместном пути</span></h1>
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-graphite-foreground/85 sm:text-lg">Авторские программы командного взаимодействия в природной среде Южного Урала. Маршрут, общие задачи и работа ведущих создают пространство, где можно увидеть, как команда договаривается, распределяет роли и принимает решения.</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href={CONTACTS.phonePrimaryHref} className="inline-flex items-center gap-2 bg-turquoise px-5 py-3 text-sm font-medium text-accent-foreground hover:bg-turquoise/90">Обсудить задачу команды <ArrowUpRight className="h-4 w-4" /></a>
+              <Link to="/lyudi" className="inline-flex items-center gap-2 border border-graphite-foreground/40 px-5 py-3 text-sm font-medium text-graphite-foreground hover:bg-graphite-foreground/10">Все программы направления «Люди»</Link>
+            </div>
+          </div>
+        </section>
+
+        <section className="py-14 sm:py-20">
+          <div className="mx-auto max-w-7xl px-4 sm:px-8">
+            <div className="mb-8 max-w-3xl">
+              <p className="editorial-eyebrow text-turquoise">Для кого</p>
+              <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">Когда команде полезно сменить привычную среду</h2>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Сценарий подбирается не по шаблону «всем выйти на природу», а под контекст организации и запрос её участников.</p>
+            </div>
+            <div className="grid gap-px border border-border bg-border md:grid-cols-3">
+              {[
+                ["Новые команды", "Знакомство, распределение ролей и формирование общих способов взаимодействия."],
+                ["Сложившиеся коллективы", "Совместные задачи и возможность взглянуть на привычные рабочие процессы со стороны."],
+                ["Руководители и проектные группы", "Принятие решений, координация и ответственность в условиях меняющейся задачи."],
+              ].map(([title, text]) => (
+                <article key={title} className="bg-card p-6 sm:p-8">
+                  <Users className="h-5 w-5 text-turquoise" />
+                  <h3 className="mt-4 text-xl font-semibold">{title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="border-y border-border bg-stone-warm py-14 sm:py-20">
+          <div className="mx-auto max-w-7xl px-4 sm:px-8">
+            <Compass className="h-6 w-6 text-turquoise" />
+            <p className="editorial-eyebrow mt-4 text-turquoise">Как устроена программа</p>
+            <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">Маршрут становится частью общей задачи</h2>
+            <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+              {[
+                ["До выезда", "Обсуждаем цели, особенности команды, желаемую нагрузку и организационные ограничения."],
+                ["На маршруте", "Участники проходят путь вместе, распределяют роли и решают задачи, встроенные в сценарий."],
+                ["Работа ведущих", "Инструктор отвечает за маршрут и безопасность. Когда психологическое сопровождение включено в согласованную программу, психолог выступает её соавтором и ведущим психологической части: помогает сформулировать задачу и разрабатывает упражнения. Роль специалиста и содержание работы фиксируются до выезда."],
+                ["Завершение", "Подводим итоги совместного опыта и фиксируем наблюдения или договорённости, которые сама команда считает полезными."],
+              ].map(([title, text], index) => (
+                <article key={title} className="border border-border bg-card p-6">
+                  <span className="font-display text-3xl text-sand">0{index + 1}</span>
+                  <h3 className="mt-3 text-lg font-semibold">{title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="py-14 sm:py-20">
+          <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-8 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <p className="editorial-eyebrow text-turquoise">Форматы</p>
+              <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">Продолжительность зависит от задачи</h2>
+              <div className="mt-6 divide-y divide-border border-y border-border">
+                {[
+                  ["Один день", "Маршрут и командные задачи в пределах одного выезда."],
+                  ["Выходные", "Более длительная программа с несколькими этапами и временем для общего обсуждения."],
+                  ["Многодневный выезд", "Путешествие с ночёвкой, размещением и логистикой, собранными под команду."],
+                  ["Индивидуальный сценарий", "Разработка программы под конкретные цели, сезон, состав и возможности участников."],
+                ].map(([title, text]) => (
+                  <div key={title} className="grid gap-2 py-4 sm:grid-cols-12">
+                    <h3 className="font-semibold sm:col-span-4">{title}</h3>
+                    <p className="text-sm leading-relaxed text-muted-foreground sm:col-span-8">{text}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <aside className="border border-border bg-card p-6 sm:p-8 lg:col-span-5">
+              <MessageSquareText className="h-6 w-6 text-turquoise" />
+              <h3 className="mt-3 text-xl font-semibold">Что уточним до предложения</h3>
+              <ul className="mt-4 space-y-3 text-sm leading-relaxed text-muted-foreground">
+                <li>Цель выезда и ожидания заказчика.</li>
+                <li>Количество участников и особенности состава команды.</li>
+                <li>Желаемые даты и продолжительность.</li>
+                <li>Регион, нагрузка и уровень активности.</li>
+                <li>Транспорт, размещение, питание и дополнительные условия.</li>
+                <li>Какая задача и глубина психологической работы должны быть заложены в программу.</li>
+              </ul>
+            </aside>
+          </div>
+        </section>
+
+        <section className="border-y border-border bg-stone-warm py-14 sm:py-20">
+          <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-8 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <ShieldCheck className="h-6 w-6 text-turquoise" />
+              <p className="editorial-eyebrow mt-4 text-turquoise">Организация и ответственность</p>
+              <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">Содержание программы согласуется до выезда</h2>
+              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">Инструктор-проводник отвечает за маршрут, оценку условий, темп группы и организацию безопасности. Транспорт, размещение, питание и состав сопровождения подбираются отдельно под согласованный сценарий.</p>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Психологическая работа не обещает гарантированного изменения отношений или эффективности коллектива. Участие, содержание упражнений и границы обсуждения определяются заранее.</p>
+            </div>
+            <div className="border border-border bg-card p-6 lg:col-span-5">
+              <p className="font-semibold">Аттестованный инструктор-проводник</p>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Сведения о действующей аттестации внесены в единый федеральный реестр.</p>
+              <Link to="/guide" className="mt-4 inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise">Об инструкторе и компании <ArrowUpRight className="h-3.5 w-3.5" /></Link>
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-graphite py-14 text-graphite-foreground sm:py-20">
+          <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+            <div>
+              <p className="editorial-eyebrow text-sand">Запрос для организации</p>
+              <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">Расскажите, что важно вашей команде</h2>
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-graphite-foreground/80">Обсудим задачу, предложим подходящий формат и согласуем условия. На сайте нет автоматического бронирования: все детали подтверждаются напрямую с организатором.</p>
+            </div>
+            <div className="flex shrink-0 flex-wrap gap-3">
+              <a href={CONTACTS.phonePrimaryHref} className="inline-flex items-center border border-graphite-foreground/40 px-5 py-3 text-sm font-medium hover:bg-graphite-foreground/10">{CONTACTS.phonePrimary}</a>
+              <a href={CONTACTS.vkUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-turquoise px-5 py-3 text-sm font-medium text-accent-foreground hover:bg-turquoise/90">Написать в VK <ArrowUpRight className="h-4 w-4" /></a>
+            </div>
+          </div>
+        </section>
+      </main>
+      <SiteFooter lang="ru" />
+    </div>
+  );
+}

@@ -193,7 +193,8 @@ describe("brand assets", () => {
 describe("company brief coverage", () => {
   it("describes the trust facts from the brief", () => {
     const text = TRUST_FACTS.map((fact) => `${fact.title} ${fact.detail}`).join(" ");
-    expect(text).toContain("Лицензия");
+    expect(text).toContain("Аттестованный инструктор-проводник");
+    expect(text).toContain("Сведения о действующей аттестации внесены в единый федеральный реестр");
     expect(text).toContain("ИП");
     expect(text).toContain("30 лет");
     expect(text).toContain("Конфигурация группы");

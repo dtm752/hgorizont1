@@ -43,7 +43,9 @@ describe("rendered navigation", () => {
     expect(hero?.querySelector("picture img")).toBeTruthy();
     expect(hero?.querySelector(".home-hero__scrim")).toBeTruthy();
     expect(hero?.querySelector("h1")).toBeTruthy();
+    expect(document.querySelectorAll("#directions a.mineral-route-card").length).toBe(3);
     expect(document.querySelectorAll("#routes article").length).toBe(3);
+    expect(document.querySelector("#trust")).toBeTruthy();
     expect(document.querySelector("#river picture img")).toBeTruthy();
     expect(document.querySelector("#contacts")).toBeTruthy();
     expect(document.querySelector(".home-hero")).toBeTruthy();
@@ -77,6 +79,32 @@ describe("rendered navigation", () => {
     expect(document.querySelector(".program-detail-hero")).toBeTruthy();
   });
 
+  it("renders the four direction landing pages and the dedicated corporate page", async () => {
+    await renderAt("/gory");
+    expect(screen.getByRole("heading", { level: 1, name: /от первой тропы до большого горизонта/i })).toBeTruthy();
+    expect(screen.getByText("Ялангас")).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 2, name: /Южный Урал — на два, три или семь дней/i })).toBeTruthy();
+    expect(screen.getAllByText(/Стоимость и состав услуг согласуются отдельно/i).length).toBeGreaterThan(0);
+
+    await renderAt("/reki");
+    expect(screen.getByRole("heading", { level: 1, name: /Увидеть Южный Урал с воды/i })).toBeTruthy();
+    expect(screen.getByText(/водную часть проводит команда партнёра/i)).toBeTruthy();
+
+    await renderAt("/lyudi");
+    expect(screen.getByRole("heading", { level: 1, name: /Путешествия, в которых важны люди/i })).toBeTruthy();
+    expect(document.querySelector("#obshchiy-marshrut")).toBeTruthy();
+    expect(document.querySelector("#team-programs")).toBeTruthy();
+
+    await renderAt("/kyrgyzstan");
+    expect(screen.getByRole("heading", { level: 1, name: /Киргизия\. Новый масштаб гор/i })).toBeTruthy();
+    expect(screen.getByText(/Помощь в организации/i)).toBeTruthy();
+
+    await renderAt("/komandnye-programmy");
+    expect(screen.getByRole("heading", { level: 1, name: /Команда раскрывается в совместном пути/i })).toBeTruthy();
+    expect(screen.getByText(/Когда психологическое сопровождение включено/i)).toBeTruthy();
+    expect(screen.getByText(/Сценарий подбирается не по шаблону/i)).toBeTruthy();
+  });
+
   it("uses the approved original logo artwork in the header and footer", async () => {
     await renderAt("/");
     const headerLogo = document.querySelector("header img");
@@ -87,23 +115,24 @@ describe("rendered navigation", () => {
     expect(footerLogo?.getAttribute("srcset")).toContain("logo-approved-640.webp 640w");
   });
 
-  it("does not mark the Team anchor as active on a fresh homepage load", async () => {
+  it("does not mark the Contacts anchor as active on a fresh homepage load", async () => {
     await renderAt("/");
-    const teamLink = screen.getByRole("link", {
-      name: /Команда.*Гиды и партнёры/i,
+    const contactsLink = screen.getByRole("link", {
+      name: /Контакты.*Связаться с организатором/i,
     });
-    expect(teamLink.getAttribute("aria-current")).toBeNull();
-    expect(teamLink.className).not.toContain("bg-card/60");
+    expect(contactsLink.getAttribute("aria-current")).toBeNull();
+    expect(contactsLink.className).not.toContain("bg-card/60");
   });
 
   it("shows expanded Russian menu labels, not translation keys", async () => {
     const links = await renderAt("/");
 
-    const routesMenu = links.find((label) => label.includes("Горы · Реки"));
-    expect(routesMenu).toBeTruthy();
-    expect(routesMenu!.indexOf("Горы · Реки")).toBeLessThan(routesMenu!.indexOf("Маршруты и сплавы"));
-    expect(links.some((label) => label.includes("Люди") && label.includes("Семья и команды"))).toBe(true);
-    expect(links.some((label) => label.includes("Команда") && label.includes("Гиды и партнёры"))).toBe(true);
+    expect(links.some((label) => label.includes("Горы") && label.includes("Маршруты и походы"))).toBe(true);
+    expect(links.some((label) => label.includes("Реки") && label.includes("Сплавы и водные маршруты"))).toBe(true);
+    expect(links.some((label) => label.includes("Люди") && label.includes("Семьи, дети, команды"))).toBe(true);
+    expect(links.some((label) => label.includes("Киргизия") && label.includes("Путешествия с партнёрами"))).toBe(true);
+    expect(links.some((label) => label.includes("О компании") && label.includes("Опыт и безопасность"))).toBe(true);
+    expect(links.some((label) => label.includes("Контакты") && label.includes("Связаться с организатором"))).toBe(true);
     expect(links.some((label) => label.includes("header.nav."))).toBe(false);
     expect(links).not.toContain("footer.ctaRu");
   });
@@ -119,10 +148,11 @@ describe("rendered navigation", () => {
         name: /Открывай Южный Урал\. Открывай больше\./i,
       }),
     ).toBeTruthy();
-    expect(screen.getAllByText(/лицензированный инструктор-проводник/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/аттестованный инструктор-проводник/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/сведения о действующей аттестации внесены в единый федеральный реестр/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/Сплавы по Белой проводит команда нашего партнёра/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/команда партнёра/i).length).toBeGreaterThan(0);
-    expect(screen.getByText(/около 30 лет в горах/i)).toBeTruthy();
+    expect(screen.getAllByText(/около 30 лет в горах/i).length).toBeGreaterThan(0);
     expect(screen.getByRole("heading", { level: 1, name: /Открывай Южный Урал\. Открывай больше\./i })).toBeTruthy();
   });
 
@@ -153,10 +183,10 @@ describe("rendered navigation", () => {
   it("keeps the Russian homepage section hierarchy aligned with the English page", async () => {
     await renderAt("/");
     const ids = Array.from(document.querySelectorAll("main section[id]"), (section) => section.id);
-    expect(ids).toEqual(["routes", "river", "multiday", "guide", "gallery", "faq", "contacts"]);
+    expect(ids).toEqual(["directions", "trust", "routes", "river", "multiday", "people-programs", "guide", "kyrgyzstan", "gallery", "faq", "contacts"]);
   });
 
-  it("shows the expanded demonstration travel catalog and sample prices", async () => {
+  it("shows the expanded travel catalogue without unconfirmed prices", async () => {
     await renderAt("/marshruty");
 
     expect(
@@ -172,29 +202,27 @@ describe("rendered navigation", () => {
       }),
     ).toBeTruthy();
     expect(screen.getByText("Медвежий хребет")).toBeTruthy();
-    expect(screen.getByText("от 17 900 ₽")).toBeTruthy();
-    expect(screen.getByText("Цены на сайте — демонстрационные ориентиры за участника.")).toBeTruthy();
+    expect(screen.getAllByText("По запросу").length).toBeGreaterThan(0);
+    expect(screen.getByText(/Стоимость каждого путешествия согласуется отдельно/i)).toBeTruthy();
+    expect(screen.queryByText(/от 17 900 ₽/)).toBeNull();
   });
 
-  it("shows demo prices and the full portfolio on the directions page", async () => {
+  it("shows the four clear direction entry points on the legacy directions URL", async () => {
     await renderAt("/napravleniya");
-
-    expect(
-      screen.getByRole("heading", {
-        level: 1,
-        name: /Выбирайте путешествие/i,
-      }),
-    ).toBeTruthy();
-    expect(screen.getByText("от 94 900 ₽ / участник")).toBeTruthy();
-    expect(screen.getByText("Круглогодично")).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 1, name: /Горы\. Реки\. Люди\./i })).toBeTruthy();
+    expect(screen.getByRole("link", { name: /Горы.*Открыть направление/i })).toBeTruthy();
+    expect(screen.getByRole("link", { name: /Реки.*Открыть направление/i })).toBeTruthy();
+    expect(screen.getByRole("link", { name: /Люди.*Открыть направление/i })).toBeTruthy();
+    expect(screen.getByRole("link", { name: /Киргизия.*Открыть направление/i })).toBeTruthy();
   });
 
   it("shows indicative prices and complete program cards", async () => {
     await renderAt("/programmy");
 
-    expect(screen.getByText("от 94 900 ₽ / участник · без перелёта")).toBeTruthy();
-    expect(screen.getAllByText("от 9 900 ₽ / участник").length).toBeGreaterThanOrEqual(2);
-    expect(screen.getAllByText("Обсудить программу").length).toBeGreaterThan(0);
+    expect(screen.getByText("Условия согласуются с партнёрами")).toBeTruthy();
+    expect(screen.getByText("Индивидуальный запрос")).toBeTruthy();
+    expect(screen.getAllByText("По запросу").length).toBeGreaterThanOrEqual(2);
+    expect(document.querySelector('a[href="/komandnye-programmy"]')).toBeTruthy();
   });
 
   it("links the parent-teen program to a complete detail page", async () => {
@@ -206,11 +234,13 @@ describe("rendered navigation", () => {
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: /Родители и подростки: общий маршрут/i,
+        name: /Общий маршрут\. Время быть рядом\./i,
       }),
     ).toBeTruthy();
-    expect(screen.getAllByText(/от 9 900 ₽ \/ участник/).length).toBeGreaterThan(0);
-    expect(screen.getByText(/Это не терапевтическая группа/i)).toBeTruthy();
+    expect(screen.getAllByText(/2 дня \/ 1 ночь/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/3 дня \/ 2 ночи/i).length).toBeGreaterThan(0);
+    expect(screen.getByText(/Участие подростка добровольное/i)).toBeTruthy();
+    expect(screen.getByText(/не психотерапия/i)).toBeTruthy();
     expect(screen.queryByText(/набор не открыт/i)).toBeNull();
   });
 
@@ -220,7 +250,7 @@ describe("rendered navigation", () => {
     expect(screen.getByRole("heading", { level: 2, name: "Корпоративные программы" })).toBeTruthy();
     expect(screen.getByRole("heading", { level: 2, name: "Семейные путешествия" })).toBeTruthy();
     expect(screen.getAllByText(/психолог/i).length).toBeGreaterThan(2);
-    expect(screen.getAllByText(/работа психолога/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/психолог — соавтор и ведущий программы/i).length).toBeGreaterThan(0);
   });
 
   it("keeps the mobile action bar aligned with direct contact, not a missing request form", async () => {

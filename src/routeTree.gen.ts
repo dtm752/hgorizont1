@@ -13,6 +13,11 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as BookingRouteImport } from './routes/booking'
 import { Route as EnRouteImport } from './routes/en'
 import { Route as GuideRouteImport } from './routes/guide'
+import { Route as GoryRouteImport } from './routes/gory'
+import { Route as KyrgyzstanRouteImport } from './routes/kyrgyzstan'
+import { Route as KomandnyeProgrammyRouteImport } from './routes/komandnye-programmy'
+import { Route as LyudiRouteImport } from './routes/lyudi'
+import { Route as RekiRouteImport } from './routes/reki'
 import { Route as InogorodnimRouteImport } from './routes/inogorodnim'
 import { Route as MarshrutAigirRouteImport } from './routes/marshrut-aigir'
 import { Route as MarshrutYalangasRouteImport } from './routes/marshrut-yalangas'
@@ -45,6 +50,31 @@ const EnRoute = EnRouteImport.update({
 const GuideRoute = GuideRouteImport.update({
   id: '/guide',
   path: '/guide',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GoryRoute = GoryRouteImport.update({
+  id: '/gory',
+  path: '/gory',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KyrgyzstanRoute = KyrgyzstanRouteImport.update({
+  id: '/kyrgyzstan',
+  path: '/kyrgyzstan',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KomandnyeProgrammyRoute = KomandnyeProgrammyRouteImport.update({
+  id: '/komandnye-programmy',
+  path: '/komandnye-programmy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LyudiRoute = LyudiRouteImport.update({
+  id: '/lyudi',
+  path: '/lyudi',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RekiRoute = RekiRouteImport.update({
+  id: '/reki',
+  path: '/reki',
   getParentRoute: () => rootRouteImport,
 } as any)
 const InogorodnimRoute = InogorodnimRouteImport.update({
@@ -117,8 +147,12 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/booking': typeof BookingRoute
   '/en': typeof EnRoute
+  '/gory': typeof GoryRoute
   '/guide': typeof GuideRoute
   '/inogorodnim': typeof InogorodnimRoute
+  '/kyrgyzstan': typeof KyrgyzstanRoute
+  '/komandnye-programmy': typeof KomandnyeProgrammyRoute
+  '/lyudi': typeof LyudiRoute
   '/marshrut-aigir': typeof MarshrutAigirRoute
   '/marshrut-yalangas': typeof MarshrutYalangasRoute
   '/marshrut-yandyk': typeof MarshrutYandykRoute
@@ -128,6 +162,7 @@ export interface FileRoutesByFullPath {
   '/podrostki': typeof PodrostkiRoute
   '/privacy': typeof PrivacyRoute
   '/programmy': typeof ProgrammyRoute
+  '/reki': typeof RekiRoute
   '/zima': typeof ZimaRoute
   '/marshruty/$slug': typeof MarshrutySlugRoute
   '/marshruty/': typeof MarshrutyIndexRoute
@@ -136,8 +171,12 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/booking': typeof BookingRoute
   '/en': typeof EnRoute
+  '/gory': typeof GoryRoute
   '/guide': typeof GuideRoute
   '/inogorodnim': typeof InogorodnimRoute
+  '/kyrgyzstan': typeof KyrgyzstanRoute
+  '/komandnye-programmy': typeof KomandnyeProgrammyRoute
+  '/lyudi': typeof LyudiRoute
   '/marshrut-aigir': typeof MarshrutAigirRoute
   '/marshrut-yalangas': typeof MarshrutYalangasRoute
   '/marshrut-yandyk': typeof MarshrutYandykRoute
@@ -146,6 +185,7 @@ export interface FileRoutesByTo {
   '/podrostki': typeof PodrostkiRoute
   '/privacy': typeof PrivacyRoute
   '/programmy': typeof ProgrammyRoute
+  '/reki': typeof RekiRoute
   '/zima': typeof ZimaRoute
   '/marshruty/$slug': typeof MarshrutySlugRoute
   '/marshruty': typeof MarshrutyIndexRoute
@@ -155,8 +195,12 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/booking': typeof BookingRoute
   '/en': typeof EnRoute
+  '/gory': typeof GoryRoute
   '/guide': typeof GuideRoute
   '/inogorodnim': typeof InogorodnimRoute
+  '/kyrgyzstan': typeof KyrgyzstanRoute
+  '/komandnye-programmy': typeof KomandnyeProgrammyRoute
+  '/lyudi': typeof LyudiRoute
   '/marshrut-aigir': typeof MarshrutAigirRoute
   '/marshrut-yalangas': typeof MarshrutYalangasRoute
   '/marshrut-yandyk': typeof MarshrutYandykRoute
@@ -166,6 +210,7 @@ export interface FileRoutesById {
   '/podrostki': typeof PodrostkiRoute
   '/privacy': typeof PrivacyRoute
   '/programmy': typeof ProgrammyRoute
+  '/reki': typeof RekiRoute
   '/zima': typeof ZimaRoute
   '/marshruty/$slug': typeof MarshrutySlugRoute
   '/marshruty/': typeof MarshrutyIndexRoute
@@ -176,8 +221,12 @@ export interface FileRouteTypes {
     | '/'
     | '/booking'
     | '/en'
+    | '/gory'
     | '/guide'
     | '/inogorodnim'
+    | '/kyrgyzstan'
+    | '/komandnye-programmy'
+    | '/lyudi'
     | '/marshrut-aigir'
     | '/marshrut-yalangas'
     | '/marshrut-yandyk'
@@ -187,6 +236,7 @@ export interface FileRouteTypes {
     | '/podrostki'
     | '/privacy'
     | '/programmy'
+    | '/reki'
     | '/zima'
     | '/marshruty/$slug'
     | '/marshruty/'
@@ -195,8 +245,12 @@ export interface FileRouteTypes {
     | '/'
     | '/booking'
     | '/en'
+    | '/gory'
     | '/guide'
     | '/inogorodnim'
+    | '/kyrgyzstan'
+    | '/komandnye-programmy'
+    | '/lyudi'
     | '/marshrut-aigir'
     | '/marshrut-yalangas'
     | '/marshrut-yandyk'
@@ -205,6 +259,7 @@ export interface FileRouteTypes {
     | '/podrostki'
     | '/privacy'
     | '/programmy'
+    | '/reki'
     | '/zima'
     | '/marshruty/$slug'
     | '/marshruty'
@@ -213,8 +268,12 @@ export interface FileRouteTypes {
     | '/'
     | '/booking'
     | '/en'
+    | '/gory'
     | '/guide'
     | '/inogorodnim'
+    | '/kyrgyzstan'
+    | '/komandnye-programmy'
+    | '/lyudi'
     | '/marshrut-aigir'
     | '/marshrut-yalangas'
     | '/marshrut-yandyk'
@@ -224,16 +283,23 @@ export interface FileRouteTypes {
     | '/podrostki'
     | '/privacy'
     | '/programmy'
+    | '/reki'
     | '/zima'
     | '/marshruty/$slug'
     | '/marshruty/'
   fileRoutesById: FileRoutesById
 }
+
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BookingRoute: typeof BookingRoute
   EnRoute: typeof EnRoute
   GuideRoute: typeof GuideRoute
+  GoryRoute: typeof GoryRoute
+  KyrgyzstanRoute: typeof KyrgyzstanRoute
+  KomandnyeProgrammyRoute: typeof KomandnyeProgrammyRoute
+  LyudiRoute: typeof LyudiRoute
+  RekiRoute: typeof RekiRoute
   InogorodnimRoute: typeof InogorodnimRoute
   MarshrutAigirRoute: typeof MarshrutAigirRoute
   MarshrutYalangasRoute: typeof MarshrutYalangasRoute
@@ -275,6 +341,41 @@ declare module '@tanstack/react-router' {
       path: '/guide'
       fullPath: '/guide'
       preLoaderRoute: typeof GuideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gory': {
+      id: '/gory'
+      path: '/gory'
+      fullPath: '/gory'
+      preLoaderRoute: typeof GoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kyrgyzstan': {
+      id: '/kyrgyzstan'
+      path: '/kyrgyzstan'
+      fullPath: '/kyrgyzstan'
+      preLoaderRoute: typeof KyrgyzstanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/komandnye-programmy': {
+      id: '/komandnye-programmy'
+      path: '/komandnye-programmy'
+      fullPath: '/komandnye-programmy'
+      preLoaderRoute: typeof KomandnyeProgrammyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lyudi': {
+      id: '/lyudi'
+      path: '/lyudi'
+      fullPath: '/lyudi'
+      preLoaderRoute: typeof LyudiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reki': {
+      id: '/reki'
+      path: '/reki'
+      fullPath: '/reki'
+      preLoaderRoute: typeof RekiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/inogorodnim': {
@@ -390,6 +491,11 @@ const rootRouteChildren: RootRouteChildren = {
   BookingRoute: BookingRoute,
   EnRoute: EnRoute,
   GuideRoute: GuideRoute,
+  GoryRoute: GoryRoute,
+  KyrgyzstanRoute: KyrgyzstanRoute,
+  KomandnyeProgrammyRoute: KomandnyeProgrammyRoute,
+  LyudiRoute: LyudiRoute,
+  RekiRoute: RekiRoute,
   InogorodnimRoute: InogorodnimRoute,
   MarshrutAigirRoute: MarshrutAigirRoute,
   MarshrutYalangasRoute: MarshrutYalangasRoute,
