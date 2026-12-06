@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, HeartHandshake, Users, Sprout } from "lucide-react";
 import { OG_IMAGE, SITE_URL } from "@/data/site-data";
+import { PROGRAMS } from "@/data/programs";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -28,6 +29,9 @@ export const Route = createFileRoute("/lyudi")({
 });
 
 function PeoplePage() {
+  const familyProgram = PROGRAMS.find((program) => program.slug === "podrostki")!;
+  const teamProgram = PROGRAMS.find((program) => program.slug === "teambuilding")!;
+
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <SiteHeader lang="ru" />
@@ -66,13 +70,13 @@ function PeoplePage() {
                 <Picture name="gallery-1" alt="Долина реки Белой в Южном Урале" sizes="(min-width: 768px) 50vw, 100vw" className="aspect-[16/9] w-full object-cover" />
                 <div className="p-6 sm:p-8">
                   <p className="editorial-eyebrow text-turquoise">Флагманская семейная программа</p>
-                  <h3 className="mt-2 text-2xl font-semibold sm:text-3xl">Общий маршрут</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Совместное путешествие родителя и подростка: дорога, общие задачи и новые впечатления. Психолог — соавтор и ведущий программы; участие добровольное, программа не является терапией.</p>
+                  <h3 className="mt-2 text-2xl font-semibold sm:text-3xl">{familyProgram.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{familyProgram.lead}</p>
                   <dl className="mt-5 grid gap-3 border-y border-border py-4 sm:grid-cols-2">
-                    <div><dt className="text-xs uppercase text-muted-foreground">Продолжительность</dt><dd className="mt-1 text-sm font-medium">2 дня / 1 ночь или 3 дня / 2 ночи</dd></div>
-                    <div><dt className="text-xs uppercase text-muted-foreground">Формат</dt><dd className="mt-1 text-sm font-medium">Групповой или индивидуальный</dd></div>
+                    <div><dt className="text-xs uppercase text-muted-foreground">Продолжительность и формат</dt><dd className="mt-1 text-sm font-medium">{familyProgram.format}</dd></div>
+                    <div><dt className="text-xs uppercase text-muted-foreground">Для кого</dt><dd className="mt-1 text-sm font-medium">{familyProgram.forWhom}</dd></div>
                   </dl>
-                  <Link to="/podrostki" className="mt-5 inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise">О программе «Общий маршрут» <ArrowUpRight className="h-3.5 w-3.5" /></Link>
+                  <Link to={familyProgram.detailPath ?? "/booking"} className="mt-5 inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise">О программе «{familyProgram.title}» <ArrowUpRight className="h-3.5 w-3.5" /></Link>
                 </div>
               </article>
               <article className="border border-border bg-card">
@@ -112,15 +116,15 @@ function PeoplePage() {
           <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-8 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7">
               <Users className="h-6 w-6 text-turquoise" />
-              <p className="editorial-eyebrow mt-4 text-turquoise">Для организаций и рабочих групп</p>
+              <p className="editorial-eyebrow mt-4 text-turquoise">Для организаций и рабочих групп · {teamProgram.format}</p>
               <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">Командные программы на природе</h2>
-              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">Авторские сценарии, в которых маршрут, ориентирование и совместные задачи помогают команде исследовать способы взаимодействия, распределения ролей и принятия решений.</p>
-              <Link to="/komandnye-programmy" className="mt-5 inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise">Программы для команд <ArrowUpRight className="h-3.5 w-3.5" /></Link>
+              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{teamProgram.lead}</p>
+              <Link to={teamProgram.detailPath ?? "/booking"} className="mt-5 inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise">Программы для команд <ArrowUpRight className="h-3.5 w-3.5" /></Link>
             </div>
             <div className="border border-border bg-stone-warm p-6 lg:col-span-5">
               <h3 className="text-xl font-semibold">Индивидуальный сценарий для вашей команды</h3>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Однодневный выезд, программа выходного дня или более продолжительное путешествие. Маршрут и организацию подбираем под цели, размер команды, сезон и возможности участников.</p>
-              <Link to="/komandnye-programmy" className="mt-5 inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise">Как устроена программа <ArrowUpRight className="h-3.5 w-3.5" /></Link>
+              <Link to={teamProgram.detailPath ?? "/booking"} className="mt-5 inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise">Как устроена программа <ArrowUpRight className="h-3.5 w-3.5" /></Link>
             </div>
           </div>
         </section>
