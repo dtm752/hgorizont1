@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, Globe2, Mountain, Handshake } from "lucide-react";
-import { CONTACTS, OG_IMAGE, SITE_URL } from "@/data/site-data";
+import { OG_IMAGE, SITE_URL } from "@/data/site-data";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Picture } from "@/components/Picture";
