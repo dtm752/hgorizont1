@@ -41,12 +41,16 @@ describe("rendered navigation", () => {
     await renderAt("/");
     const hero = document.querySelector("main > section");
     expect(hero?.querySelector("picture img")).toBeTruthy();
-    expect(hero?.querySelector(".hero-scrim")).toBeTruthy();
+    expect(hero?.querySelector(".home-hero__scrim")).toBeTruthy();
     expect(hero?.querySelector("h1")).toBeTruthy();
     expect(document.querySelectorAll("#routes article").length).toBe(3);
     expect(document.querySelector("#river picture img")).toBeTruthy();
     expect(document.querySelector("#contacts")).toBeTruthy();
-    expect(document.querySelector(".home-hero")).toBeNull();
+    expect(document.querySelector(".home-hero")).toBeTruthy();
+    expect(document.querySelector(".home-hero__facets")).toBeTruthy();
+    expect(document.querySelector(".mineral-routes .mineral-route-card")).toBeTruthy();
+    expect(document.querySelector("#river.river-feature .river-feature__media")).toBeTruthy();
+    expect(document.querySelector("#multiday.mineral-expeditions")).toBeTruthy();
   });
 
   it("carries the crystal and river visual language into the catalogue and route detail", async () => {
@@ -116,8 +120,8 @@ describe("rendered navigation", () => {
       }),
     ).toBeTruthy();
     expect(screen.getAllByText(/лицензированный инструктор-проводник/i).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/надёжными партнёрами/i).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/специалистами по водному туризму/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Сплавы по Белой проводит команда нашего партнёра/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/специалисты по водному туризму/i).length).toBeGreaterThan(0);
     expect(screen.getByText(/около 30 лет в горах/i)).toBeTruthy();
     expect(screen.getByRole("heading", { level: 1, name: /Открывай Южный Урал\. Открывай больше\./i })).toBeTruthy();
   });

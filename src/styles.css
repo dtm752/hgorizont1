@@ -454,14 +454,31 @@
     padding-bottom: clamp(3.5rem, 7vw, 6rem);
   }
   .home-hero__eyebrow {
-    display: inline-flex;
-    align-items: center;
+    display: flex;
+    width: max-content;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .85rem;
     padding: 0;
     border: 0;
     background: transparent;
+    color: oklch(0.9305 0.0134 111.3);
+    font-family: "Manrope", var(--font-sans);
+    font-size: clamp(1rem, 1.35vw, 1.15rem);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0;
+    text-transform: none;
   }
   .home-hero__eyebrow::before {
     display: none;
+  }
+  .home-hero__eyebrow::after {
+    display: block;
+    width: 52px;
+    height: 1px;
+    content: "";
+    background: oklch(0.7296 0.0792 187.2);
   }
   .home-hero__title {
     max-width: 920px;
