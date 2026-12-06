@@ -4,6 +4,7 @@ import { OG_IMAGE, SITE_URL } from "@/data/site-data";
 import { findRouteDetail } from "@/data/route-details";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 
 export const Route = createFileRoute("/marshruty/$slug")({
   loader: ({ params }) => {
@@ -92,21 +93,6 @@ function RouteNotFound() {
   );
 }
 
-const DEMO_ROUTE_PRICES: Record<string, string> = {
-  "medvezhiy-hrebet": "от 17 900 ₽ / участник",
-  "kamennyy-labirint": "от 4 200 ₽ / участник",
-  "siniye-skaly": "от 4 500 ₽ / участник",
-  "dva-lica-urala": "от 18 900 ₽ / участник",
-  "gory-i-reka": "от 26 900 ₽ / участник",
-  "vkus-urala": "от 4 900 ₽ / участник",
-  "sportivnyy-ural": "от 3 900 ₽ / участник",
-  "gorizont-komandy": "от 9 900 ₽ / участник",
-  "pervye-gory": "от 2 900 ₽ / участник",
-  "shkola-sledopyta": "от 2 500 ₽ / участник",
-  "taganay-podgotovka": "от 19 900 ₽ / участник",
-  "kirgiziya-podgotovka": "от 29 900 ₽ / участник",
-};
-
 function RouteDetail() {
   const { slug } = Route.useParams();
   const detail = findRouteDetail(slug);
@@ -118,15 +104,9 @@ function RouteDetail() {
       <SiteHeader lang="ru" />
 
       <main className="flex-1">
+        <Breadcrumbs items={[{ label: "Все маршруты", to: "/marshruty" }, { label: detail.heading }]} />
         <section className="border-b border-border bg-stone-surface py-14 sm:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-8">
-            <Link
-              to="/marshruty"
-              className="inline-flex items-center gap-2 text-xs font-medium tracking-wider text-turquoise uppercase hover:text-foreground"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              <span>Все авторские маршруты</span>
-            </Link>
             <h1 className="mt-6 max-w-4xl text-4xl leading-[1.05] font-semibold sm:text-6xl">
               {detail.heading}
             </h1>
@@ -148,7 +128,7 @@ function RouteDetail() {
                 Выезд из Белорецка · размер группы согласуется под маршрут ·{" "}
                 {detail.priceFrom
                   ? `стоимость ${detail.priceFrom}`
-                  : `демо-ориентир: ${DEMO_ROUTE_PRICES[detail.slug] ?? "по запросу"}`}
+                  : "стоимость и состав услуг согласуются до подтверждения участия"}
               </span>
             </div>
           </div>
