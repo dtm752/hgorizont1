@@ -333,15 +333,15 @@ describe("rendered navigation", () => {
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: /Открывай Южный Урал\. Открывай больше\./i,
+        name: /Давайте откроем Южный Урал\./i,
       }),
     ).toBeTruthy();
+    expect(document.querySelector(".home-hero__title-accent")?.classList.contains("italic")).toBe(true);
     expect(screen.getAllByText(/аттестованный инструктор-проводник/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/сведения о действующей аттестации внесены в единый федеральный реестр/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/Сплавы по Белой проводит команда нашего партнёра/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/команда партнёра/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/около 30 лет в горах/i).length).toBeGreaterThan(0);
-    expect(screen.getByRole("heading", { level: 1, name: /Открывай Южный Урал\. Открывай больше\./i })).toBeTruthy();
   });
 
   it("keeps the homepage focused on mountain routes and river trips", async () => {
