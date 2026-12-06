@@ -285,6 +285,7 @@
   font-weight: 500;
   font-display: swap;
   src: url('./assets/fonts/co3ZmX5slCNuHLi8bLeY9MK7whWMhyjYrEtMmSq17w.woff2') format('woff2');
+  unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
 @font-face {
   font-family: 'Cormorant Garamond';
@@ -306,20 +307,6 @@
   font-weight: 700;
   font-display: swap;
   src: url('./assets/fonts/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYpntKgS4.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Cormorant Garamond';
-  font-style: italic;
-  font-weight: 400;
-  font-display: swap;
-  src: url('./assets/fonts/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Cormorant Garamond';
-  font-style: italic;
-  font-weight: 500;
-  font-display: swap;
-  src: url('./assets/fonts/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYrXtKgS4.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Golos Text';
@@ -1045,14 +1032,13 @@
 }
 
 
-/* Explicit Cyrillic italic treatment: preserve the same editorial contrast as EN. */
-.home-page[lang="ru"] .home-hero__title-accent,
-.home-page[lang="ru"] .river-feature h2 .italic {
+/* Russian italics use the actual Cyrillic italic subset, not the roman fallback. */
+.home-page[lang="ru"] .italic {
   font-family: "Cormorant Garamond", Georgia, serif;
   font-style: italic;
   font-weight: 500;
+  font-synthesis: style;
   letter-spacing: -0.018em;
-  font-synthesis: none;
 }
 .home-page[lang="ru"] .home-hero__title-accent {
   display: block;
