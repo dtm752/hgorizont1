@@ -245,6 +245,14 @@ describe("rendered navigation", () => {
     nav = document.querySelector('header nav[aria-label="Основная навигация"]');
     expect(nav?.querySelector('a[href="/reki"]')?.getAttribute("aria-current")).toBe("page");
 
+    await renderAt("/lyudi");
+    nav = document.querySelector('header nav[aria-label="Основная навигация"]');
+    expect(nav?.querySelector('a[href="/lyudi"]')?.getAttribute("aria-current")).toBe("page");
+
+    await renderAt("/guide");
+    nav = document.querySelector('header nav[aria-label="Основная навигация"]');
+    expect(nav?.querySelector('a[href="/guide"]')?.getAttribute("aria-current")).toBe("page");
+
     await renderAt("/en");
     const englishNav = document.querySelector("header nav:not(#mobile-nav)");
     expect(englishNav?.textContent).toContain("Mountains · Rivers");
