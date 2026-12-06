@@ -289,35 +289,35 @@ export const DAY_ROUTES: DayRouteInfo[] = [
 export const MULTIDAY_TRIPS_RU = [
   {
     kind: "mountain",
-    duration: "2 дня",
+    duration: "Ориентир · 2 дня",
     title: "Первые горы Урала",
     description:
       "Спокойное знакомство с регионом: лесные тропы, кварцитовые останцы и Каменная река.",
   },
   {
     kind: "combined",
-    duration: "2 дня",
+    duration: "Ориентир · 2 дня",
     title: "Два лица Урала",
     description:
       "Скалы сверху, река снизу: первый день — на гребень, второй — по воде. Один маршрут, две совершенно разные памяти о нём.",
   },
   {
     kind: "mountain",
-    duration: "3 дня",
+    duration: "Ориентир · 3 дня",
     title: "Большой Урал",
     description:
       "Открытые хребты и каменные зубья: Ялангас с обзором 360°, Инзерские Зубчатки и Айгир.",
   },
   {
     kind: "mountain",
-    duration: "7 дней",
+    duration: "Ориентир · 7 дней",
     title: "Горная неделя",
     description:
       "Несколько радиальных выходов из Белорецка. Состав маршрутов, размещение, трансферы и нагрузка согласуются под группу.",
   },
   {
     kind: "river",
-    duration: "7 дней",
+    duration: "Ориентир · 7 дней",
     title: "Маршрут № 59 по Белой",
     description:
       "Недельное водное путешествие по следам Всесоюзного маршрута № 59. Участок, даты и условия подтверждаются с водной командой-партнёром.",
@@ -326,31 +326,31 @@ export const MULTIDAY_TRIPS_RU = [
 
 export const MULTIDAY_TRIPS_EN = [
   {
-    duration: "2 days",
+    duration: "Indicative · 2 days",
     title: "First Mountains of the Urals",
     description:
       "A gentle introduction to the region: forest trails, quartzite outcrops, and the Stone River.",
   },
   {
-    duration: "2 days",
+    duration: "Indicative · 2 days",
     title: "Two Faces of the Urals",
     description:
       "Cliffs above, river below: a ridge hike on day one and a rafting stage on day two. One journey, two different sides of the region.",
   },
   {
-    duration: "3 days",
+    duration: "Indicative · 3 days",
     title: "Grand Urals",
     description:
       "Open ridges and rocky spires: Yalangas panoramic ridge, Inzer Zubchatki, and Aigir.",
   },
   {
-    duration: "7 days",
+    duration: "Indicative · 7 days",
     title: "Mountain Week",
     description:
       "A series of day hikes from a Beloretsk base. The route mix, accommodation, transfers, and activity level are agreed for each group.",
   },
   {
-    duration: "7 days",
+    duration: "Indicative · 7 days",
     title: "Route No. 59 on the Belaya",
     description:
       "A week-long river journey following the historic All-Union Route No. 59. The section, dates, and conditions are confirmed with the rafting partner team.",
@@ -694,8 +694,8 @@ export const DIRECTIONS: DirectionInfo[] = [
     summary:
       "Учебная площадка для тех, кто хочет не просто дойти, а понимать горы: снаряжение, страховка, движение по рельефу.",
     forWhom: "Новички и те, кто готовится к серьёзным маршрутам",
-    format: "2 дня · состав группы по сценарию программы",
-    status: "Сезонный набор",
+    format: "Продолжительность и состав группы согласуются",
+    status: "Условия согласуются",
   },
   {
     slug: "solnechnaya-dolina",
@@ -864,8 +864,8 @@ export const AUTHOR_ROUTES: AuthorRoute[] = [
     slug: "taganay-podgotovka",
     category: "Спортивный туризм",
     title: "Таганай · подготовка",
-    duration: "2–3 дня",
-    level: "Средний–сложный",
+    duration: "По согласованию",
+    level: "Подбирается под программу",
     pitch:
       "Подготовительный выход перед школой альпинизма: снаряжение, движение по рельефу, лагерь и разбор ошибок без штрафа за них.",
     forWhom: "Тем, кто планирует Киргизию или серьёзные маршруты",
