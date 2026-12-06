@@ -45,6 +45,11 @@ try {
       const page = await context.newPage();
       const pageErrors = [];
       page.on("pageerror", (error) => pageErrors.push(error.message));
+      page.on("requestfailed", (request) => {
+        if (/\\/assets\\/.*\\.(css|js|mjs)(\\?|$)/.test(request.url())) {
+          pageErrors.push("asset request failed: " + request.url());
+        }
+      });
       const url = new URL(route.path, baseUrl).toString();
       const response = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 30000 });
       await page.locator("main h1").first().waitFor({ state: "visible", timeout: 15000 });
@@ -54,7 +59,7 @@ try {
       const layout = await page.evaluate(() => {
         const doc = document.documentElement;
         const header = document.querySelector("header");
-        const desktopNav = header?.querySelector('nav[aria-label="Основная навигация"]');
+        const desktopNav = header?.querySelector('nav[aria-label="Основная навигация"]:not(#mobile-nav)');
         const navLinks = desktopNav ? [...desktopNav.querySelectorAll("a")] : [];
         const rects = navLinks.map((link) => {
           const rect = link.getBoundingClientRect();
@@ -64,6 +69,7 @@ try {
         return {
           title: document.title,
           heading: document.querySelector("main h1")?.textContent?.trim() ?? "",
+          stylesheets: document.styleSheets.length,
           viewportWidth: doc.clientWidth,
           documentWidth: doc.scrollWidth,
           horizontalOverflow: doc.scrollWidth > doc.clientWidth + 1,
@@ -77,6 +83,7 @@ try {
       const errors = [];
       if (!response || response.status() >= 400) errors.push(`document status ${response?.status() ?? "no response"}`);
       if (!layout.heading) errors.push("missing visible H1");
+      if (layout.stylesheets === 0) errors.push("site stylesheet did not load");
       if (layout.horizontalOverflow) errors.push(`horizontal overflow: ${layout.documentWidth}px > ${layout.viewportWidth}px`);
       if (!layout.logoLoaded) errors.push("header logo did not load");
       if (layout.desktopNavVisible && layout.desktopNavLinks !== 4) errors.push(`expected 4 desktop navigation links, got ${layout.desktopNavLinks}`);
@@ -113,6 +120,7 @@ try {
         const menuButton = page.locator('header button[aria-controls="mobile-nav"]');
         await menuButton.click();
         const mobileNav = page.locator("#mobile-nav");
+        await mobileNav.waitFor({ state: "visible", timeout: 5000 });
         const mobileLinks = await mobileNav.locator("a").count();
         const hasFourDirections = await Promise.all(
           ["/gory", "/reki", "/lyudi", "/guide"].map(async (suffix) =>
