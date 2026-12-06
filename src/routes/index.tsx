@@ -8,6 +8,7 @@ import { FaqSection } from "@/components/FaqSection";
 import { Picture } from "@/components/Picture";
 import { StructuredData } from "@/components/StructuredData";
 import { TrustSection } from "@/components/TrustSection";
+import { PROGRAMS } from "@/data/programs";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -42,6 +43,9 @@ export const Route = createFileRoute("/")({
 });
 
 function HomePage() {
+  const familyProgram = PROGRAMS.find((program) => program.slug === "podrostki")!;
+  const teamProgram = PROGRAMS.find((program) => program.slug === "teambuilding")!;
+
   return (
     <div lang="ru" className="home-page flex min-h-screen flex-col bg-background text-foreground">
       <a
@@ -186,7 +190,7 @@ function HomePage() {
             <h2 className="mt-2 text-4xl font-semibold sm:text-5xl">
               Когда одного дня мало
             </h2>
-            <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {MULTIDAY_TRIPS_RU.map((trip) => (
                 <article
                   key={trip.title}
@@ -226,8 +230,8 @@ function HomePage() {
                 <Picture name="gallery-1" alt="Долина реки Белой в Южном Урале" sizes="(min-width: 640px) 40vw, 100vw" className="h-full min-h-[220px] w-full object-cover sm:col-span-2" />
                 <div className="p-6 sm:col-span-3 sm:p-7">
                   <p className="editorial-eyebrow text-turquoise">Семьи · родители и подростки</p>
-                  <h3 className="mt-2 text-2xl font-semibold">Общий маршрут</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">2 дня / 1 ночь или 3 дня / 2 ночи. Совместное путешествие с психологом и инструктором-проводником, добровольным участием и предварительной подготовкой семьи.</p>
+                  <h3 className="mt-2 text-2xl font-semibold">{familyProgram.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{familyProgram.lead} <span className="block mt-2 text-xs">{familyProgram.format}</span></p>
                   <Link to="/podrostki" className="mt-5 inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise">Открыть семейную программу <ArrowUpRight className="h-3.5 w-3.5" /></Link>
                 </div>
               </article>
@@ -235,8 +239,8 @@ function HomePage() {
                 <Picture name="guide-andrey" alt="Организатор путешествий на Южном Урале" sizes="(min-width: 640px) 40vw, 100vw" className="h-full min-h-[220px] w-full object-cover object-top sm:col-span-2" />
                 <div className="p-6 sm:col-span-3 sm:p-7">
                   <p className="editorial-eyebrow text-turquoise">Для организаций и коллективов</p>
-                  <h3 className="mt-2 text-2xl font-semibold">Командные программы</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Авторские сценарии совместной деятельности на природе: маршрут, распределение ролей, задачи на взаимодействие и работа ведущих под запрос команды.</p>
+                  <h3 className="mt-2 text-2xl font-semibold">{teamProgram.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{teamProgram.lead} <span className="block mt-2 text-xs">{teamProgram.format}</span></p>
                   <Link to="/komandnye-programmy" className="mt-5 inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise">Открыть программы для команд <ArrowUpRight className="h-3.5 w-3.5" /></Link>
                 </div>
               </article>
