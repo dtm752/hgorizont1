@@ -41,7 +41,7 @@ export const Route = createFileRoute("/en")({
 
 function EnglishHomePage() {
   return (
-    <div className="flex min-h-screen flex-col bg-background text-foreground">
+    <div lang="en" className="home-page flex min-h-screen flex-col bg-background text-foreground">
       <SiteHeader lang="en" />
 
       <main className="flex-1">
@@ -63,7 +63,7 @@ function EnglishHomePage() {
             </p>
             <h1 className="home-hero__title mt-3 max-w-4xl text-5xl leading-[0.98] font-semibold tracking-tight sm:text-7xl">
               Discover the Southern Urals.{" "}
-              <span className="italic text-sand">Discover more.</span>
+              <span className="home-hero__title-accent italic text-sand">Discover more.</span>
             </h1>
             <p className="home-hero__lead mt-6 max-w-xl text-base leading-relaxed text-graphite-foreground/85 sm:text-lg">
               Open ridgelines, Aigir’s rock formations and quiet stretches of the Belaya. Guided hikes and summer rafting, planned around the conditions, the group and the route.
