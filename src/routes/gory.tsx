@@ -3,6 +3,7 @@ import { ArrowUpRight, Mountain, ShieldCheck } from "lucide-react";
 import { AUTHOR_ROUTES, DAY_ROUTES, OG_IMAGE, SITE_URL } from "@/data/site-data";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Picture } from "@/components/Picture";
 
 export const Route = createFileRoute("/gory")({
@@ -52,6 +53,7 @@ function MountainsPage() {
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <SiteHeader lang="ru" />
       <main className="flex-1">
+        <Breadcrumbs items={[{ label: "Горы" }]} />
         <section className="catalog-hero relative overflow-hidden border-b border-border bg-graphite text-graphite-foreground">
           <div className="absolute inset-0">
             <Picture name="hero-ridge-light" alt="Открытый хребет Южного Урала в мягком вечернем свете" sizes="100vw" className="h-full w-full object-cover opacity-45" />
