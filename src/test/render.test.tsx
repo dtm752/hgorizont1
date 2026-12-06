@@ -341,7 +341,7 @@ describe("rendered navigation", () => {
     expect(screen.getAllByText(/Сплавы по Белой проводит наша партнёрская команда/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/команда партнёра/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/около 30 лет в горах/i).length).toBeGreaterThan(0);
-    expect(screen.getByRole("heading", { level: 1, name: /Открывай Южный Урал\. Открывай больше\./i })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 1, name: /Давайте откроем Южный Урал/i })).toBeTruthy();
   });
 
   it("keeps the homepage focused on mountain routes and river trips", async () => {
