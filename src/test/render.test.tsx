@@ -275,6 +275,19 @@ describe("rendered navigation", () => {
     await renderAt("/programmy");
     expect(screen.getByRole("heading", { name: "Первые горы" })).toBeTruthy();
     expect(screen.getByRole("heading", { name: "Школа следопыта" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Спортивный Урал" })).toBeTruthy();
+
+    await renderAt("/marshruty/pervye-gory");
+    expect(screen.getByRole("heading", { name: /Первые горы/i })).toBeTruthy();
+    expect(screen.queryByText(/7–14|8–14/)).toBeNull();
+
+    await renderAt("/marshruty/shkola-sledopyta");
+    expect(screen.getByRole("heading", { name: /Школа следопыта/i })).toBeTruthy();
+    expect(screen.queryByText(/8–14/)).toBeNull();
+
+    await renderAt("/marshruty/kirgiziya-podgotovka");
+    expect(screen.getByRole("heading", { name: "Подготовительные маршруты на Южном Урале" })).toBeTruthy();
+    expect(screen.getByText(/не является обязательным условием обращения за поездкой в Киргизию/i)).toBeTruthy();
   });
 
   it("uses the original header artwork and shows concrete reasons to choose the team in the hero", async () => {
