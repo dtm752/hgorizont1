@@ -45,7 +45,7 @@ function EnglishHomePage() {
       <SiteHeader lang="en" />
 
       <main className="flex-1">
-        <section className="relative flex min-h-[620px] items-end overflow-hidden bg-graphite-deep text-graphite-foreground sm:min-h-[720px]">
+        <section className="home-hero relative flex min-h-[620px] items-end overflow-hidden bg-graphite-deep text-graphite-foreground sm:min-h-[720px]">
           <Picture
             name="hero-ridge-light"
             alt="Hikers walking along an open mountain ridge in the Southern Urals"
@@ -54,19 +54,19 @@ function EnglishHomePage() {
             loading="eager"
             fetchPriority="high"
           />
-          <div className="hero-scrim absolute inset-0" />
+          <div className="home-hero__scrim absolute inset-0" />
+          <div className="home-hero__facets" aria-hidden="true" />
 
-          <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-14 sm:px-8 sm:py-20">
-            <p className="editorial-eyebrow text-turquoise-soft">
+          <div className="home-hero__content relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-8">
+            <p className="home-hero__eyebrow editorial-eyebrow text-turquoise-soft">
               Mountains. Rivers. People.
             </p>
-            <h1 className="mt-3 max-w-4xl text-5xl leading-[0.98] font-semibold tracking-tight sm:text-7xl">
+            <h1 className="home-hero__title mt-3 max-w-4xl text-5xl leading-[0.98] font-semibold tracking-tight sm:text-7xl">
               Discover the Southern Urals.{" "}
               <span className="italic text-sand">Discover more.</span>
             </h1>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-graphite-foreground/85 sm:text-lg">
-              Guided mountain hikes, summer rafting on the Belaya River, and multi-day
-              journeys departing from Beloretsk, Republic of Bashkortostan.
+            <p className="home-hero__lead mt-6 max-w-xl text-base leading-relaxed text-graphite-foreground/85 sm:text-lg">
+              Open ridgelines, Aigir’s rock formations and quiet stretches of the Belaya. Guided hikes and summer rafting, planned around the conditions, the group and the route.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-4">
               <a
@@ -83,13 +83,18 @@ function EnglishHomePage() {
                 <span>Contact organizer</span>
               </a>
             </div>
+            <div className="home-hero__facts mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-graphite-foreground/25 pt-4 text-xs text-graphite-foreground/80">
+              <p>Beloretsk — the starting point</p>
+              <p>Guided hikes across the Southern Urals</p>
+              <p>Summer rafting on the Belaya</p>
+            </div>
           </div>
         </section>
 
-        <section id="routes" className="bg-stone-surface py-16 sm:py-24">
+        <section id="routes" className="mineral-routes bg-stone-surface py-16 sm:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-8">
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-              <div>
+              <div className="catalog-section-heading">
                 <p className="editorial-eyebrow text-turquoise">Day Routes</p>
                 <h2 className="mt-2 text-4xl font-semibold sm:text-5xl">
                   Yalangas, Aigir, Yandyk
@@ -102,20 +107,23 @@ function EnglishHomePage() {
             </div>
 
             <div className="mt-10 grid gap-6 md:grid-cols-3">
-              {DAY_ROUTES.map((route) => (
+              {DAY_ROUTES.map((route, index) => (
                 <article
                   key={route.slug}
-                  className="flex flex-col border border-border bg-card"
+                  className="mineral-route-card flex flex-col border border-border bg-card"
                 >
-                  <div className="h-60 overflow-hidden bg-graphite">
+                  <div className="mineral-route-card__media relative h-64 overflow-hidden bg-graphite">
                     <Picture
                       name={route.imageName}
                       alt={route.titleEn}
                       sizes="(min-width: 768px) 33vw, 100vw"
                       className="h-full w-full object-cover"
                     />
+                    <span className="mineral-route-card__index absolute bottom-4 left-4 border border-white/25 bg-graphite/55 px-3 py-1.5 font-sans text-[10px] font-semibold tracking-[0.22em] text-white" aria-hidden="true">
+                      0{index + 1}
+                    </span>
                   </div>
-                  <div className="flex flex-1 flex-col justify-between p-6">
+                  <div className="mineral-route-card__body flex flex-1 flex-col justify-between p-6">
                     <div>
                       <p className="editorial-eyebrow text-turquoise">
                         {route.elevationEn}
@@ -139,8 +147,8 @@ function EnglishHomePage() {
           </div>
         </section>
 
-        <section id="river" className="grid bg-graphite text-graphite-foreground lg:grid-cols-12">
-          <div className="relative min-h-[300px] lg:col-span-6">
+        <section id="river" className="river-feature grid bg-graphite text-graphite-foreground lg:grid-cols-12">
+          <div className="river-feature__media relative min-h-[300px] lg:col-span-6">
             <Picture
               name="rafting"
               alt="Summer rafting along limestone cliffs on the Belaya River"
@@ -148,20 +156,18 @@ function EnglishHomePage() {
               className="h-full w-full object-cover"
             />
           </div>
-          <div className="flex flex-col justify-center px-4 py-14 sm:px-10 lg:col-span-6 lg:px-16">
-            <p className="editorial-eyebrow text-sand">Belaya River · May to August</p>
+          <div className="river-feature__copy flex flex-col justify-center px-4 sm:px-10 lg:col-span-6 lg:px-16">
+            <p className="river-feature__kicker editorial-eyebrow text-sand">Belaya River · May to August</p>
             <h2 className="mt-3 text-4xl font-semibold sm:text-5xl">
               See the Urals <span className="italic text-turquoise-soft">from the water.</span>
             </h2>
             <p className="mt-5 max-w-lg text-base leading-relaxed text-graphite-foreground/85">
-              Summer rafting trips on the Belaya River — from the classic Arsky Stone to
-              Azapkina Meadow stretch to 7-day expeditions following historic Route No. 59,
-              plus 1 to 4-day floats on the Inzer, Zilim, Ai, and Agidel rivers.
+              Belaya River rafting is run by our specialist partner team. We help choose a suitable stretch and coordinate dates, group size and trip format before confirming your place.
             </p>
           </div>
         </section>
 
-        <section id="multiday" className="border-b border-border bg-stone-warm py-16 sm:py-24">
+        <section id="multiday" className="mineral-expeditions border-b border-border bg-stone-warm py-16 sm:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-8">
             <p className="editorial-eyebrow text-turquoise">Multi-day Journeys</p>
             <h2 className="mt-2 text-4xl font-semibold sm:text-5xl">
@@ -171,7 +177,7 @@ function EnglishHomePage() {
               {MULTIDAY_TRIPS_EN.map((trip) => (
                 <article
                   key={trip.title}
-                  className="flex flex-col justify-between border border-border bg-card p-6"
+                  className="mineral-expedition-card flex flex-col justify-between border border-border bg-card p-6"
                 >
                   <div>
                     <span className="inline-block border border-sand bg-sand-soft px-2.5 py-1 text-[11px] font-semibold tracking-wider uppercase">
@@ -211,10 +217,7 @@ function EnglishHomePage() {
                 Andrey Ivanyuta — guide and organizer
               </h2>
               <p className="mt-5 text-base leading-relaxed text-muted-foreground">
-                Andrey personally leads the walking routes and coordinates each trip. Water
-                sections of rafting programmes are operated by a partner organiser and
-                identified as such before confirmation. Transport, accommodation and
-                daily schedules are agreed for each programme. You speak with Andrey directly.
+                Andrey personally leads the walking routes and coordinates each trip. Belaya River rafting is run by our specialist partner team. Transport, accommodation and schedules are agreed in advance for each programme. You speak directly with the organiser.
               </p>
               <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
                 Andrey is a licensed mountain instructor-guide and has spent about 30 years
