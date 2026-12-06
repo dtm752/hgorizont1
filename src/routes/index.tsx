@@ -6,6 +6,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { PhotoGallery } from "@/components/PhotoGallery";
 import { FaqSection } from "@/components/FaqSection";
 import { Picture } from "@/components/Picture";
+import { StructuredData } from "@/components/StructuredData";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -42,9 +43,16 @@ export const Route = createFileRoute("/")({
 function HomePage() {
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-card focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-foreground"
+      >
+        Перейти к содержанию
+      </a>
+
       <SiteHeader lang="ru" />
 
-      <main className="flex-1">
+      <main id="main" className="flex-1">
         <section className="home-hero relative flex min-h-[620px] items-end overflow-hidden bg-graphite-deep text-graphite-foreground sm:min-h-[720px]">
           <Picture
             name="hero-ridge-light"
@@ -196,7 +204,7 @@ function HomePage() {
             <div className="lg:col-span-5">
               <Picture
                 name="guide-andrey"
-                alt="Andrey Ivanyuta in the Southern Urals"
+                alt="Андрей Иванюта на Южном Урале"
                 sizes="(min-width: 1024px) 40vw, 100vw"
                 className="aspect-[4/5] w-full border border-border object-cover object-top"
               />
@@ -289,6 +297,7 @@ function HomePage() {
         </section>
       </main>
 
+      <StructuredData />
       <SiteFooter lang="ru" />
     </div>
   );
