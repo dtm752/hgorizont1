@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   RouterProvider,
@@ -42,6 +42,22 @@ describe("static site metadata", () => {
     const html = readFileSync("index.html", "utf8");
     expect(html).toContain("Аттестованный инструктор-проводник. Сведения о действующей аттестации внесены в единый федеральный реестр.");
     expect(html).not.toMatch(/инструктор-проводник с лицензией/i);
+  });
+
+  it("does not publish an unconfirmed fixed duration for Kyrgyzstan", () => {
+    const page = readFileSync("src/routes/kyrgyzstan.tsx", "utf8");
+    const programs = readFileSync("src/data/programs.ts", "utf8");
+    const directions = readFileSync("src/data/site-data.ts", "utf8");
+    const content = [page, programs, directions].join("\\n");
+
+    expect(content).not.toMatch(/8\\s*[–-]\\s*9\\s*дней/i);
+    expect(page).toContain("Помощь в организации путешествий в Киргизию с партнёрами на месте.");
+    expect(page).toContain("Это самостоятельная возможность, а не обязательное условие поездки в Киргизию.");
+  });
+
+  it("does not assign an unconfirmed age range to children's programmes", () => {
+    const directions = readFileSync("src/data/site-data.ts", "utf8");
+    expect(directions).not.toMatch(/7\\s*[–-]\\s*14\\s*лет/i);
   });
 });
 
@@ -219,6 +235,31 @@ describe("rendered navigation", () => {
     expect(separateDestination?.textContent).toContain("Киргизия");
     expect(links.some((label) => label.includes("header.nav."))).toBe(false);
     expect(links).not.toContain("footer.ctaRu");
+  });
+
+  it("preserves English navigation and its destinations", async () => {
+    await renderAt("/en");
+    const links = Array.from(document.querySelectorAll("header nav:not(#mobile-nav) a"));
+    expect(links.some((link) => link.textContent?.includes("Mountains · Rivers") && link.getAttribute("href") === "/marshruty")).toBe(true);
+    expect(links.some((link) => link.textContent?.includes("People") && link.getAttribute("href") === "/programmy")).toBe(true);
+    expect(links.some((link) => link.textContent?.includes("Team") && link.getAttribute("href")?.includes("#guide"))).toBe(true);
+  });
+
+  it("uses the same Russian destinations in the mobile menu and marks the active direction", async () => {
+    await renderAt("/reki");
+    const desktopActive = document.querySelector('header nav:not(#mobile-nav) a[href="/reki"]');
+    expect(desktopActive?.getAttribute("aria-current")).toBe("page");
+
+    const menuButton = document.querySelector('header button[aria-controls="mobile-nav"]');
+    expect(menuButton).not.toBeNull();
+    fireEvent.click(menuButton!);
+
+    const mobileLinks = Array.from(document.querySelectorAll("#mobile-nav a"));
+    expect(mobileLinks.find((link) => link.textContent?.includes("Горы"))?.getAttribute("href")).toBe("/gory");
+    expect(mobileLinks.find((link) => link.textContent?.includes("Реки"))?.getAttribute("href")).toBe("/reki");
+    expect(mobileLinks.find((link) => link.textContent?.includes("Люди"))?.getAttribute("href")).toBe("/lyudi");
+    expect(mobileLinks.find((link) => link.textContent?.includes("О нас"))?.getAttribute("href")).toBe("/guide");
+    expect(mobileLinks.find((link) => link.textContent?.includes("Реки"))?.getAttribute("aria-current")).toBe("page");
   });
 
   it("uses the original header artwork and shows concrete reasons to choose the team in the hero", async () => {
