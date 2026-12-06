@@ -338,7 +338,7 @@ describe("rendered navigation", () => {
     ).toBeTruthy();
     expect(screen.getAllByText(/аттестованный инструктор-проводник/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/сведения о действующей аттестации внесены в единый федеральный реестр/i).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/Сплавы по Белой проводит команда нашего партнёра/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Сплавы по Белой проводит наша партнёрская команда/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/команда партнёра/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/около 30 лет в горах/i).length).toBeGreaterThan(0);
     expect(screen.getByRole("heading", { level: 1, name: /Открывай Южный Урал\. Открывай больше\./i })).toBeTruthy();
@@ -346,8 +346,8 @@ describe("rendered navigation", () => {
 
   it("keeps the homepage focused on mountain routes and river trips", async () => {
     await renderAt("/");
-    expect(screen.getByRole("heading", { level: 2, name: /Ялангас, Айгир, Яндык/i })).toBeTruthy();
-    expect(screen.getByRole("heading", { level: 2, name: /Увидеть Урал с воды/i })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 2, name: /С чего начнём/i })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 2, name: /Река Белая — путешествие в другом ритме/i })).toBeTruthy();
     expect(screen.queryByRole("heading", { level: 2, name: /Программы, которые объединяют/i })).toBeNull();
   });
 
