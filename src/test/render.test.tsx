@@ -163,6 +163,32 @@ describe("rendered navigation", () => {
     expect(screen.getByText(/стоимость и состав услуг согласуются до подтверждения участия/i)).toBeTruthy();
   });
 
+  it("keeps legacy programme detail URLs under the programme catalogue", async () => {
+    const programmeCases = [
+      ["/marshruty/pervye-gory", "Все программы"],
+      ["/marshruty/shkola-sledopyta", "Все программы"],
+      ["/marshruty/taganay-podgotovka", "Все программы"],
+      ["/marshruty/sportivnyy-ural", "Все программы"],
+      ["/marshruty/vkus-urala", "Дополнительные форматы"],
+    ] as const;
+
+    for (const [path, parentLabel] of programmeCases) {
+      await renderAt(path);
+      const breadcrumb = screen.getByRole("navigation", { name: "Навигационная цепочка" });
+      expect(breadcrumb.querySelector('a[href="/programmy"]')?.textContent).toBe(parentLabel);
+      expect(breadcrumb.querySelector('a[href="/marshruty"]')).toBeNull();
+    }
+
+    await renderAt("/marshruty/gorizont-komandy");
+    const teamBreadcrumb = screen.getByRole("navigation", { name: "Навигационная цепочка" });
+    expect(teamBreadcrumb.querySelector('a[href="/komandnye-programmy"]')?.textContent).toBe("Командные программы");
+    expect(teamBreadcrumb.querySelector('a[href="/marshruty"]')).toBeNull();
+
+    await renderAt("/marshruty/medvezhiy-hrebet");
+    const routeBreadcrumb = screen.getByRole("navigation", { name: "Навигационная цепочка" });
+    expect(routeBreadcrumb.querySelector('a[href="/marshruty"]')?.textContent).toBe("Все маршруты");
+  });
+
   it("uses the approved original logo artwork in the header and footer", async () => {
     await renderAt("/");
     const headerLogo = document.querySelector("header img");
