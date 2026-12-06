@@ -1,205 +1,105 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
-import { DIRECTIONS, OG_IMAGE, SITE_URL } from "@/data/site-data";
+import { OG_IMAGE, SITE_URL } from "@/data/site-data";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { Picture } from "@/components/Picture";
 
 export const Route = createFileRoute("/napravleniya")({
   head: () => ({
     meta: [
-      { title: "Проекты — Хрустальный горизонт" },
+      { title: "Направления путешествий — Хрустальный горизонт" },
       {
         name: "description",
         content:
-          "Однодневные походы из Белорецка, сплавы с партнёром, многодневные программы и специальные направления «Хрустального горизонта».",
+          "Четыре направления «Хрустального горизонта»: горные маршруты, сплавы, семейные и командные программы, помощь в организации путешествий в Киргизию.",
       },
-      { property: "og:title", content: "Проекты — Хрустальный горизонт" },
-      {
-        property: "og:description",
-        content:
-          "Полный портфель: от однодневного Ялангаса до Киргизии на 8–9 дней. Кому подходит, формат и статус каждого направления.",
-      },
+      { property: "og:title", content: "Направления путешествий — Хрустальный горизонт" },
+      { property: "og:description", content: "Горы. Реки. Люди. Международные путешествия." },
       { property: "og:url", content: `${SITE_URL}/napravleniya` },
       { property: "og:type", content: "website" },
       { property: "og:image", content: OG_IMAGE },
-      { property: "og:image:width", content: "1200" },
-      { property: "og:image:height", content: "630" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: OG_IMAGE },
     ],
-    links: [
-      { rel: "canonical", href: `${SITE_URL}/napravleniya` },
-    ],
+    links: [{ rel: "canonical", href: `${SITE_URL}/napravleniya` }],
   }),
-  component: DirectionsPage,
+  component: DirectionsIndexPage,
 });
 
-function DirectionsStructuredData() {
-  const graph = {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    name: "Направления «Хрустального горизонта»",
-    numberOfItems: DIRECTIONS.length,
-    itemListElement: DIRECTIONS.map((direction, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      item: {
-        "@type": "Service",
-        name: direction.title,
-        description: direction.summary,
-        serviceType: direction.eyebrow,
-        provider: { "@id": `${SITE_URL}/#organization` },
-        url: `${SITE_URL}/napravleniya#${direction.slug}`,
-      },
-    })),
-  };
+const DIRECTIONS = [
+  {
+    to: "/gory" as const,
+    number: "01",
+    title: "Горы",
+    eyebrow: "Пешие маршруты и походы",
+    text: "Ялангас, Айгир, Яндык, авторские горные и многодневные путешествия.",
+    image: "hero-ridge-light",
+    alt: "Горный хребет Южного Урала",
+  },
+  {
+    to: "/reki" as const,
+    number: "02",
+    title: "Реки",
+    eyebrow: "Сплавы и водные путешествия",
+    text: "Белая и другие реки Южного Урала. Водную часть организует команда партнёра.",
+    image: "rafting",
+    alt: "Сплав по реке Белой",
+  },
+  {
+    to: "/lyudi" as const,
+    number: "03",
+    title: "Люди",
+    eyebrow: "Семьи, дети и команды",
+    text: "Совместные путешествия, семейные программы, детские походы и командное взаимодействие.",
+    image: "aigir-real",
+    alt: "Участники похода на Южном Урале",
+  },
+  {
+    to: "/kyrgyzstan" as const,
+    number: "04",
+    title: "Киргизия",
+    eyebrow: "Международные путешествия",
+    text: "Знакомство с предложениями местных организаторов и помощь в согласовании поездки.",
+    image: "malinovaya",
+    alt: "Горный ландшафт",
+  },
+];
 
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{
-        __html: JSON.stringify(graph).replace(/</g, "\\u003c"),
-      }}
-    />
-  );
-}
-
-const DEMO_DIRECTION_PRICES: Record<string, string> = {
-  day: "от 3 500 ₽ / участник",
-  rafting: "от 8 900 ₽ / участник",
-  multiday: "от 12 900 ₽ / участник",
-  kyrgyzstan: "от 94 900 ₽ / участник",
-  taganay: "от 18 900 ₽ / участник",
-  "solnechnaya-dolina": "от 7 900 ₽ / участник",
-  teambuilding: "от 9 900 ₽ / участник",
-  social: "по партнёрской модели",
-  winter: "от 3 900 ₽ / участник",
-};
-
-function DirectionsPage() {
+function DirectionsIndexPage() {
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <SiteHeader lang="ru" />
-
       <main className="flex-1">
-        <section className="catalog-hero border-b border-border bg-stone-warm py-16 sm:py-20">
+        <section className="catalog-hero border-b border-border bg-stone-surface py-16 sm:py-20">
           <div className="catalog-hero__inner mx-auto max-w-7xl px-4 sm:px-8">
-            <p className="editorial-eyebrow text-turquoise">Все форматы путешествий</p>
-            <h1 className="mt-3 max-w-3xl text-4xl leading-[1.05] font-semibold sm:text-6xl">
-              Выбирайте путешествие{" "}
-              <span className="italic text-turquoise">по душе</span>
+            <p className="editorial-eyebrow text-turquoise">Хрустальный горизонт · направления</p>
+            <h1 className="mt-3 max-w-4xl text-4xl leading-[1.05] font-semibold sm:text-6xl">
+              Горы. Реки. <span className="italic text-turquoise">Люди.</span>
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              От однодневного похода до недельной экспедиции: горы, реки,
-              семейные и командные маршруты, сезонные программы и поездки за пределы
-              Южного Урала. Здесь собраны основные форматы компании и ориентиры
-              стоимости демонстрационной версии.
+              Четыре самостоятельных входа в путешествия компании. Выберите направление — на отдельной странице собраны подходящие форматы и способы обсудить поездку.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <Link
-                to="/programmy"
-                className="inline-flex items-center gap-2 bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-turquoise"
-              >
-                <span>Подробные программы</span>
-                <ArrowUpRight className="h-4 w-4" />
-              </Link>
-              <Link
-                to="/marshruty"
-                className="inline-flex items-center gap-2 border border-border px-6 py-3.5 text-sm font-medium text-foreground transition-colors hover:border-primary"
-              >
-                <span>Каталог маршрутов</span>
-                <ArrowUpRight className="h-4 w-4" />
-              </Link>
-            </div>
           </div>
         </section>
-
         <section className="py-14 sm:py-20">
-          <div className="mx-auto max-w-7xl px-4 sm:px-8">
-            <div className="grid gap-6 md:grid-cols-2">
-              {DIRECTIONS.map((direction) => (
-                <article
-                  key={direction.slug}
-                  id={direction.slug}
-                  className="catalog-route-card flex scroll-mt-24 flex-col border border-border bg-card p-6 sm:p-8"
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <p className="editorial-eyebrow text-turquoise">
-                      {direction.eyebrow}
-                    </p>
-                    <span className="border border-sand bg-sand-soft px-2.5 py-1 text-[11px] font-semibold tracking-wider text-foreground uppercase">
-                      {direction.status}
-                    </span>
-                  </div>
-                  <h2 className="mt-3 text-3xl font-semibold">{direction.title}</h2>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                    {direction.summary}
-                  </p>
-                  <dl className="mt-6 grid gap-3 border-t border-border pt-5 text-sm sm:grid-cols-3">
-                    <div>
-                      <dt className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-                        Кому подходит
-                      </dt>
-                      <dd className="mt-1 text-foreground/90">{direction.forWhom}</dd>
-                    </div>
-                    <div>
-                      <dt className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-                        Формат
-                      </dt>
-                      <dd className="mt-1 text-foreground/90">{direction.format}</dd>
-                    </div>
-                    <div>
-                      <dt className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-                        Демо-ориентир на участника
-                      </dt>
-                      <dd className="mt-1 font-semibold text-foreground/90">
-                        {DEMO_DIRECTION_PRICES[direction.slug] ?? "по запросу"}
-                      </dd>
-                    </div>
-                  </dl>
-                  <Link
-                    to="/booking"
-                    className="mt-6 inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise"
-                  >
-                    <span>Обсудить направление</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </Link>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="bg-graphite text-graphite-foreground py-16 sm:py-20">
-          <div className="mx-auto max-w-7xl px-4 sm:px-8">
-            <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
-              <div className="lg:col-span-8">
-                <p className="editorial-eyebrow text-sand">Не нашли свой формат?</p>
-                <h2 className="mt-3 text-3xl font-semibold sm:text-5xl">
-                  Соберём программу под вашу группу
-                </h2>
-                <p className="mt-4 max-w-xl text-base leading-relaxed text-graphite-foreground/80">
-                  Приезжаете из другого города или хотите пройти маршрут своей
-                  компанией? Подберём формат, рассчитаем логистику и предложим
-                  программу под состав группы, сезон и желаемую нагрузку.
-                </p>
-              </div>
-              <div className="lg:col-span-4 lg:justify-self-end">
-                <Link
-                  to="/booking"
-                  className="inline-flex items-center gap-2 bg-turquoise px-6 py-3.5 text-sm font-medium text-accent-foreground transition-colors hover:bg-turquoise/90"
-                >
-                  <span>Обсудить направление</span>
-                  <ArrowUpRight className="h-4 w-4" />
-                </Link>
-              </div>
-            </div>
+          <div className="mx-auto grid max-w-7xl gap-6 px-4 sm:px-8 md:grid-cols-2">
+            {DIRECTIONS.map((direction) => (
+              <Link key={direction.to} to={direction.to} className="group grid overflow-hidden border border-border bg-card sm:grid-cols-5">
+                <div className="overflow-hidden sm:col-span-2">
+                  <Picture name={direction.image} alt={direction.alt} sizes="(min-width: 640px) 35vw, 100vw" className="h-full min-h-[220px] w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                </div>
+                <div className="flex flex-col justify-center p-6 sm:col-span-3 sm:p-8">
+                  <p className="editorial-eyebrow text-turquoise">{direction.number} · {direction.eyebrow}</p>
+                  <h2 className="mt-2 text-3xl font-semibold">{direction.title}</h2>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{direction.text}</p>
+                  <span className="mt-5 inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase">Открыть направление <ArrowUpRight className="h-3.5 w-3.5" /></span>
+                </div>
+              </Link>
+            ))}
           </div>
         </section>
       </main>
-
       <SiteFooter lang="ru" />
-      <DirectionsStructuredData />
     </div>
   );
 }
