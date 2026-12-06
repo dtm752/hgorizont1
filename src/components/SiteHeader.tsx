@@ -43,7 +43,7 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
     {
       to: "/programmy",
       label: isEn ? "People" : "Люди",
-      detail: isEn ? "Family & corporate programs" : "Семейные и корпоративные программы",
+      detail: isEn ? "Family & corporate programs" : "Семья и команды",
     },
     {
       hash: "guide",

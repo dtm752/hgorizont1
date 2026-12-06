@@ -42,7 +42,7 @@ export const Route = createFileRoute("/")({
 
 function HomePage() {
   return (
-    <div className="flex min-h-screen flex-col bg-background text-foreground">
+    <div lang="ru" className="home-page flex min-h-screen flex-col bg-background text-foreground">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-card focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-foreground"
@@ -71,24 +71,24 @@ function HomePage() {
             </p>
             <h1 className="home-hero__title mt-3 max-w-4xl text-5xl leading-[0.98] font-semibold tracking-tight sm:text-7xl">
               Открывай Южный Урал.{" "}
-              <span className="italic text-sand">Открывай больше.</span>
+              <span className="home-hero__title-accent italic text-sand">Открывай больше.</span>
             </h1>
             <p className="home-hero__lead mt-6 max-w-xl text-base leading-relaxed text-graphite-foreground/85 sm:text-lg">
-              Ялангас на рассвете, скалы Айгира, тихие плёсы Белой. Пешие маршруты по Южному Уралу и летние сплавы — с вниманием к безопасности, темпу группы и деталям пути.
+              Ялангас, скалы Айгира и река Белая. Пешие маршруты и летние сплавы по Южному Уралу — с вниманием к людям, погоде и пути.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-4">
               <a
                 href="#routes"
                 className="inline-flex items-center gap-3 bg-turquoise px-6 py-3.5 text-sm font-medium text-accent-foreground hover:bg-turquoise/90"
               >
-                <span>Выбрать маршрут</span>
+                <span>Смотреть маршруты</span>
                 <ArrowUpRight className="h-4 w-4" />
               </a>
               <a
-                href="#guide"
+                href="#contacts"
                 className="inline-flex items-center gap-2 border border-graphite-foreground/40 px-6 py-3.5 text-sm font-medium text-graphite-foreground hover:bg-graphite-foreground/10"
               >
-                <span>Познакомиться с командой</span>
+                <span>Обсудить поездку</span>
               </a>
             </div>
             <div className="home-hero__facts mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-graphite-foreground/25 pt-4 text-xs text-graphite-foreground/80">
@@ -109,7 +109,7 @@ function HomePage() {
                 </h2>
               </div>
               <p className="max-w-md text-sm text-muted-foreground">
-                Выходы из Белорецка круглый год. Даты, стоимость и условия участия уточняются перед каждым выездом с учётом погоды и состава группы.
+                Однодневные выходы из Белорецка. Даты и условия каждого маршрута согласуем с учётом погоды и группы.
               </p>
             </div>
 
@@ -169,7 +169,7 @@ function HomePage() {
               Увидеть Урал <span className="italic text-turquoise-soft">с воды.</span>
             </h2>
             <p className="mt-5 max-w-lg text-base leading-relaxed text-graphite-foreground/85">
-              Сплавы по Белой проводит команда нашего партнёра — специалисты по водному туризму. Мы помогаем выбрать подходящий участок и согласовать даты, состав группы и формат поездки.
+              Сплавы по Белой проводит команда нашего партнёра. Вместе выберем участок, даты и формат поездки.
             </p>
           </div>
         </section>
@@ -224,7 +224,7 @@ function HomePage() {
                 Андрей Иванюта — инструктор-проводник
               </h2>
               <p className="mt-5 text-base leading-relaxed text-muted-foreground">
-                Андрей лично ведёт пешие маршруты и координирует каждый выезд. За водную часть отвечает команда нашего партнёра — специалисты по водному туризму. Транспорт, размещение и расписание согласуем заранее для каждой программы. Вы общаетесь напрямую с организатором.
+                Андрей лично ведёт пешие маршруты и координирует выезды. Сплавы по Белой проводит команда партнёра. Транспорт, размещение и расписание согласуем заранее — вы общаетесь напрямую с организатором.
               </p>
               <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
                 Андрей — лицензированный инструктор-проводник. За плечами — около 30 лет в горах. Опыт, знание района и внимательное отношение к группе помогают выбирать маршрут и темп с учётом реальных условий.
@@ -281,7 +281,7 @@ function HomePage() {
                 Спланируем путешествие по Южному Уралу
               </h2>
               <p className="mt-4 max-w-xl text-base text-graphite-foreground/80">
-                Свяжитесь с нами, чтобы обсудить даты, состав группы, трансфер и особенности маршрута.
+                Обсудим даты, маршрут, состав группы и трансфер — подберём подходящий формат поездки.
               </p>
             </div>
             <div className="space-y-3 lg:col-span-5">

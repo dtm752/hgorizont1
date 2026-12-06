@@ -102,7 +102,7 @@ describe("rendered navigation", () => {
     const routesMenu = links.find((label) => label.includes("Горы · Реки"));
     expect(routesMenu).toBeTruthy();
     expect(routesMenu!.indexOf("Горы · Реки")).toBeLessThan(routesMenu!.indexOf("Маршруты и сплавы"));
-    expect(links.some((label) => label.includes("Люди") && label.includes("Семейные и корпоративные программы"))).toBe(true);
+    expect(links.some((label) => label.includes("Люди") && label.includes("Семья и команды"))).toBe(true);
     expect(links.some((label) => label.includes("Команда") && label.includes("Гиды и партнёры"))).toBe(true);
     expect(links.some((label) => label.includes("header.nav."))).toBe(false);
     expect(links).not.toContain("footer.ctaRu");
@@ -121,7 +121,7 @@ describe("rendered navigation", () => {
     ).toBeTruthy();
     expect(screen.getAllByText(/лицензированный инструктор-проводник/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/Сплавы по Белой проводит команда нашего партнёра/i).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/специалисты по водному туризму/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/команда партнёра/i).length).toBeGreaterThan(0);
     expect(screen.getByText(/около 30 лет в горах/i)).toBeTruthy();
     expect(screen.getByRole("heading", { level: 1, name: /Открывай Южный Урал\. Открывай больше\./i })).toBeTruthy();
   });
