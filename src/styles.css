@@ -503,8 +503,11 @@
   .home-hero__title {
     max-width: 920px;
   }
-  .home-hero__title span {
-    display: inline;
+  .home-hero__title-accent {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    margin-top: .025em;
     text-shadow: none;
   }
   .home-hero__lead {
