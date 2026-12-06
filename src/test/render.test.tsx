@@ -337,6 +337,16 @@ describe("rendered navigation", () => {
     expect(contactLink.getAttribute("href")).not.toContain("request");
   });
 
+  it("keeps booking and offer terms free of demo-price language", async () => {
+    await renderAt("/booking");
+    expect(screen.queryByText(/демонстрационные ориентиры/i)).toBeNull();
+    expect(screen.getByText(/Стоимость указывается по запросу/i)).toBeTruthy();
+
+    await renderAt("/offer");
+    expect(screen.queryByText(/демонстрационной версии сайта/i)).toBeNull();
+    expect(screen.getByText(/Стоимость конкретной поездки рассчитывается/i)).toBeTruthy();
+  });
+
   it("mentions Lenin Peak on the guide page and in the English version", async () => {
     await renderAt("/guide");
     // Упоминаний два: в биографии и в карточке «Отвечает за безопасность».
