@@ -31,6 +31,7 @@ export const Route = createFileRoute("/lyudi")({
 function PeoplePage() {
   const familyProgram = PROGRAMS.find((program) => program.slug === "podrostki")!;
   const teamProgram = PROGRAMS.find((program) => program.slug === "teambuilding")!;
+  const childPrograms = PROGRAMS.filter((program) => program.group === "children");
 
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
@@ -97,17 +98,25 @@ function PeoplePage() {
             <Sprout className="h-6 w-6 text-turquoise" />
             <p className="editorial-eyebrow mt-4 text-turquoise">Дети и подростки</p>
             <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">Учиться, исследовать, пробовать новое</h2>
+            <div className="mt-6 grid gap-5 md:grid-cols-2">
+              <article className="border border-border bg-card p-6">
+                <h3 className="text-lg font-semibold">Для родителей</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Перед выездом обсуждаем возраст и походный опыт ребёнка, ожидаемую нагрузку и подходящий темп. Маршрут, сопровождение взрослых и состав группы определяются для конкретной программы — без универсальных возрастных обещаний.</p>
+              </article>
+              <article className="border border-border bg-card p-6">
+                <h3 className="text-lg font-semibold">Для организаций и партнёров</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Для школ, фондов, администраций и компаний возможны образовательные и социальные модели выезда. Содержание, финансирование, возраст участников и сопровождение согласуются отдельно; требования к безопасности не снижаются.</p>
+              </article>
+            </div>
             <div className="mt-8 grid gap-5 md:grid-cols-2">
-              <article className="border border-border bg-card p-6">
-                <h3 className="text-xl font-semibold">Первые горы</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Первый поход для ребёнка: знакомство с тропой, природой и простыми туристскими навыками. Возраст, маршрут, сопровождение взрослых и состав группы определяются для конкретного выезда.</p>
-                <Link to="/marshruty/$slug" params={{ slug: "pervye-gory" }} className="mt-5 inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise">Описание маршрута <ArrowUpRight className="h-3.5 w-3.5" /></Link>
-              </article>
-              <article className="border border-border bg-card p-6">
-                <h3 className="text-xl font-semibold">Школа следопыта</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Образовательный выход с ориентированием, наблюдением за природой и основами туристских навыков. Программа согласуется со школой или организатором группы.</p>
-                <Link to="/marshruty/$slug" params={{ slug: "shkola-sledopyta" }} className="mt-5 inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise">Описание программы <ArrowUpRight className="h-3.5 w-3.5" /></Link>
-              </article>
+              {childPrograms.map((program) => (
+                <article key={program.slug} className="border border-border bg-card p-6">
+                  <p className="editorial-eyebrow text-turquoise">{program.eyebrow}</p>
+                  <h3 className="mt-2 text-xl font-semibold">{program.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{program.lead}</p>
+                  <Link to="/programmy" hash={program.slug} className="mt-5 inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise">Подробнее о программе <ArrowUpRight className="h-3.5 w-3.5" /></Link>
+                </article>
+              ))}
             </div>
           </div>
         </section>
