@@ -147,23 +147,12 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/booking': typeof BookingRoute
   '/en': typeof EnRoute
+  '/gory': typeof GoryRoute
   '/guide': typeof GuideRoute
-  '/gory': typeof GoryRoute
-  '/kyrgyzstan': typeof KyrgyzstanRoute
-  '/komandnye-programmy': typeof KomandnyeProgrammyRoute
-  '/lyudi': typeof LyudiRoute
-  '/reki': typeof RekiRoute
-  '/gory': typeof GoryRoute
-  '/kyrgyzstan': typeof KyrgyzstanRoute
-  '/komandnye-programmy': typeof KomandnyeProgrammyRoute
-  '/lyudi': typeof LyudiRoute
-  '/reki': typeof RekiRoute
-  '/gory': typeof GoryRoute
-  '/kyrgyzstan': typeof KyrgyzstanRoute
-  '/komandnye-programmy': typeof KomandnyeProgrammyRoute
-  '/lyudi': typeof LyudiRoute
-  '/reki': typeof RekiRoute
   '/inogorodnim': typeof InogorodnimRoute
+  '/kyrgyzstan': typeof KyrgyzstanRoute
+  '/komandnye-programmy': typeof KomandnyeProgrammyRoute
+  '/lyudi': typeof LyudiRoute
   '/marshrut-aigir': typeof MarshrutAigirRoute
   '/marshrut-yalangas': typeof MarshrutYalangasRoute
   '/marshrut-yandyk': typeof MarshrutYandykRoute
@@ -173,7 +162,9 @@ export interface FileRoutesByFullPath {
   '/podrostki': typeof PodrostkiRoute
   '/privacy': typeof PrivacyRoute
   '/programmy': typeof ProgrammyRoute
+  '/reki': typeof RekiRoute
   '/zima': typeof ZimaRoute
+  '/komandnye-programmy': typeof KomandnyeProgrammyRoute
   '/marshruty/$slug': typeof MarshrutySlugRoute
   '/marshruty/': typeof MarshrutyIndexRoute
 }
@@ -181,8 +172,12 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/booking': typeof BookingRoute
   '/en': typeof EnRoute
+  '/gory': typeof GoryRoute
   '/guide': typeof GuideRoute
   '/inogorodnim': typeof InogorodnimRoute
+  '/kyrgyzstan': typeof KyrgyzstanRoute
+  '/komandnye-programmy': typeof KomandnyeProgrammyRoute
+  '/lyudi': typeof LyudiRoute
   '/marshrut-aigir': typeof MarshrutAigirRoute
   '/marshrut-yalangas': typeof MarshrutYalangasRoute
   '/marshrut-yandyk': typeof MarshrutYandykRoute
@@ -191,6 +186,7 @@ export interface FileRoutesByTo {
   '/podrostki': typeof PodrostkiRoute
   '/privacy': typeof PrivacyRoute
   '/programmy': typeof ProgrammyRoute
+  '/reki': typeof RekiRoute
   '/zima': typeof ZimaRoute
   '/marshruty/$slug': typeof MarshrutySlugRoute
   '/marshruty': typeof MarshrutyIndexRoute
@@ -200,8 +196,12 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/booking': typeof BookingRoute
   '/en': typeof EnRoute
+  '/gory': typeof GoryRoute
   '/guide': typeof GuideRoute
   '/inogorodnim': typeof InogorodnimRoute
+  '/kyrgyzstan': typeof KyrgyzstanRoute
+  '/komandnye-programmy': typeof KomandnyeProgrammyRoute
+  '/lyudi': typeof LyudiRoute
   '/marshrut-aigir': typeof MarshrutAigirRoute
   '/marshrut-yalangas': typeof MarshrutYalangasRoute
   '/marshrut-yandyk': typeof MarshrutYandykRoute
@@ -211,6 +211,7 @@ export interface FileRoutesById {
   '/podrostki': typeof PodrostkiRoute
   '/privacy': typeof PrivacyRoute
   '/programmy': typeof ProgrammyRoute
+  '/reki': typeof RekiRoute
   '/zima': typeof ZimaRoute
   '/marshruty/$slug': typeof MarshrutySlugRoute
   '/marshruty/': typeof MarshrutyIndexRoute
@@ -221,23 +222,12 @@ export interface FileRouteTypes {
     | '/'
     | '/booking'
     | '/en'
+    | '/gory'
     | '/guide'
-    | '/gory'
-    | '/kyrgyzstan'
-    | '/komandnye-programmy'
-    | '/lyudi'
-    | '/reki'
-    | '/gory'
-    | '/kyrgyzstan'
-    | '/komandnye-programmy'
-    | '/lyudi'
-    | '/reki'
-    | '/gory'
-    | '/kyrgyzstan'
-    | '/komandnye-programmy'
-    | '/lyudi'
-    | '/reki'
     | '/inogorodnim'
+    | '/kyrgyzstan'
+    | '/komandnye-programmy'
+    | '/lyudi'
     | '/marshrut-aigir'
     | '/marshrut-yalangas'
     | '/marshrut-yandyk'
@@ -247,6 +237,7 @@ export interface FileRouteTypes {
     | '/podrostki'
     | '/privacy'
     | '/programmy'
+    | '/reki'
     | '/zima'
     | '/marshruty/$slug'
     | '/marshruty/'
@@ -255,8 +246,12 @@ export interface FileRouteTypes {
     | '/'
     | '/booking'
     | '/en'
+    | '/gory'
     | '/guide'
     | '/inogorodnim'
+    | '/kyrgyzstan'
+    | '/komandnye-programmy'
+    | '/lyudi'
     | '/marshrut-aigir'
     | '/marshrut-yalangas'
     | '/marshrut-yandyk'
@@ -265,6 +260,7 @@ export interface FileRouteTypes {
     | '/podrostki'
     | '/privacy'
     | '/programmy'
+    | '/reki'
     | '/zima'
     | '/marshruty/$slug'
     | '/marshruty'
@@ -273,8 +269,12 @@ export interface FileRouteTypes {
     | '/'
     | '/booking'
     | '/en'
+    | '/gory'
     | '/guide'
     | '/inogorodnim'
+    | '/kyrgyzstan'
+    | '/komandnye-programmy'
+    | '/lyudi'
     | '/marshrut-aigir'
     | '/marshrut-yalangas'
     | '/marshrut-yandyk'
@@ -284,11 +284,13 @@ export interface FileRouteTypes {
     | '/podrostki'
     | '/privacy'
     | '/programmy'
+    | '/reki'
     | '/zima'
     | '/marshruty/$slug'
     | '/marshruty/'
   fileRoutesById: FileRoutesById
 }
+
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BookingRoute: typeof BookingRoute
