@@ -96,7 +96,11 @@ export function SiteFooter({ lang = "ru" }: SiteFooterProps) {
                 </Link>
               </li>
               <li>
-                <Link to="/marshruty" className="hover:text-turquoise-soft">
+                <Link
+                  to="/marshruty"
+                  hash="author-mountains"
+                  className="hover:text-turquoise-soft"
+                >
                   {isEn ? "Author routes" : "Авторские маршруты"}
                 </Link>
               </li>
