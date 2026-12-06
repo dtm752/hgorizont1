@@ -8,7 +8,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 export const Route = createFileRoute("/guide")({
   head: () => ({
     meta: [
-      { title: "О компании и инструкторе — Хрустальный горизонт" },
+      { title: "О нас и инструкторе — Хрустальный горизонт" },
       {
         name: "description",
         content:
@@ -81,7 +81,7 @@ function GuidePage() {
       <SiteHeader lang="ru" />
 
       <main className="flex-1">
-        <Breadcrumbs items={[{ label: "О компании" }]} />
+        <Breadcrumbs items={[{ label: "О нас" }]} />
         <section className="guide-hero border-b border-border bg-stone-surface py-16 sm:py-20">
           <div className="catalog-hero__inner mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-8 lg:grid-cols-12">
             <div className="guide-portrait-shell lg:col-span-5">

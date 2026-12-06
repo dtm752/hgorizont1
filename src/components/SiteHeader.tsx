@@ -55,8 +55,7 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
   const russianNavLinks: NavItem[] = [
     { to: "/marshruty", label: "Горы · Реки", detail: "Маршруты и сплавы" },
     { to: "/lyudi", label: "Люди", detail: "Семьи, дети, команды" },
-    { to: "/kyrgyzstan", label: "Киргизия", detail: "Путешествия с партнёрами" },
-    { to: "/guide", label: "О компании", detail: "Опыт и безопасность" },
+    { to: "/guide", label: "О нас", detail: "Команда и подход" },
     { hash: "contacts", label: "Контакты", detail: "Связаться с организатором" },
   ];
 

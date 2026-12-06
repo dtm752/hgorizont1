@@ -56,6 +56,24 @@ export function SiteFooter({ lang = "ru" }: SiteFooterProps) {
 
       <div className="bg-graphite-deep text-graphite-foreground">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-8">
+          {!isEn && (
+            <div
+              id="footer-beyond-urals"
+              className="mb-9 flex flex-col gap-2 border-b border-graphite-foreground/15 pb-6 sm:flex-row sm:items-center sm:justify-between"
+            >
+              <div>
+                <p className="editorial-eyebrow text-turquoise-soft">Другие путешествия</p>
+                <p className="mt-1 text-xs text-graphite-foreground/65">За пределами Южного Урала</p>
+              </div>
+              <Link
+                to="/kyrgyzstan"
+                className="inline-flex items-center gap-2 text-sm font-medium text-graphite-foreground transition-colors hover:text-turquoise-soft"
+              >
+                Киргизия · с партнёрами на месте
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          )}
           <div className="grid gap-10 sm:grid-cols-3">
           <div>
             <p className="editorial-eyebrow text-turquoise-soft">
@@ -65,7 +83,6 @@ export function SiteFooter({ lang = "ru" }: SiteFooterProps) {
               {!isEn && <li><Link to="/gory" className="hover:text-turquoise-soft">Горы</Link></li>}
               {!isEn && <li><Link to="/reki" className="hover:text-turquoise-soft">Реки</Link></li>}
               {!isEn && <li><Link to="/lyudi" className="hover:text-turquoise-soft">Люди</Link></li>}
-              {!isEn && <li><Link to="/kyrgyzstan" className="hover:text-turquoise-soft">Киргизия</Link></li>}
               <li>
                 <Link to="/marshrut-yalangas" className="hover:text-turquoise-soft">
                   {isEn ? t("footer.routeYalangasEn") : t("footer.routeYalangasRu")}
@@ -134,7 +151,7 @@ export function SiteFooter({ lang = "ru" }: SiteFooterProps) {
               </li>
               <li>
                 <Link to="/guide" className="hover:text-turquoise-soft">
-                  {isEn ? "About the guide" : "О компании"}
+                  {isEn ? "About the guide" : "О нас"}
                 </Link>
               </li>
               {!isEn && (
