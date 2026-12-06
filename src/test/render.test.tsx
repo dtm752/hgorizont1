@@ -194,17 +194,21 @@ describe("rendered navigation", () => {
   it("shows expanded Russian menu labels, not translation keys", async () => {
     const links = await renderAt("/");
 
-    expect(links.some((label) => label.includes("Горы · Реки") && label.includes("Маршруты и сплавы"))).toBe(true);
-    expect(links.some((label) => label.includes("Горы") && label.includes("Реки"))).toBe(true);
+    expect(links.some((label) => label.includes("Горы") && label.includes("Пешие маршруты"))).toBe(true);
+    expect(links.some((label) => label.includes("Реки") && label.includes("Сплавы и водные путешествия"))).toBe(true);
     expect(links.some((label) => label.includes("Люди") && label.includes("Семьи, дети, команды"))).toBe(true);
     expect(links.some((label) => label.includes("О нас") && label.includes("Команда и подход"))).toBe(true);
     const headerLinks = Array.from(document.querySelectorAll("header nav a"));
     expect(headerLinks.some((link) => link.getAttribute("href")?.includes("/kyrgyzstan"))).toBe(false);
     expect(headerLinks.some((link) => link.textContent?.includes("О нас"))).toBe(true);
+    expect(headerLinks.find((link) => link.textContent?.includes("Горы"))?.getAttribute("href")).toBe("/gory");
+    expect(headerLinks.find((link) => link.textContent?.includes("Реки"))?.getAttribute("href")).toBe("/reki");
+    expect(headerLinks.find((link) => link.textContent?.includes("Люди"))?.getAttribute("href")).toBe("/lyudi");
+    expect(headerLinks.find((link) => link.textContent?.includes("О нас"))?.getAttribute("href")).toBe("/guide");
     const desktopCaptions = Array.from(
       document.querySelectorAll("header nav:not(#mobile-nav) a > span:nth-child(3)"),
     );
-    expect(desktopCaptions).toHaveLength(3);
+    expect(desktopCaptions).toHaveLength(4);
     expect(desktopCaptions.every((caption) => caption.classList.contains("text-[12px]"))).toBe(true);
     expect(desktopCaptions.every((caption) => caption.classList.contains("font-medium"))).toBe(true);
     expect(desktopCaptions.every((caption) => caption.classList.contains("italic"))).toBe(true);
