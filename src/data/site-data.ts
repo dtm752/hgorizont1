@@ -307,9 +307,15 @@ export const MULTIDAY_TRIPS_RU = [
   },
   {
     duration: "7 дней",
-    title: "Горная неделя и маршрут № 59",
+    title: "Горная неделя",
     description:
-      "Радиальные выходы из Белорецка (Малиновая, Каменная река, Ялангас, Зубчатки, Синие скалы) или недельный водный маршрут по следам Всесоюзного маршрута № 59 по реке Белой.",
+      "Несколько радиальных выходов из Белорецка. Состав маршрутов, размещение, трансферы и нагрузка согласуются под группу.",
+  },
+  {
+    duration: "7 дней",
+    title: "Маршрут № 59 по Белой",
+    description:
+      "Недельное водное путешествие по следам Всесоюзного маршрута № 59. Участок, даты и условия подтверждаются с водной командой-партнёром.",
   },
 ];
 
@@ -334,9 +340,15 @@ export const MULTIDAY_TRIPS_EN = [
   },
   {
     duration: "7 days",
-    title: "Mountain Week & Route No. 59",
+    title: "Mountain Week",
     description:
-      "Day hikes from a Beloretsk base (Malinovaya, Stone River, Yalangas, Zubchatki) or a 7-day river expedition following the historic All-Union Route No. 59 on the Belaya River.",
+      "A series of day hikes from a Beloretsk base. The route mix, accommodation, transfers, and activity level are agreed for each group.",
+  },
+  {
+    duration: "7 days",
+    title: "Route No. 59 on the Belaya",
+    description:
+      "A week-long river journey following the historic All-Union Route No. 59. The section, dates, and conditions are confirmed with the rafting partner team.",
   },
 ];
 
