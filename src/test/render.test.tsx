@@ -195,6 +195,7 @@ describe("rendered navigation", () => {
     expect(desktopCaptions).toHaveLength(3);
     expect(desktopCaptions.every((caption) => caption.classList.contains("text-[12px]"))).toBe(true);
     expect(desktopCaptions.every((caption) => caption.classList.contains("font-medium"))).toBe(true);
+    expect(desktopCaptions.every((caption) => caption.classList.contains("italic"))).toBe(true);
     expect(headerLinks.some((link) => link.textContent?.includes("Контакты"))).toBe(false);
     expect(headerLinks.some((link) => link.textContent?.includes("Связаться"))).toBe(false);
     const separateDestination = document.querySelector("#footer-beyond-urals");
