@@ -99,7 +99,7 @@ function KyrgyzstanPage() {
               <div className="md:col-span-8">
                 <p className="editorial-eyebrow text-turquoise">Подготовка дома</p>
                 <h2 className="mt-2 text-2xl font-semibold sm:text-3xl">Можно начать с маршрутов Южного Урала</h2>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Если вы присматриваетесь к более сложным горным путешествиям, обсудим подходящий подготовительный выход на Южном Урале. Его содержание и продолжительность также подбираются отдельно.</p>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Если вам хочется заранее познакомиться с горным рельефом и снаряжением, можно отдельно обсудить подготовительный выход на Южном Урале. Это добровольный формат, он не является обязательным условием поездки в Киргизию; содержание и продолжительность подбираются отдельно.</p>
                 <Link to="/marshruty/$slug" params={{ slug: "kirgiziya-podgotovka" }} className="mt-4 inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise">Посмотреть подготовительный маршрут <ArrowUpRight className="h-3.5 w-3.5" /></Link>
               </div>
               <div className="md:col-span-4">
