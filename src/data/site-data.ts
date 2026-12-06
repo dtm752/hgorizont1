@@ -288,67 +288,67 @@ export const DAY_ROUTES: DayRouteInfo[] = [
 
 export const MULTIDAY_TRIPS_RU = [
   {
-    duration: "2 дня",
+    duration: "По согласованию",
     title: "Первые горы Урала",
     description:
-      "Спокойное знакомство с регионом: лесные тропы, кварцитовые останцы и Каменная река.",
+      "Знакомство с регионом: лесные тропы, кварцитовые останцы и Каменная река. Маршрут, продолжительность, размещение и нагрузка согласуются под группу.",
   },
   {
-    duration: "2 дня",
+    duration: "По согласованию",
     title: "Два лица Урала",
     description:
-      "Скалы сверху, река снизу: первый день — на гребень, второй — по воде. Один маршрут, две совершенно разные памяти о нём.",
+      "Горный маршрут и водный этап в одной поездке. Последовательность, продолжительность и возможность сплава согласуются с партнёром.",
   },
   {
-    duration: "3 дня",
+    duration: "По согласованию",
     title: "Большой Урал",
     description:
-      "Открытые хребты и каменные зубья: Ялангас с обзором 360°, Инзерские Зубчатки и Айгир.",
+      "Возможное сочетание маршрутов Ялангас, Инзерские Зубчатки и Айгир. Состав путешествия, продолжительность и логистика согласуются под группу.",
   },
   {
-    duration: "7 дней",
+    duration: "По согласованию",
     title: "Горная неделя",
     description:
-      "Несколько радиальных выходов из Белорецка. Состав маршрутов, размещение, трансферы и нагрузка согласуются под группу.",
+      "Несколько радиальных выходов из Белорецка. Конкретные маршруты, продолжительность, размещение, трансферы и нагрузка согласуются под группу.",
   },
   {
-    duration: "7 дней",
+    duration: "По согласованию",
     title: "Маршрут № 59 по Белой",
     description:
-      "Недельное водное путешествие по следам Всесоюзного маршрута № 59. Участок, даты и условия подтверждаются с водной командой-партнёром.",
+      "Возможность обсудить водное путешествие по следам исторического маршрута № 59. Участок, продолжительность, даты и условия подтверждаются водной командой-партнёром.",
   },
 ];
 
 export const MULTIDAY_TRIPS_EN = [
   {
-    duration: "2 days",
+    duration: "By arrangement",
     title: "First Mountains of the Urals",
     description:
-      "A gentle introduction to the region: forest trails, quartzite outcrops, and the Stone River.",
+      "An introduction to the region: forest trails, quartzite outcrops, and the Stone River. Route, duration, accommodation, and activity level are agreed for each group."
   },
   {
-    duration: "2 days",
+    duration: "By arrangement",
     title: "Two Faces of the Urals",
     description:
-      "Cliffs above, river below: a ridge hike on day one and a rafting stage on day two. One journey, two different sides of the region.",
+      "A mountain route and a river stage in one trip. The sequence, duration, and rafting availability are confirmed with the partner team."
   },
   {
-    duration: "3 days",
+    duration: "By arrangement",
     title: "Grand Urals",
     description:
-      "Open ridges and rocky spires: Yalangas panoramic ridge, Inzer Zubchatki, and Aigir.",
+      "A possible combination of Yalangas, Inzer Zubchatki, and Aigir. The itinerary, duration, and logistics are agreed for each group."
   },
   {
-    duration: "7 days",
+    duration: "By arrangement",
     title: "Mountain Week",
     description:
-      "A series of day hikes from a Beloretsk base. The route mix, accommodation, transfers, and activity level are agreed for each group.",
+      "A series of day hikes from a Beloretsk base. Routes, duration, accommodation, transfers, and activity level are agreed for each group."
   },
   {
-    duration: "7 days",
+    duration: "By arrangement",
     title: "Route No. 59 on the Belaya",
     description:
-      "A week-long river journey following the historic All-Union Route No. 59. The section, dates, and conditions are confirmed with the rafting partner team.",
+      "A possible river journey following historic Route No. 59. The section, duration, dates, and conditions are confirmed with the rafting partner team."
   },
 ];
 
@@ -674,13 +674,13 @@ export const DIRECTIONS: DirectionInfo[] = [
   },
   {
     slug: "kyrgyzstan",
-    eyebrow: "Международный туризм",
-    title: "Киргизия · 8–9 дней",
+    eyebrow: "Международные путешествия · партнёрский формат",
+    title: "Киргизия · с партнёрами на месте",
     summary:
-      "Горные маршруты в Киргизии по договорённости с партнёрами на месте. Логистику и программу собираем под группу.",
-    forWhom: "Опытные путешественники, которым мало Урала",
-    format: "8–9 дней",
-    status: "Сезонный набор",
+      "Помощь в организации путешествий в Киргизию с партнёрами на месте. Маршрут, продолжительность, даты и условия согласуются с принимающей стороной.",
+    forWhom: "Тем, кто рассматривает горное путешествие в Киргизии",
+    format: "Продолжительность и условия согласуются с партнёрами",
+    status: "По запросу",
   },
   {
     slug: "taganay",
@@ -759,10 +759,10 @@ export const AUTHOR_ROUTES: AuthorRoute[] = [
     slug: "medvezhiy-hrebet",
     category: "Горные маршруты",
     title: "Медвежий хребет",
-    duration: "2 дня",
+    duration: "По согласованию",
     level: "Сложный",
     pitch:
-      "Инзерские Зубчатки и гора Малиновая за два дня: ночёвка в лесу, рассвет на гребне и скалы, которые видно за десятки километров.",
+      "Инзерские Зубчатки и гора Малиновая в одном путешествии. Возможность ночёвки, продолжительность и логистика согласуются под группу.",
     forWhom: "Тем, кто уже ходил на день и хочет попробовать ночёвку",
   },
   {
@@ -789,20 +789,20 @@ export const AUTHOR_ROUTES: AuthorRoute[] = [
     slug: "dva-lica-urala",
     category: "Комбинированные путешествия",
     title: "Два лица Урала",
-    duration: "2 дня",
+    duration: "По согласованию",
     level: "Средний",
     pitch:
-      "Скалы сверху, река снизу: первый день — на гребень, второй — по воде. Один маршрут, две совершенно разные памяти о нём.",
+      "Горный маршрут и водный этап в одной поездке. Последовательность, продолжительность и возможность сплава согласуются с партнёром.",
     forWhom: "Тем, кто не хочет выбирать между горами и сплавом",
   },
   {
     slug: "gory-i-reka",
     category: "Комбинированные путешествия",
     title: "Горы + река",
-    duration: "3 дня",
+    duration: "По согласованию",
     level: "Средний",
     pitch:
-      "Ялангас и сплав по Инзеру: подняться, чтобы увидеть, и спуститься, чтобы почувствовать. Три дня без спешки и без гонки.",
+      "Возможное сочетание горного маршрута и сплава по реке. Конкретные участки, последовательность и продолжительность согласуются с водной командой-партнёром.",
     forWhom: "Компаниям друзей и семьям с подростками",
   },
   {
@@ -829,7 +829,7 @@ export const AUTHOR_ROUTES: AuthorRoute[] = [
     slug: "gorizont-komandy",
     category: "Корпоративные программы",
     title: "Горизонт команды",
-    duration: "1–2 дня",
+    duration: "По согласованию",
     level: "Средний",
     pitch:
       "Командный выезд с маршрутом, ориентированием, распределением ролей и совместными задачами. Природная среда помогает увидеть, как группа договаривается, принимает решения и действует вместе.",
@@ -839,17 +839,17 @@ export const AUTHOR_ROUTES: AuthorRoute[] = [
     slug: "pervye-gory",
     category: "Семейные программы",
     title: "Первые горы",
-    duration: "1 день",
-    level: "Новичкам",
+    duration: "По согласованию",
+    level: "Для первого знакомства",
     pitch:
-      "Первый настоящий поход для ребёнка: короткая тропа, чай из термоса, камень, на который можно залезть, и никакой спешки.",
-    forWhom: "Семьям с детьми 7–14 лет",
+      "Первый поход для ребёнка: знакомство с тропой, природой и простыми туристскими навыками. Маршрут и нагрузка подбираются под участников.",
+    forWhom: "Семьям с детьми; возраст и формат участия согласуются заранее",
   },
   {
     slug: "shkola-sledopyta",
     category: "Семейные программы",
     title: "Школа следопыта",
-    duration: "1 день",
+    duration: "По согласованию",
     level: "Новичкам",
     pitch:
       "Образовательный выход: читать следы, определять деревья, ставить палатку и понимать, куда идти, если телефон сел.",
@@ -859,21 +859,21 @@ export const AUTHOR_ROUTES: AuthorRoute[] = [
     slug: "taganay-podgotovka",
     category: "Спортивный туризм",
     title: "Таганай · подготовка",
-    duration: "2–3 дня",
-    level: "Средний–сложный",
+    duration: "По согласованию",
+    level: "Подбирается под программу",
     pitch:
-      "Подготовительный выход перед школой альпинизма: снаряжение, движение по рельефу, лагерь и разбор ошибок без штрафа за них.",
-    forWhom: "Тем, кто планирует Киргизию или серьёзные маршруты",
+      "Учебный формат для обсуждения: работа со снаряжением, движение по рельефу, организация лагеря и основы безопасности. Место, продолжительность и состав сопровождения уточняются до подтверждения.",
+    forWhom: "Тем, кто хочет отдельно обсудить развитие туристских навыков и подготовку к более сложным маршрутам",
   },
   {
     slug: "kirgiziya-podgotovka",
     category: "Спортивный туризм",
-    title: "Киргизия · подготовка на Урале",
-    duration: "3–5 дней",
-    level: "Средний",
+    title: "Тренировочный выход на Южном Урале",
+    duration: "По желанию · условия согласуются отдельно",
+    level: "Подбирается под участников",
     pitch:
-      "Проверка себя до перелёта: несколько дней в горах с рюкзаком, чтобы понять, как вы переносите высоту, темп и быт группы.",
-    forWhom: "Тем, кто присматривается к поездке в Киргизию",
+      "Возможность отдельно обсудить тренировочный выход на Южном Урале для тех, кто хочет заранее познакомиться с нагрузкой и походным бытом. Это не обязательное условие поездки в Киргизию.",
+    forWhom: "Тем, кто самостоятельно хочет добавить подготовительный выход к своему путешествию",
   },
 ];
 
