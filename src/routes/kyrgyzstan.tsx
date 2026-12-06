@@ -12,7 +12,7 @@ export const Route = createFileRoute("/kyrgyzstan")({
       {
         name: "description",
         content:
-          "Помощь в организации путешествий в Киргизию с партнёрами на месте. Продолжительность, маршрут, даты и условия согласуются с принимающей стороной.",
+          "Партнёрское предложение продолжительностью 8–9 дней. Помощь в организации путешествий в Киргизию с партнёрами на месте; маршрут, даты, состав услуг и условия подтверждаются принимающей стороной.",
       },
       { property: "og:title", content: "Киргизия — путешествие с партнёрами" },
       { property: "og:description", content: "Знакомство с возможностями горных путешествий в Киргизии и помощь в организации поездки." },
@@ -43,7 +43,7 @@ function KyrgyzstanPage() {
               Киргизия. <span className="italic text-turquoise-soft">Новый масштаб гор</span>
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-graphite-foreground/85 sm:text-lg">
-              Помощь в организации путешествий в Киргизию с партнёрами на месте. Продолжительность, маршрут, даты и условия согласуются с принимающей стороной.
+              Партнёрское предложение продолжительностью 8–9 дней. Помощь в организации путешествий в Киргизию с партнёрами на месте; маршрут, даты, состав услуг и условия подтверждаются принимающей стороной.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link to="/booking" className="inline-flex items-center gap-2 bg-turquoise px-5 py-3 text-sm font-medium text-accent-foreground hover:bg-turquoise/90">Обсудить поездку <ArrowUpRight className="h-4 w-4" /></Link>
