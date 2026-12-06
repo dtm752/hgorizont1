@@ -1045,6 +1045,24 @@
 }
 
 
+/* Explicit Cyrillic italic treatment: preserve the same editorial contrast as EN. */
+.home-page[lang="ru"] .home-hero__title-accent,
+.home-page[lang="ru"] .river-feature h2 .italic {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.018em;
+  font-synthesis: none;
+}
+.home-page[lang="ru"] .home-hero__title-accent {
+  display: block;
+  padding-right: 0.08em;
+  line-height: 1.04;
+}
+.home-page[lang="ru"] .river-feature h2 .italic {
+  white-space: nowrap;
+}
+
 /* RU / EN editorial parity: keep the Russian layout as composed as the English page. */
 .home-hero__title-accent {
   display: block;
