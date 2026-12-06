@@ -56,7 +56,6 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
     { to: "/marshruty", label: "Горы · Реки", detail: "Маршруты и сплавы" },
     { to: "/lyudi", label: "Люди", detail: "Семьи, дети, команды" },
     { to: "/guide", label: "О нас", detail: "Команда и подход" },
-    { hash: "contacts", label: "Контакты", detail: "Связаться с организатором" },
   ];
 
   const navLinks = isEn ? englishNavLinks : russianNavLinks;
