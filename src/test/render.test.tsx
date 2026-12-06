@@ -95,7 +95,7 @@ describe("rendered navigation", () => {
     await renderAt("/gory");
     expect(screen.getByRole("heading", { level: 1, name: /от первой тропы до большого горизонта/i })).toBeTruthy();
     expect(screen.getByText("Ялангас")).toBeTruthy();
-    expect(screen.getByRole("heading", { level: 2, name: /Южный Урал — на два, три или семь дней/i })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 2, name: /Многодневные путешествия по Южному Уралу/i })).toBeTruthy();
     expect(screen.getAllByText(/Стоимость и состав услуг согласуются отдельно/i).length).toBeGreaterThan(0);
 
     await renderAt("/reki");
