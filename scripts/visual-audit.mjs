@@ -1,0 +1,121 @@
+import { chromium } from "playwright";
+import { mkdir, writeFile } from "node:fs/promises";
+import path from "node:path";
+
+const baseUrl = (process.env.SITE_PREVIEW_URL ?? "http://127.0.0.1:4173/hgorizont1/").replace(/\/?$/, "/");
+const outputDir = path.resolve("artifacts/visual-audit");
+const routes = [
+  { path: "", name: "home" },
+  { path: "gory", name: "gory" },
+  { path: "reki", name: "reki" },
+  { path: "lyudi", name: "lyudi" },
+  { path: "marshruty", name: "marshruty" },
+  { path: "programmy", name: "programmy" },
+  { path: "podrostki", name: "obshchiy-marshrut" },
+  { path: "komandnye-programmy", name: "team-programmes" },
+  { path: "guide", name: "about" },
+  { path: "kyrgyzstan", name: "kyrgyzstan" },
+];
+const viewports = [
+  { name: "360x800", width: 360, height: 800 },
+  { name: "390x844", width: 390, height: 844 },
+  { name: "1366x768", width: 1366, height: 768 },
+  { name: "1440x900", width: 1440, height: 900 },
+  { name: "1920x1080", width: 1920, height: 1080 },
+  { name: "2560x1440", width: 2560, height: 1440 },
+];
+
+await mkdir(outputDir, { recursive: true });
+const browser = await chromium.launch({ headless: true });
+const results = [];
+const failures = [];
+
+try {
+  for (const viewport of viewports) {
+    const context = await browser.newContext({
+      viewport: { width: viewport.width, height: viewport.height },
+      deviceScaleFactor: 1,
+    });
+
+    for (const route of routes) {
+      const page = await context.newPage();
+      const pageErrors = [];
+      page.on("pageerror", (error) => pageErrors.push(error.message));
+      const url = new URL(route.path, baseUrl).toString();
+      const response = await page.goto(url, { waitUntil: "networkidle", timeout: 45000 });
+      await page.locator("main h1").first().waitFor({ state: "visible", timeout: 15000 });
+      await page.evaluate(() => document.fonts.ready);
+
+      const layout = await page.evaluate(() => {
+        const doc = document.documentElement;
+        const header = document.querySelector("header");
+        const desktopNav = header?.querySelector('nav[aria-label="Основная навигация"]');
+        const navLinks = desktopNav ? [...desktopNav.querySelectorAll("a")] : [];
+        const rects = navLinks.map((link) => {
+          const rect = link.getBoundingClientRect();
+          return { left: rect.left, right: rect.right };
+        });
+        const overlaps = rects.slice(1).some((rect, index) => rect.left < rects[index].right - 1);
+        return {
+          title: document.title,
+          heading: document.querySelector("main h1")?.textContent?.trim() ?? "",
+          viewportWidth: doc.clientWidth,
+          documentWidth: doc.scrollWidth,
+          horizontalOverflow: doc.scrollWidth > doc.clientWidth + 1,
+          desktopNavVisible: desktopNav ? getComputedStyle(desktopNav).display !== "none" : false,
+          desktopNavLinks: navLinks.length,
+          desktopNavOverlaps: overlaps,
+          logoLoaded: (header?.querySelector("img"))?.naturalWidth > 0,
+        };
+      });
+
+      const errors = [];
+      if (!response || response.status() >= 400) errors.push(`document status ${response?.status() ?? "no response"}`);
+      if (!layout.heading) errors.push("missing visible H1");
+      if (layout.horizontalOverflow) errors.push(`horizontal overflow: ${layout.documentWidth}px > ${layout.viewportWidth}px`);
+      if (!layout.logoLoaded) errors.push("header logo did not load");
+      if (layout.desktopNavVisible && layout.desktopNavLinks !== 4) errors.push(`expected 4 desktop navigation links, got ${layout.desktopNavLinks}`);
+      if (layout.desktopNavVisible && layout.desktopNavOverlaps) errors.push("desktop navigation items overlap");
+      if (pageErrors.length) errors.push(...pageErrors.map((error) => `page error: ${error}`));
+
+      const screenshotPath = path.join(outputDir, `${viewport.name}-${route.name}.jpg`);
+      await page.screenshot({ path: screenshotPath, type: "jpeg", quality: 78, fullPage: false });
+
+      if (viewport.width < 1280 && route.name === "home") {
+        const menuButton = page.locator('header button[aria-controls="mobile-nav"]');
+        await menuButton.click();
+        const mobileNav = page.locator("#mobile-nav");
+        const mobileLinks = await mobileNav.locator("a").count();
+        const hasFourDirections = await Promise.all(
+          ["/gory", "/reki", "/lyudi", "/guide"].map(async (suffix) =>
+            (await mobileNav.locator(`a[href$="${suffix}"]`).count()) === 1,
+          ),
+        );
+        if (mobileLinks !== 5 || hasFourDirections.some((value) => !value)) {
+          errors.push(`mobile menu should have 4 directions plus contact CTA; found ${mobileLinks} links`);
+        }
+        await page.screenshot({
+          path: path.join(outputDir, `${viewport.name}-home-mobile-menu.jpg`),
+          type: "jpeg",
+          quality: 78,
+          fullPage: false,
+        });
+      }
+
+      results.push({ viewport: viewport.name, route: route.path || "/", ...layout, errors });
+      if (errors.length) failures.push({ viewport: viewport.name, route: route.path || "/", errors });
+      await page.close();
+    }
+
+    await context.close();
+  }
+} finally {
+  await browser.close();
+}
+
+await writeFile(path.join(outputDir, "report.json"), JSON.stringify({ results, failures }, null, 2));
+console.log(`[visual-audit] ${results.length} page/viewport combinations; ${failures.length} failed`);
+if (failures.length) {
+  for (const failure of failures) console.error(JSON.stringify(failure));
+  process.exitCode = 1;
+}
