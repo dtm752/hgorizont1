@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, Waves, ShieldCheck } from "lucide-react";
-import { CONTACTS, OG_IMAGE, SITE_URL } from "@/data/site-data";
+import { AUTHOR_ROUTES, CONTACTS, OG_IMAGE, SITE_URL } from "@/data/site-data";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -112,18 +112,15 @@ function RiversPage() {
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Комбинированные путешествия соединяют пеший маршрут и водный этап. Их программа согласуется отдельно с учётом погоды, партнёрской команды и подготовки участников.</p>
             </div>
             <div className="grid gap-5 md:grid-cols-2">
-              <article className="border border-border bg-card p-6">
-                <p className="editorial-eyebrow text-turquoise">2 дня</p>
-                <h3 className="mt-2 text-2xl font-semibold">Два лица Урала</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Горный день и водный этап — сочетание двух форматов в одном путешествии.</p>
-                <Link to="/marshruty/$slug" params={{ slug: "dva-lica-urala" }} className="mt-5 inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise">Посмотреть программу <ArrowUpRight className="h-3.5 w-3.5" /></Link>
-              </article>
-              <article className="border border-border bg-card p-6">
-                <p className="editorial-eyebrow text-turquoise">3 дня</p>
-                <h3 className="mt-2 text-2xl font-semibold">Горы + река</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Ялангас и сплав по Инзеру — комбинированная программа, условия которой уточняются с организаторами водной части.</p>
-                <Link to="/marshruty/$slug" params={{ slug: "gory-i-reka" }} className="mt-5 inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise">Посмотреть программу <ArrowUpRight className="h-3.5 w-3.5" /></Link>
-              </article>
+              {AUTHOR_ROUTES.filter((route) => route.category === "Комбинированные путешествия").map((route) => (
+                <article key={route.slug} className="border border-border bg-card p-6">
+                  <p className="editorial-eyebrow text-turquoise">{route.duration} · комбинированный маршрут</p>
+                  <h3 className="mt-2 text-2xl font-semibold">{route.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{route.pitch}</p>
+                  <p className="mt-3 text-xs leading-relaxed text-muted-foreground">Подойдёт: {route.forWhom}</p>
+                  <Link to="/marshruty/$slug" params={{ slug: route.slug }} className="mt-5 inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise">Посмотреть программу <ArrowUpRight className="h-3.5 w-3.5" /></Link>
+                </article>
+              ))}
             </div>
           </div>
         </section>

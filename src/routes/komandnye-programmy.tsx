@@ -39,7 +39,7 @@ function TeamProgramsPage() {
             <h1 className="mt-3 max-w-4xl text-4xl leading-[1.04] font-semibold sm:text-6xl">Команда раскрывается <span className="italic text-turquoise-soft">в совместном пути</span></h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-graphite-foreground/85 sm:text-lg">Авторские программы командного взаимодействия в природной среде Южного Урала. Маршрут, общие задачи и работа ведущих создают пространство, где можно увидеть, как команда договаривается, распределяет роли и принимает решения.</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href={CONTACTS.phonePrimaryHref} className="inline-flex items-center gap-2 bg-turquoise px-5 py-3 text-sm font-medium text-accent-foreground hover:bg-turquoise/90">Обсудить задачу команды <ArrowUpRight className="h-4 w-4" /></a>
+              <a href={CONTACTS.phonePrimaryHref} className="inline-flex items-center gap-2 bg-turquoise px-5 py-3 text-sm font-medium text-accent-foreground hover:bg-turquoise/90">Обсудить программу для команды <ArrowUpRight className="h-4 w-4" /></a>
               <Link to="/lyudi" className="inline-flex items-center gap-2 border border-graphite-foreground/40 px-5 py-3 text-sm font-medium text-graphite-foreground hover:bg-graphite-foreground/10">Все программы направления «Люди»</Link>
             </div>
           </div>
@@ -87,6 +87,49 @@ function TeamProgramsPage() {
                 </article>
               ))}
             </div>
+          </div>
+        </section>
+
+        <section className="border-y border-border bg-stone-warm py-14 sm:py-20">
+          <div className="mx-auto max-w-7xl px-4 sm:px-8">
+            <div className="mb-8 max-w-3xl">
+              <p className="editorial-eyebrow text-turquoise">Два сценария</p>
+              <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">Выбираем глубину работы под задачу команды</h2>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                Оба формата строятся вокруг совместного путешествия. Разница — в роли психолога и глубине проработки сценария.
+              </p>
+            </div>
+            <div className="grid gap-5 md:grid-cols-2">
+              <article className="border border-border bg-card p-6 sm:p-8">
+                <p className="editorial-eyebrow text-turquoise">Базовый формат</p>
+                <h3 className="mt-2 text-2xl font-semibold">Командная программа</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                  Маршрут, совместные задачи, распределение ролей и общее подведение итогов. Инструктор-проводник отвечает за организацию путешествия, темп группы и безопасность.
+                </p>
+                <ul className="mt-5 space-y-2 text-sm leading-relaxed text-foreground/85">
+                  <li>Знакомство и адаптация участников</li>
+                  <li>Совместная работа над задачами</li>
+                  <li>Взаимодействие и координация</li>
+                  <li>Выезд для руководителей или всей команды</li>
+                </ul>
+              </article>
+              <article className="border border-border bg-card p-6 sm:p-8">
+                <p className="editorial-eyebrow text-turquoise">Расширенный формат</p>
+                <h3 className="mt-2 text-2xl font-semibold">Командная программа с психологом</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                  Когда психологическое сопровождение включено в программу, специалист участвует в разработке сценария и ведёт психологическую часть. Задачи, упражнения и границы работы согласуются с заказчиком заранее.
+                </p>
+                <ul className="mt-5 space-y-2 text-sm leading-relaxed text-foreground/85">
+                  <li>Работа с запросом и контекстом коллектива</li>
+                  <li>Сценарий с участием психолога как соавтора</li>
+                  <li>Отдельный блок на взаимодействие и коммуникацию</li>
+                  <li>Согласование роли специалиста до выезда</li>
+                </ul>
+              </article>
+            </div>
+            <p className="mt-5 text-xs leading-relaxed text-muted-foreground">
+              Возможные задачи — не гарантированные результаты. Программа не обещает автоматического сплочения коллектива или решения рабочих конфликтов.
+            </p>
           </div>
         </section>
 

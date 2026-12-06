@@ -13,10 +13,10 @@ export const Route = createFileRoute("/napravleniya")({
       {
         name: "description",
         content:
-          "Четыре направления «Хрустального горизонта»: горные маршруты, сплавы, семейные и командные программы, помощь в организации путешествий в Киргизию.",
+          "Три направления «Хрустального горизонта»: горные маршруты, сплавы и путешествия для людей, семей и команд. Отдельно — помощь в организации поездок в Киргизию с партнёрами.",
       },
       { property: "og:title", content: "Направления путешествий — Хрустальный горизонт" },
-      { property: "og:description", content: "Горы. Реки. Люди. Международные путешествия." },
+      { property: "og:description", content: "Три направления проекта: горы, реки и люди. Международные поездки — отдельно, с партнёрами." },
       { property: "og:url", content: `${SITE_URL}/napravleniya` },
       { property: "og:type", content: "website" },
       { property: "og:image", content: OG_IMAGE },
@@ -42,7 +42,7 @@ const DIRECTIONS = [
     number: "02",
     title: "Реки",
     eyebrow: "Сплавы и водные путешествия",
-    text: "Белая и другие реки Южного Урала. Водную часть организует команда партнёра.",
+    text: "Белая и другие реки Южного Урала. Водную часть проводит команда партнёра.",
     image: "rafting",
     alt: "Сплав по реке Белой",
   },
@@ -54,15 +54,6 @@ const DIRECTIONS = [
     text: "Совместные путешествия, семейные программы, детские походы и командное взаимодействие.",
     image: "aigir-real",
     alt: "Участники похода на Южном Урале",
-  },
-  {
-    to: "/kyrgyzstan" as const,
-    number: "04",
-    title: "Киргизия",
-    eyebrow: "Международные путешествия",
-    text: "Знакомство с предложениями местных организаторов и помощь в согласовании поездки.",
-    image: "malinovaya",
-    alt: "Горный ландшафт",
   },
 ];
 
@@ -79,12 +70,12 @@ function DirectionsIndexPage() {
               Горы. Реки. <span className="italic text-turquoise">Люди.</span>
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Четыре самостоятельных входа в путешествия компании. Выберите направление — на отдельной странице собраны подходящие форматы и способы обсудить поездку.
+              Три равноправных направления проекта. Выберите свой путь — на отдельной странице собраны подходящие форматы и способы обсудить поездку.
             </p>
           </div>
         </section>
         <section className="py-14 sm:py-20">
-          <div className="mx-auto grid max-w-7xl gap-6 px-4 sm:px-8 md:grid-cols-2">
+          <div className="mx-auto grid max-w-7xl gap-6 px-4 sm:px-8 md:grid-cols-2 xl:grid-cols-3">
             {DIRECTIONS.map((direction) => (
               <Link key={direction.to} to={direction.to} className="group grid overflow-hidden border border-border bg-card sm:grid-cols-5">
                 <div className="overflow-hidden sm:col-span-2">
@@ -98,6 +89,20 @@ function DirectionsIndexPage() {
                 </div>
               </Link>
             ))}
+          </div>
+        </section>
+        <section className="border-t border-border bg-stone-warm py-10 sm:py-14">
+          <div className="mx-auto flex max-w-7xl flex-col gap-5 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+            <div>
+              <p className="editorial-eyebrow text-turquoise">За пределами Южного Урала</p>
+              <h2 className="mt-2 text-2xl font-semibold sm:text-3xl">Другие путешествия</h2>
+              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+                Помогаем познакомиться с предложениями путешествий в Киргизию и обсудить организацию с партнёрами на месте. Это дополнительное международное направление, а не четвёртый основной раздел проекта.
+              </p>
+            </div>
+            <Link to="/kyrgyzstan" className="inline-flex shrink-0 items-center gap-2 border border-primary px-5 py-3 text-sm font-medium text-primary transition-colors hover:bg-primary hover:text-primary-foreground">
+              Киргизия · с партнёрами <ArrowUpRight className="h-4 w-4" />
+            </Link>
           </div>
         </section>
       </main>

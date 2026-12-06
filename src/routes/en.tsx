@@ -173,7 +173,7 @@ function EnglishHomePage() {
             <h2 className="mt-2 text-4xl font-semibold sm:text-5xl">
               Stay longer in the Urals
             </h2>
-            <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {MULTIDAY_TRIPS_EN.map((trip) => (
                 <article
                   key={trip.title}

@@ -47,6 +47,8 @@ describe("rendered navigation", () => {
     expect(document.querySelector(".home-hero a[href$='#routes']")).toBeTruthy();
     expect(document.querySelector("#directions")).toBeNull();
     expect(document.querySelector("#trust")).toBeTruthy();
+    const mainChildren = Array.from(document.querySelector("main")?.children ?? []);
+    expect(mainChildren[1]).toBe(document.querySelector("#trust"));
     expect(document.querySelector("#river picture img")).toBeTruthy();
     expect(document.querySelector("#contacts")).toBeTruthy();
     expect(document.querySelector(".home-hero")).toBeTruthy();
@@ -102,7 +104,7 @@ describe("rendered navigation", () => {
 
     await renderAt("/komandnye-programmy");
     expect(screen.getByRole("heading", { level: 1, name: /Команда раскрывается в совместном пути/i })).toBeTruthy();
-    expect(screen.getByText(/Когда психологическое сопровождение включено/i)).toBeTruthy();
+    expect(screen.getAllByText(/Когда психологическое сопровождение включено/i).length).toBeGreaterThan(0);
     expect(screen.getByText(/Сценарий подбирается не по шаблону/i)).toBeTruthy();
   });
 
@@ -183,7 +185,8 @@ describe("rendered navigation", () => {
   it("shows expanded Russian menu labels, not translation keys", async () => {
     const links = await renderAt("/");
 
-    expect(links.some((label) => label.includes("Горы · Реки") && label.includes("Маршруты и сплавы"))).toBe(true);
+    expect(links.some((label) => label.includes("Горы") && label.includes("Маршруты Южного Урала"))).toBe(true);
+    expect(links.some((label) => label.includes("Реки") && label.includes("Сплавы по рекам"))).toBe(true);
     expect(links.some((label) => label.includes("Люди") && label.includes("Семьи, дети, команды"))).toBe(true);
     expect(links.some((label) => label.includes("О нас") && label.includes("Команда и подход"))).toBe(true);
     const headerLinks = Array.from(document.querySelectorAll("header nav a"));
@@ -192,7 +195,7 @@ describe("rendered navigation", () => {
     const desktopCaptions = Array.from(
       document.querySelectorAll("header nav:not(#mobile-nav) a > span:nth-child(3)"),
     );
-    expect(desktopCaptions).toHaveLength(3);
+    expect(desktopCaptions).toHaveLength(4);
     expect(desktopCaptions.every((caption) => caption.classList.contains("text-[12px]"))).toBe(true);
     expect(desktopCaptions.every((caption) => caption.classList.contains("font-medium"))).toBe(true);
     expect(desktopCaptions.every((caption) => caption.classList.contains("italic"))).toBe(true);
@@ -248,10 +251,10 @@ describe("rendered navigation", () => {
     }
   });
 
-  it("keeps the Russian homepage section hierarchy aligned with the English page", async () => {
+  it("keeps the Russian homepage section hierarchy in the intended order", async () => {
     await renderAt("/");
     const ids = Array.from(document.querySelectorAll("main section[id]"), (section) => section.id);
-    expect(ids).toEqual(["routes", "river", "multiday", "people-programs", "guide", "trust", "kyrgyzstan", "gallery", "faq", "contacts"]);
+    expect(ids).toEqual(["trust", "routes", "river", "multiday", "people-programs", "guide", "kyrgyzstan", "gallery", "faq", "contacts"]);
   });
 
   it("shows the expanded travel catalogue without unconfirmed prices", async () => {
@@ -275,13 +278,14 @@ describe("rendered navigation", () => {
     expect(screen.queryByText(/от 17 900 ₽/)).toBeNull();
   });
 
-  it("shows the four clear direction entry points on the legacy directions URL", async () => {
+  it("shows three core directions and keeps Kyrgyzstan as a separate destination", async () => {
     await renderAt("/napravleniya");
     expect(screen.getByRole("heading", { level: 1, name: /Горы\. Реки\. Люди\./i })).toBeTruthy();
     expect(screen.getByRole("link", { name: /Горы.*Открыть направление/i })).toBeTruthy();
     expect(screen.getByRole("link", { name: /Реки.*Открыть направление/i })).toBeTruthy();
     expect(screen.getByRole("link", { name: /Люди.*Открыть направление/i })).toBeTruthy();
-    expect(screen.getByRole("link", { name: /Киргизия.*Открыть направление/i })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 2, name: "Другие путешествия" })).toBeTruthy();
+    expect(screen.getAllByRole("link", { name: /Киргизия.*с партнёрами/i }).length).toBeGreaterThan(0);
   });
 
   it("shows complete programme cards without unconfirmed prices", async () => {
@@ -331,6 +335,16 @@ describe("rendered navigation", () => {
     const contactLink = screen.getByRole("link", { name: "Обсудить выезд" });
     expect(contactLink.getAttribute("href")).toContain("/booking");
     expect(contactLink.getAttribute("href")).not.toContain("request");
+  });
+
+  it("keeps booking and offer terms free of demo-price language", async () => {
+    await renderAt("/booking");
+    expect(screen.queryByText(/демонстрационные ориентиры/i)).toBeNull();
+    expect(screen.getByText(/Стоимость указывается по запросу/i)).toBeTruthy();
+
+    await renderAt("/offer");
+    expect(screen.queryByText(/демонстрационной версии сайта/i)).toBeNull();
+    expect(screen.getByText(/Стоимость конкретной поездки рассчитывается/i)).toBeTruthy();
   });
 
   it("mentions Lenin Peak on the guide page and in the English version", async () => {
