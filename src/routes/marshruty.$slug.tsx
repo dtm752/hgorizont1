@@ -93,18 +93,32 @@ function RouteNotFound() {
   );
 }
 
+const PROGRAM_DETAIL_BREADCRUMBS: Record<string, { label: string; to: "/programmy" | "/komandnye-programmy" }> = {
+  "pervye-gory": { label: "Все программы", to: "/programmy" },
+  "shkola-sledopyta": { label: "Все программы", to: "/programmy" },
+  "taganay-podgotovka": { label: "Все программы", to: "/programmy" },
+  "sportivnyy-ural": { label: "Все программы", to: "/programmy" },
+  "gorizont-komandy": { label: "Командные программы", to: "/komandnye-programmy" },
+  "vkus-urala": { label: "Дополнительные форматы", to: "/programmy" },
+};
+
 function RouteDetail() {
   const { slug } = Route.useParams();
   const detail = findRouteDetail(slug);
 
   if (!detail) return <RouteNotFound />;
 
+  const parentBreadcrumb = PROGRAM_DETAIL_BREADCRUMBS[slug] ?? {
+    label: "Все маршруты",
+    to: "/marshruty" as const,
+  };
+
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <SiteHeader lang="ru" />
 
       <main className="flex-1">
-        <Breadcrumbs items={[{ label: "Все маршруты", to: "/marshruty" }, { label: detail.heading }]} />
+        <Breadcrumbs items={[parentBreadcrumb, { label: detail.heading }]} />
         <section className="border-b border-border bg-stone-surface py-14 sm:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-8">
             <h1 className="mt-6 max-w-4xl text-4xl leading-[1.05] font-semibold sm:text-6xl">
