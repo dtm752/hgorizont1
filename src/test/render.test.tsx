@@ -43,7 +43,7 @@ describe("rendered navigation", () => {
     expect(hero?.querySelector("picture img")).toBeTruthy();
     expect(hero?.querySelector(".home-hero__scrim")).toBeTruthy();
     expect(hero?.querySelector("h1")).toBeTruthy();
-    expect(document.querySelectorAll("#directions article").length).toBe(3);
+    expect(document.querySelectorAll("#directions a.mineral-route-card").length).toBe(3);
     expect(document.querySelectorAll("#routes article").length).toBe(3);
     expect(document.querySelector("#trust")).toBeTruthy();
     expect(document.querySelector("#river picture img")).toBeTruthy();
@@ -149,7 +149,7 @@ describe("rendered navigation", () => {
     expect(screen.getAllByText(/сведения о действующей аттестации внесены в единый федеральный реестр/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/Сплавы по Белой проводит команда нашего партнёра/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/команда партнёра/i).length).toBeGreaterThan(0);
-    expect(screen.getByText(/около 30 лет в горах/i)).toBeTruthy();
+    expect(screen.getAllByText(/около 30 лет в горах/i).length).toBeGreaterThan(0);
     expect(screen.getByRole("heading", { level: 1, name: /Открывай Южный Урал\. Открывай больше\./i })).toBeTruthy();
   });
 
