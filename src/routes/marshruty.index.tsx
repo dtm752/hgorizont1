@@ -79,8 +79,6 @@ function TravelCatalogPage() {
                 ["#gornye-marshruty", "Горы"],
                 ["#splavy", "Реки"],
                 ["#combined-trips", "Комбинированные туры"],
-                ["#sport-tourism", "Спортивный туризм"],
-                ["#gastronomy-trips", "Гастрономические маршруты"],
               ].map(([href, label]) => (
                 <a key={href} href={href} className="catalog-pill border border-border bg-card/70 px-3 py-2 text-xs font-medium text-foreground transition-colors hover:border-primary hover:text-turquoise">
                   {label}
