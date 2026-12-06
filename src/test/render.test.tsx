@@ -216,7 +216,7 @@ describe("rendered navigation", () => {
     expect(screen.getByRole("link", { name: /Киргизия.*Открыть направление/i })).toBeTruthy();
   });
 
-  it("shows indicative prices and complete program cards", async () => {
+  it("shows complete programme cards without unconfirmed prices", async () => {
     await renderAt("/programmy");
 
     expect(screen.getByText("Условия согласуются с партнёрами")).toBeTruthy();
@@ -249,6 +249,10 @@ describe("rendered navigation", () => {
 
     expect(screen.getByRole("heading", { level: 2, name: "Корпоративные программы" })).toBeTruthy();
     expect(screen.getByRole("heading", { level: 2, name: "Семейные путешествия" })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 2, name: "Детские, образовательные и социальные программы" })).toBeTruthy();
+    expect(document.querySelector("#family-programs")?.textContent).toContain("Общий маршрут");
+    expect(document.querySelector("#family-programs")?.textContent).not.toContain("Походы для детей");
+    expect(document.querySelector("#children-programs")?.textContent).toContain("Походы для детей");
     expect(screen.getAllByText(/психолог/i).length).toBeGreaterThan(2);
     expect(screen.getAllByText(/психолог — соавтор и ведущий программы/i).length).toBeGreaterThan(0);
   });
