@@ -37,21 +37,6 @@ export const Route = createFileRoute("/marshruty/")({
   component: TravelCatalogPage,
 });
 
-const DEMO_PRICES: Record<string, string> = {
-  "medvezhiy-hrebet": "от 17 900 ₽",
-  "kamennyy-labirint": "от 4 200 ₽",
-  "siniye-skaly": "от 4 500 ₽",
-  "dva-lica-urala": "от 18 900 ₽",
-  "gory-i-reka": "от 26 900 ₽",
-  "vkus-urala": "от 4 900 ₽",
-  "sportivnyy-ural": "от 3 900 ₽",
-  "gorizont-komandy": "от 9 900 ₽",
-  "pervye-gory": "от 2 900 ₽",
-  "shkola-sledopyta": "от 2 500 ₽",
-  "taganay-podgotovka": "от 19 900 ₽",
-  "kirgiziya-podgotovka": "от 29 900 ₽",
-};
-
 const TRAVEL_ROUTE_GROUPS = [
   {
     id: "author-mountains",
@@ -112,7 +97,7 @@ function TravelCatalogPage() {
               ))}
             </nav>
             <p className="mt-4 text-xs text-muted-foreground">
-              Цены на сайте — демонстрационные ориентиры за участника.
+              Стоимость каждого путешествия согласуется отдельно с учётом маршрута, состава группы и организационных условий.
             </p>
           </div>
         </section>
@@ -149,10 +134,8 @@ function TravelCatalogPage() {
                     <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{route.summaryRu}</p>
                     <div className="mt-6 flex items-end justify-between gap-3 border-t border-border pt-4">
                       <div>
-                        <p className="text-[10px] font-semibold tracking-wider text-muted-foreground uppercase">Демо-ориентир за участника</p>
-                        <p className="mt-1 text-xl font-semibold text-foreground">
-                          {route.titleRu === "Ялангас" ? "от 4 500 ₽" : route.titleRu === "Айгир" ? "от 3 900 ₽" : "от 3 500 ₽"}
-                        </p>
+                        <p className="text-[10px] font-semibold tracking-wider text-muted-foreground uppercase">Условия участия</p>
+                        <p className="mt-1 text-sm font-semibold text-foreground">Стоимость по запросу</p>
                       </div>
                       <Link to={route.slug} className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise">
                         Подробнее <ArrowUpRight className="h-3.5 w-3.5" />
@@ -213,8 +196,8 @@ function TravelCatalogPage() {
                           <p className="mt-4 text-xs text-muted-foreground">Подойдёт: {route.forWhom}</p>
                           <div className="mt-5 flex items-end justify-between gap-3 border-t border-border pt-4">
                             <div>
-                              <p className="text-[10px] font-semibold tracking-wider text-muted-foreground uppercase">Демо-ориентир на участника</p>
-                              <p className="mt-1 text-xl font-semibold">{DEMO_PRICES[route.slug] ?? "по запросу"}</p>
+                              <p className="text-[10px] font-semibold tracking-wider text-muted-foreground uppercase">Стоимость</p>
+                              <p className="mt-1 text-sm font-semibold">По запросу</p>
                             </div>
                             <Link
                               to="/marshruty/$slug"
@@ -245,7 +228,7 @@ function TravelCatalogPage() {
               Сплавы по Белой и другим рекам Южного Урала — от спокойных семейных участков до многодневных водных маршрутов. Водный этап можно соединить с наземной программой, трансфером и размещением.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-5">
-              <p><span className="block text-[10px] tracking-wider text-sand uppercase">Демо-ориентир</span><strong className="mt-1 block text-2xl">от 8 900 ₽</strong><span className="text-xs text-graphite-foreground/70">за участника · 1–2 дня</span></p>
+              <p><span className="block text-[10px] tracking-wider text-sand uppercase">Стоимость</span><strong className="mt-1 block text-lg">По запросу</strong><span className="text-xs text-graphite-foreground/70">после согласования с водной командой</span></p>
               <Link to="/programmy" className="inline-flex items-center gap-2 border border-sand/60 px-5 py-3 text-sm font-medium hover:bg-sand/10">
                 Программы для команд и семей <ArrowUpRight className="h-4 w-4" />
               </Link>
@@ -267,15 +250,15 @@ function TravelCatalogPage() {
             </div>
             <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
               {[
-                { title: "Первые горы Урала", duration: "2 дня", price: "от 12 900 ₽", description: "Белорецк как база, лесные тропы, кварцитовые останцы и Каменная река. Подойдёт для первого путешествия с ночёвкой." },
-                { title: "Большой Урал", duration: "3 дня", price: "от 27 900 ₽", description: "Ялангас, Инзерские Зубчатки и Айгир — три разных характера Южного Урала." },
-                { title: "Горная неделя", duration: "7 дней", price: "от 54 900 ₽", description: "Неделя радиальных выходов из Белорецка: Малиновая, Каменная река, Ялангас, Инзерские Зубчатки и Айгир." },
+                { title: "Первые горы Урала", duration: "2 дня", description: "Белорецк как база, лесные тропы, кварцитовые останцы и Каменная река. Подойдёт для первого путешествия с ночёвкой." },
+                { title: "Большой Урал", duration: "3 дня", description: "Ялангас, Инзерские Зубчатки и Айгир — три разных характера Южного Урала." },
+                { title: "Горная неделя", duration: "7 дней", description: "Неделя радиальных выходов из Белорецка: Малиновая, Каменная река, Ялангас, Инзерские Зубчатки и Айгир." },
               ].map((trip) => (
                 <article key={trip.title} className="mineral-expedition-card flex flex-col border border-border bg-card p-6">
                   <p className="text-xs font-semibold tracking-wider text-turquoise uppercase">{trip.duration}</p>
                   <h3 className="mt-3 text-xl font-semibold">{trip.title}</h3>
                   <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{trip.description}</p>
-                  <p className="mt-5 border-t border-border pt-4 text-xl font-semibold">{trip.price}<span className="block text-[10px] font-normal text-muted-foreground">демонстрационная стоимость</span></p>
+                  <p className="mt-5 border-t border-border pt-4 text-sm font-semibold">Стоимость — по запросу</p>
                 </article>
               ))}
             </div>
