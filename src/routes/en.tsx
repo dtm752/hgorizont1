@@ -58,7 +58,7 @@ function EnglishHomePage() {
           <div className="home-hero__facets" aria-hidden="true" />
 
           <div className="home-hero__content relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-8">
-            <p className="home-hero__eyebrow editorial-eyebrow text-turquoise-soft">
+            <p className="home-hero__eyebrow">
               Mountains. Rivers. People.
             </p>
             <h1 className="home-hero__title mt-3 max-w-4xl text-5xl leading-[0.98] font-semibold tracking-tight sm:text-7xl">
