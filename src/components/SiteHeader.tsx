@@ -117,7 +117,7 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
                 <span className="font-display text-[18px] font-semibold leading-[1.02] tracking-tight text-foreground 2xl:text-[19px]">
                   {item.label}
                 </span>
-                <span className="mt-1.5 min-h-[2.3em] max-w-[145px] text-[9px] italic leading-[1.2] text-muted-foreground">
+                <span className="mt-1.5 min-h-[2.5em] max-w-[160px] font-sans text-[12px] font-medium leading-[1.25] tracking-[0.01em] text-foreground/75">
                   {item.detail}
                 </span>
               </>
@@ -239,7 +239,7 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
                     <span className="font-display text-xl font-semibold leading-none text-foreground transition-colors group-hover:text-primary">
                       {item.label}
                     </span>
-                    <span className="text-xs italic leading-snug text-muted-foreground">
+                    <span className="text-[13px] font-medium leading-snug text-foreground/75">
                       {item.detail}
                     </span>
                   </span>
