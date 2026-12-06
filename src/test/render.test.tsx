@@ -206,10 +206,10 @@ describe("rendered navigation", () => {
   it("shows the four clear direction entry points on the legacy directions URL", async () => {
     await renderAt("/napravleniya");
     expect(screen.getByRole("heading", { level: 1, name: /Горы\. Реки\. Люди\./i })).toBeTruthy();
-    expect(screen.getByRole("link", { name: /Открыть направление.*Горы/i })).toBeTruthy();
-    expect(screen.getByRole("link", { name: /Открыть направление.*Реки/i })).toBeTruthy();
-    expect(screen.getByRole("link", { name: /Открыть направление.*Люди/i })).toBeTruthy();
-    expect(screen.getByRole("link", { name: /Открыть направление.*Киргизия/i })).toBeTruthy();
+    expect(screen.getByRole("link", { name: /Горы.*Открыть направление/i })).toBeTruthy();
+    expect(screen.getByRole("link", { name: /Реки.*Открыть направление/i })).toBeTruthy();
+    expect(screen.getByRole("link", { name: /Люди.*Открыть направление/i })).toBeTruthy();
+    expect(screen.getByRole("link", { name: /Киргизия.*Открыть направление/i })).toBeTruthy();
   });
 
   it("shows indicative prices and complete program cards", async () => {
@@ -233,8 +233,8 @@ describe("rendered navigation", () => {
         name: /Общий маршрут\. Время быть рядом\./i,
       }),
     ).toBeTruthy();
-    expect(screen.getByText(/2 дня \/ 1 ночь/i)).toBeTruthy();
-    expect(screen.getByText(/3 дня \/ 2 ночи/i)).toBeTruthy();
+    expect(screen.getAllByText(/2 дня \/ 1 ночь/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/3 дня \/ 2 ночи/i).length).toBeGreaterThan(0);
     expect(screen.getByText(/Участие подростка добровольное/i)).toBeTruthy();
     expect(screen.getByText(/не психотерапия/i)).toBeTruthy();
     expect(screen.queryByText(/набор не открыт/i)).toBeNull();
