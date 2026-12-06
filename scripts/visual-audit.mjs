@@ -46,7 +46,7 @@ try {
       const pageErrors = [];
       page.on("pageerror", (error) => pageErrors.push(error.message));
       page.on("requestfailed", (request) => {
-        if (/\\/assets\\/.*\\.(css|js|mjs)(\\?|$)/.test(request.url())) {
+        if (request.url().includes("/assets/") && /\.(css|js|mjs)(\?|$)/.test(request.url())) {
           pageErrors.push("asset request failed: " + request.url());
         }
       });
