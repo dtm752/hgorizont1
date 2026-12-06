@@ -97,6 +97,10 @@ function PeoplePage() {
             <Sprout className="h-6 w-6 text-turquoise" />
             <p className="editorial-eyebrow mt-4 text-turquoise">Дети и подростки</p>
             <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">Учиться, исследовать, пробовать новое</h2>
+            <div className="mb-6 max-w-3xl border-l-2 border-turquoise pl-5">
+              <h3 className="text-lg font-semibold">Для родителей</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">До согласования детского выезда обсуждаем возраст и опыт участников, физическую готовность, маршрут и участие взрослых. Инструктор-проводник отвечает за организацию маршрута и безопасность; состав сопровождения определяется под конкретную группу.</p>
+            </div>
             <div className="mt-8 grid gap-5 md:grid-cols-2">
               <article className="border border-border bg-card p-6">
                 <h3 className="text-xl font-semibold">Первые горы</h3>
@@ -130,7 +134,12 @@ function PeoplePage() {
         </section>
 
         <section className="border-y border-border bg-stone-warm py-14 sm:py-20">
-          <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-8 lg:grid-cols-12 lg:items-center">
+          <div className="mx-auto max-w-7xl px-4 sm:px-8">
+            <div className="mb-6 max-w-3xl border-l-2 border-turquoise pl-5">
+              <h3 className="text-lg font-semibold">Для организаций и партнёров</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Школы, фонды, администрации и компании могут обсудить образовательный выезд или социальную модель участия. Содержание, возраст участников, финансирование, транспорт и сопровождение согласуются с партнёром; требования к безопасности остаются обязательными.</p>
+            </div>
+            <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-8">
               <p className="editorial-eyebrow text-turquoise">Социальный туризм</p>
               <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">Партнёрские походы для детей</h2>
