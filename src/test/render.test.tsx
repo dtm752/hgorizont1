@@ -144,7 +144,7 @@ describe("rendered navigation", () => {
     await renderAt("/marshruty/medvezhiy-hrebet");
     breadcrumb = screen.getByRole("navigation", { name: "Навигационная цепочка" });
     expect(breadcrumb.querySelector('a[href="/marshruty"]')?.textContent).toBe("Все маршруты");
-    expect(breadcrumb.querySelector('[aria-current="page"]')?.textContent).toBe("Медвежий хребет");
+    expect(breadcrumb.querySelector('[aria-current="page"]')?.textContent).toBe("Медвежий хребет: два хребта за два дня");
     expect(screen.queryByText(/демо-ориентир/i)).toBeNull();
     expect(screen.getByText(/стоимость и состав услуг согласуются до подтверждения участия/i)).toBeTruthy();
   });
