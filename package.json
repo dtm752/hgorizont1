@@ -10,7 +10,8 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "check:links": "node scripts/check-internal-links.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",

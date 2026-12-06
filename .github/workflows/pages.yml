@@ -61,6 +61,8 @@ jobs:
             grep -q '<meta name="robots" content="noindex,nofollow" />' "$page"
           done
           echo "prerender ok: $page_count pages; noindex verified on every page"
+      - name: Verify internal links
+        run: npm run check:links
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact
