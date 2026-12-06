@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight, Compass, Phone, ShieldCheck, Users } from "lucide-react";
 import { CONTACTS, DAY_ROUTES, FAQ_RU, MULTIDAY_TRIPS_RU, OG_IMAGE, SITE_URL } from "@/data/site-data";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -36,7 +36,7 @@ export const Route = createFileRoute("/")({
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}/` }],
   }),
-  component: EnglishHomePage,
+  component: HomePage,
 });
 
 function HomePage() {
@@ -76,7 +76,7 @@ function HomePage() {
                 <ArrowUpRight className="h-4 w-4" />
               </a>
               <a
-                href="#contacts"
+                href="#guide"
                 className="inline-flex items-center gap-2 border border-graphite-foreground/40 px-6 py-3.5 text-sm font-medium text-graphite-foreground hover:bg-graphite-foreground/10"
               >
                 <span>Познакомиться с командой</span>
@@ -284,8 +284,6 @@ function HomePage() {
                 <span>ВКонтакте · Андрей Иванюта</span>
                 <ArrowUpRight className="h-4 w-4" />
               </a>
-              <Link
-                
             </div>
           </div>
         </section>
