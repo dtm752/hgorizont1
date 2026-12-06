@@ -130,7 +130,7 @@ export function SiteFooter({ lang = "ru" }: SiteFooterProps) {
               </li>
               <li>
                 <Link to="/guide" className="hover:text-turquoise-soft">
-                  {isEn ? "About the company" : "О компании"}
+                  {isEn ? "About the guide" : "О компании"}
                 </Link>
               </li>
               {!isEn && (
