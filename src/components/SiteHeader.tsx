@@ -97,7 +97,7 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
 
         <nav
           className="hidden min-w-0 flex-1 items-stretch justify-center gap-1 xl:flex"
-          aria-label={isEn ? t("header.primaryNavigation") : t("header.mainNavigation")}
+          aria-label={t("header.primaryNavigation")}
         >
           {navLinks.map((item, index) => {
             const active = isNavActive(item);
@@ -147,7 +147,7 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
           <div
             className="flex items-center border border-border bg-card/60 text-xs font-medium"
             role="group"
-            aria-label={isEn ? t("header.language") : t("header.languageChoice")}
+            aria-label={t("header.language")}
           >
             <Link
               to="/"
@@ -191,11 +191,11 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
             onClick={() => setOpen((prev) => !prev)}
             aria-expanded={open}
             aria-controls="mobile-nav"
-            aria-label={isEn ? t("header.toggleMenu") : open ? "Закрыть меню" : "Открыть меню"}
+            aria-label={open ? t("header.closeMenu") : t("header.openMenu")}
             className="inline-flex min-h-11 items-center gap-2 border border-border bg-card/60 px-3 text-xs font-medium text-foreground"
           >
             {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-            <span>{isEn ? t("header.menu") : t("header.menuRu")}</span>
+            <span>{isEn ? t("header.menu") : t("header.mobileMenu")}</span>
           </button>
         </div>
       </div>
@@ -216,7 +216,7 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
       {open && (
         <nav
           id="mobile-nav"
-          aria-label={isEn ? t("header.mobileNavigation") : t("header.mobileNavigationRu")}
+          aria-label={t("header.mobileNavigation")}
           className="border-t border-border bg-stone-surface px-4 py-3 xl:hidden"
         >
           <div className="flex flex-col divide-y divide-border">

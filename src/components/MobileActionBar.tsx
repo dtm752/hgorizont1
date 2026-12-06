@@ -6,7 +6,7 @@ import { CONTACTS } from "@/data/site-data";
  * Мобильная панель быстрых действий: на телефоне главное — позвонить,
  * написать организатору или перейти к порядку записи.
  */
-export function MobileActionBar() {
+interface MobileActionBarProps {\n  lang: "ru" | "en";\n}\n\nexport function MobileActionBar({ lang }: MobileActionBarProps) {\n  const isEn = lang === "en";
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-stone-surface/95 backdrop-blur-md lg:hidden">
       <div className="mx-auto flex max-w-7xl items-stretch gap-px px-2 py-2">
@@ -15,7 +15,7 @@ export function MobileActionBar() {
           className="flex flex-1 flex-col items-center justify-center gap-1 border border-border bg-card py-2 text-[11px] font-medium text-foreground"
         >
           <Phone className="h-4 w-4 text-turquoise" />
-          <span>Позвонить</span>
+          <span>{isEn ? "Call" : "Позвонить"}</span>
         </a>
         <a
           href={CONTACTS.vkUrl}
@@ -24,13 +24,13 @@ export function MobileActionBar() {
           className="flex flex-1 flex-col items-center justify-center gap-1 border border-border bg-card py-2 text-[11px] font-medium text-foreground"
         >
           <MessageCircle className="h-4 w-4 text-turquoise" />
-          <span>Написать</span>
+          <span>{isEn ? "Message" : "Написать"}</span>
         </a>
         <Link
           to="/booking"
           className="flex flex-[1.4] items-center justify-center gap-2 bg-primary px-3 py-2 text-[12px] font-semibold text-primary-foreground"
         >
-          <span>Обсудить выезд</span>
+          <span>{isEn ? "Plan a trip" : "Обсудить выезд"}</span>
         </Link>
       </div>
     </div>

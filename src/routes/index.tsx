@@ -66,13 +66,13 @@ function HomePage() {
           <div className="home-hero__facets" aria-hidden="true" />
 
           <div className="home-hero__content relative z-10 mx-auto w-full max-w-7xl px-4 py-14 sm:px-8 sm:py-20">
-            <p className="home-hero__tagline home-hero__tagline--ru">
+            <p className="editorial-eyebrow mb-3 text-turquoise-soft">
               Горы. Реки. Люди.
             </p>
             <p className="home-hero__eyebrow editorial-eyebrow text-turquoise-soft">
               Белорецк · Южный Урал
             </p>
-            <h1 className="home-hero__title mt-3 max-w-4xl text-5xl leading-[0.98] font-semibold tracking-tight sm:text-7xl lg:text-[5.25rem]">
+            <h1 className="mt-3 max-w-4xl text-5xl leading-[0.98] font-semibold tracking-tight sm:text-7xl">
               Открывай Южный Урал.{" "}
               <span className="italic text-sand">Открывай больше.</span>
             </h1>
