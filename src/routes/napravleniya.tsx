@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { OG_IMAGE, SITE_URL } from "@/data/site-data";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Picture } from "@/components/Picture";
 
 export const Route = createFileRoute("/napravleniya")({
@@ -70,6 +71,7 @@ function DirectionsIndexPage() {
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <SiteHeader lang="ru" />
       <main className="flex-1">
+        <Breadcrumbs items={[{ label: "Направления" }]} />
         <section className="catalog-hero border-b border-border bg-stone-surface py-16 sm:py-20">
           <div className="catalog-hero__inner mx-auto max-w-7xl px-4 sm:px-8">
             <p className="editorial-eyebrow text-turquoise">Хрустальный горизонт · направления</p>
