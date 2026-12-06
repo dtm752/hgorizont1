@@ -446,12 +446,15 @@ describe("rendered navigation", () => {
     expect(screen.getAllByText(/психолог — соавтор и ведущий программы/i).length).toBeGreaterThan(0);
   });
 
-  it("keeps the mobile action bar aligned with direct contact, not a missing request form", async () => {
+  it("keeps the mobile action bar focused on direct phone and message contacts", async () => {
     await renderAt("/programmy");
 
-    const contactLink = screen.getByRole("link", { name: "Обсудить выезд" });
-    expect(contactLink.getAttribute("href")).toContain("/booking");
-    expect(contactLink.getAttribute("href")).not.toContain("request");
+    const callLink = screen.getByRole("link", { name: "Позвонить" });
+    expect(callLink.getAttribute("href")).toBe("tel:+79177936180");
+
+    const messageLink = screen.getByRole("link", { name: "Написать" });
+    expect(messageLink.getAttribute("href")).toBe("https://vk.ru/ivaniutaandrei");
+    expect(messageLink.getAttribute("target")).toBe("_blank");
   });
 
   it("keeps booking and offer terms free of demo-price language", async () => {
