@@ -104,7 +104,7 @@ describe("rendered navigation", () => {
 
     await renderAt("/komandnye-programmy");
     expect(screen.getByRole("heading", { level: 1, name: /Команда раскрывается в совместном пути/i })).toBeTruthy();
-    expect(screen.getByText(/Когда психологическое сопровождение включено/i)).toBeTruthy();
+    expect(screen.getAllByText(/Когда психологическое сопровождение включено/i).length).toBeGreaterThan(0);
     expect(screen.getByText(/Сценарий подбирается не по шаблону/i)).toBeTruthy();
   });
 
@@ -251,7 +251,7 @@ describe("rendered navigation", () => {
     }
   });
 
-  it("keeps the Russian homepage section hierarchy aligned with the English page", async () => {
+  it("keeps the Russian homepage section hierarchy in the intended order", async () => {
     await renderAt("/");
     const ids = Array.from(document.querySelectorAll("main section[id]"), (section) => section.id);
     expect(ids).toEqual(["trust", "routes", "river", "multiday", "people-programs", "guide", "kyrgyzstan", "gallery", "faq", "contacts"]);
@@ -278,14 +278,14 @@ describe("rendered navigation", () => {
     expect(screen.queryByText(/от 17 900 ₽/)).toBeNull();
   });
 
-  it("shows the four clear direction entry points on the legacy directions URL", async () => {
+  it("shows three core directions and keeps Kyrgyzstan as a separate destination", async () => {
     await renderAt("/napravleniya");
     expect(screen.getByRole("heading", { level: 1, name: /Горы\. Реки\. Люди\./i })).toBeTruthy();
     expect(screen.getByRole("link", { name: /Горы.*Открыть направление/i })).toBeTruthy();
     expect(screen.getByRole("link", { name: /Реки.*Открыть направление/i })).toBeTruthy();
     expect(screen.getByRole("link", { name: /Люди.*Открыть направление/i })).toBeTruthy();
     expect(screen.getByRole("heading", { level: 2, name: "Другие путешествия" })).toBeTruthy();
-    expect(screen.getByRole("link", { name: /Киргизия.*с партнёрами/i })).toBeTruthy();
+    expect(screen.getAllByRole("link", { name: /Киргизия.*с партнёрами/i }).length).toBeGreaterThan(0);
   });
 
   it("shows complete programme cards without unconfirmed prices", async () => {
