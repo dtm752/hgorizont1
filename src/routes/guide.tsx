@@ -167,6 +167,32 @@ function GuidePage() {
             </p>
           </div>
         </section>
+        <section className="border-y border-border bg-stone-warm py-14 sm:py-20">
+          <div className="mx-auto max-w-7xl px-4 sm:px-8">
+            <div className="max-w-3xl">
+              <p className="editorial-eyebrow text-turquoise">Подготовка и безопасность</p>
+              <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">Решения принимаются по условиям маршрута и составу группы</h2>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                Безопасность — не отдельное обещание, а последовательность организационных решений до выхода и во время путешествия.
+              </p>
+            </div>
+            <div className="mt-8 grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+              {[
+                ["Знакомство с участниками", "Обсуждаем опыт, подготовку, ожидания и особенности состава группы."],
+                ["Проверка маршрута и погоды", "Оцениваем состояние тропы и прогноз перед выездом; учитываем изменения условий."],
+                ["Логистика и оснащение", "Согласуем транспорт, снаряжение, время выхода, питание и организационные детали."],
+                ["Темп и сопровождение", "Подбираем темп и состав сопровождения под конкретный маршрут и участников."],
+                ["Инструктаж", "До старта проговариваем особенности пути, нагрузку, экипировку и правила группы."],
+                ["Решения по ходу пути", "Если условия меняются, маршрут или план могут быть скорректированы по решению инструктора."],
+              ].map(([title, description]) => (
+                <article key={title} className="bg-card p-5 sm:p-6">
+                  <h3 className="font-semibold">{title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{description}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
       </main>
 
       <SiteFooter lang="ru" />
