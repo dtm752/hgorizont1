@@ -3,6 +3,7 @@ import { ArrowUpRight, Globe2, Mountain, Handshake } from "lucide-react";
 import { OG_IMAGE, SITE_URL } from "@/data/site-data";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 
 export const Route = createFileRoute("/kyrgyzstan")({
   head: () => ({
@@ -30,6 +31,7 @@ function KyrgyzstanPage() {
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <SiteHeader lang="ru" />
       <main className="flex-1">
+        <Breadcrumbs items={[{ label: "Киргизия" }]} />
         <section className="relative overflow-hidden border-b border-border bg-graphite text-graphite-foreground">
           <div className="absolute inset-0">
             <div className="home-hero__facets absolute inset-0 opacity-70" aria-hidden="true" />
