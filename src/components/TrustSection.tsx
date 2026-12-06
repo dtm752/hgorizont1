@@ -1,4 +1,4 @@
-import { BadgeCheck, MapPin } from "lucide-react";
+import { BadgeCheck } from "lucide-react";
 import { TRUST_FACTS } from "@/data/site-data";
 
 /**
