@@ -24,7 +24,7 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
     | {
         label: string;
         detail: string;
-        to: "/marshruty" | "/programmy";
+        to: "/marshruty" | "/programmy" | "/gory" | "/reki" | "/lyudi" | "/kyrgyzstan" | "/guide";
         hash?: undefined;
       }
     | {
@@ -34,23 +34,34 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
         to?: undefined;
       };
 
-  const navLinks: NavItem[] = [
+  const englishNavLinks: NavItem[] = [
     {
       to: "/marshruty",
-      label: isEn ? "Mountains · Rivers" : "Горы · Реки",
-      detail: isEn ? "Routes & rafting" : "Маршруты и сплавы",
+      label: "Mountains · Rivers",
+      detail: "Routes & rafting",
     },
     {
       to: "/programmy",
-      label: isEn ? "People" : "Люди",
-      detail: isEn ? "Family & corporate programs" : "Семья и команды",
+      label: "People",
+      detail: "Family & corporate programs",
     },
     {
       hash: "guide",
-      label: isEn ? "Team" : "Команда",
-      detail: isEn ? "Guides & partners" : "Гиды и партнёры",
+      label: "Team",
+      detail: "Guides & partners",
     },
   ];
+
+  const russianNavLinks: NavItem[] = [
+    { to: "/gory", label: "Горы", detail: "Маршруты и походы" },
+    { to: "/reki", label: "Реки", detail: "Сплавы и водные маршруты" },
+    { to: "/lyudi", label: "Люди", detail: "Семьи, дети, команды" },
+    { to: "/kyrgyzstan", label: "Киргизия", detail: "Путешествия с партнёрами" },
+    { to: "/guide", label: "О компании", detail: "Опыт и безопасность" },
+    { hash: "contacts", label: "Контакты", detail: "Связаться с организатором" },
+  ];
+
+  const navLinks = isEn ? englishNavLinks : russianNavLinks;
 
   const isNavActive = (item: NavItem) => {
     if (item.to) {
@@ -67,7 +78,7 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
   };
 
   const desktopNavClass =
-    "site-header__nav-item group relative flex min-w-0 flex-1 flex-col items-center justify-center border-x border-transparent px-3 py-2.5 text-center transition-colors duration-200 after:absolute after:bottom-0 after:left-1/2 after:h-[3px] after:w-0 after:-translate-x-1/2 after:bg-turquoise after:transition-[width] after:duration-300";
+    "site-header__nav-item group relative flex min-w-0 flex-1 flex-col items-center justify-center border-x border-transparent px-2 py-2.5 text-center transition-colors duration-200 after:absolute after:bottom-0 after:left-1/2 after:h-[3px] after:w-0 after:-translate-x-1/2 after:bg-turquoise after:transition-[width] after:duration-300";
   const mobileNavClass =
     "site-header__mobile-item group flex items-center gap-4 border-l-2 border-transparent py-4 pl-3 pr-2 text-foreground transition-colors hover:border-turquoise hover:bg-card/50 hover:text-primary";
 
@@ -106,10 +117,10 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
                 <span className="mb-1 font-sans text-[9px] font-semibold leading-none tracking-[0.24em] text-sand">
                   0{index + 1}
                 </span>
-                <span className="font-display text-[21px] font-semibold leading-[1.02] tracking-tight text-foreground 2xl:text-[23px]">
+                <span className="font-display text-[18px] font-semibold leading-[1.02] tracking-tight text-foreground 2xl:text-[19px]">
                   {item.label}
                 </span>
-                <span className="mt-1.5 min-h-[2.15em] max-w-[210px] text-[10px] italic leading-[1.2] text-muted-foreground">
+                <span className="mt-1.5 min-h-[2.3em] max-w-[145px] text-[9px] italic leading-[1.2] text-muted-foreground">
                   {item.detail}
                 </span>
               </>
