@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowLeft, ArrowUpRight, Check, X } from "lucide-react";
+import { ArrowUpRight, Check, X } from "lucide-react";
 import { OG_IMAGE, SITE_URL } from "@/data/site-data";
 import { findRouteDetail } from "@/data/route-details";
 import { SiteHeader } from "@/components/SiteHeader";
