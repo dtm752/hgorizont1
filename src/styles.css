@@ -736,7 +736,7 @@
   }
   .trust-fact {
     position: relative;
-    min-height: 190px;
+    min-height: 0;
     background:
       linear-gradient(135deg, var(--card), color-mix(in oklch, var(--card) 97%, var(--mineral-water-soft)));
     transition: background-color .25s ease;

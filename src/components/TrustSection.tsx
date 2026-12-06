@@ -2,48 +2,52 @@ import { BadgeCheck, MapPin } from "lucide-react";
 import { TRUST_FACTS } from "@/data/site-data";
 
 /**
- * Блок доверия: проверяемые факты вместо эпитетов.
- * Основание — docs/company-brief.md, разделы 2 и 6.
+ * Компактный блок доверия: проверяемые факты вместо рекламных обещаний.
+ * Развёрнутая биография и описание ролей находятся на странице «О компании».
  */
 export function TrustSection() {
   return (
-    <section id="trust" className="trust-story border-b border-border bg-card py-16 sm:py-24">
+    <section
+      id="trust"
+      className="trust-story border-y border-border bg-card py-12 sm:py-16"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
-        <div className="grid gap-12 lg:grid-cols-12">
+        <div className="grid gap-6 border-b border-border pb-7 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-5">
-            <p className="editorial-eyebrow text-turquoise">Почему мы</p>
-            <h2 className="mt-2 text-4xl leading-tight font-semibold sm:text-5xl">
+            <p className="editorial-eyebrow text-turquoise">Ответственность в деталях</p>
+            <h2 className="mt-2 text-3xl leading-tight font-semibold sm:text-4xl">
               Местная экспертиза.{" "}
               <span className="italic text-turquoise">Личная ответственность.</span>
             </h2>
-            <div className="mt-6 flex items-start gap-3 text-sm leading-relaxed text-muted-foreground">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-turquoise" />
-              <p>
-                Организация путешествий базируется в Белорецке. Перед каждым
-                выездом оцениваем состояние маршрута и прогноз, подбираем темп и
-                состав сопровождения под группу. Пешие маршруты Андрей ведёт лично.
-                Водную часть сплавов обеспечивает команда партнёра, специализирующаяся
-                на водном туризме.
-              </p>
-            </div>
           </div>
 
           <div className="lg:col-span-7 lg:pl-8">
-            <ul className="trust-facts grid gap-px border border-border bg-border sm:grid-cols-2">
-              {TRUST_FACTS.map((fact) => (
-                <li key={fact.title} className="trust-fact bg-card p-6">
-                  <BadgeCheck className="h-5 w-5 text-turquoise" />
-                  <h3 className="mt-3 text-lg font-semibold text-foreground">
-                    {fact.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                    {fact.detail}
-                  </p>
-                </li>
-              ))}
-            </ul>
+            <div className="flex items-start gap-3 text-sm leading-relaxed text-muted-foreground">
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-turquoise" />
+              <p>
+                Организация путешествий базируется в Белорецке. Перед каждым выездом
+                оцениваем состояние маршрута и прогноз, подбираем темп и состав
+                сопровождения под группу. Пешие маршруты Андрей ведёт лично.
+                Водную часть сплавов обеспечивает команда партнёра,
+                специализирующаяся на водном туризме.
+              </p>
+            </div>
           </div>
         </div>
+
+        <ul className="trust-facts mt-6 grid gap-px border border-border bg-border sm:grid-cols-2 xl:grid-cols-4">
+          {TRUST_FACTS.map((fact) => (
+            <li key={fact.title} className="trust-fact bg-card p-5">
+              <BadgeCheck className="h-4 w-4 text-turquoise" />
+              <h3 className="mt-3 text-base font-semibold leading-snug text-foreground">
+                {fact.title}
+              </h3>
+              <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+                {fact.detail}
+              </p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

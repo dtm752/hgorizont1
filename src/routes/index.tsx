@@ -79,10 +79,10 @@ function HomePage() {
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-4">
               <a
-                href="#directions"
+                href="#routes"
                 className="inline-flex items-center gap-3 bg-turquoise px-6 py-3.5 text-sm font-medium text-accent-foreground hover:bg-turquoise/90"
               >
-                <span>Выбрать направление</span>
+                <span>Смотреть маршруты</span>
                 <ArrowUpRight className="h-4 w-4" />
               </a>
               <a
@@ -99,53 +99,6 @@ function HomePage() {
             </div>
           </div>
         </section>
-
-        <section id="directions" className="border-b border-border bg-stone-surface py-14 sm:py-20">
-          <div className="mx-auto max-w-7xl px-4 sm:px-8">
-            <div className="mb-8 max-w-3xl">
-              <p className="editorial-eyebrow text-turquoise">Горы. Реки. Люди.</p>
-              <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">Три направления. Один горизонт.</h2>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Выберите, каким будет ваше путешествие: пройти горный маршрут, увидеть Южный Урал с воды или отправиться в путь вместе с семьёй и командой.</p>
-            </div>
-            <div className="grid gap-5 md:grid-cols-3">
-              <Link to="/gory" className="group mineral-route-card overflow-hidden border border-border bg-card">
-                <div className="relative overflow-hidden">
-                  <Picture name="hero-ridge-light" alt="Открытый хребет Южного Урала" sizes="(min-width: 768px) 33vw, 100vw" className="aspect-[5/4] w-full object-cover transition-transform duration-500 group-hover:scale-105" />
-                  <span className="absolute bottom-3 left-3 border border-white/30 bg-graphite/70 px-3 py-1.5 text-[10px] font-semibold tracking-[0.18em] text-white">01 · ГОРЫ</span>
-                </div>
-                <div className="p-6">
-                  <h3 className="text-2xl font-semibold">Открыть горы</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Ялангас, Айгир, Яндык, авторские и многодневные маршруты.</p>
-                  <span className="mt-5 inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase">Горные маршруты <ArrowUpRight className="h-3.5 w-3.5" /></span>
-                </div>
-              </Link>
-              <Link to="/reki" className="group mineral-route-card overflow-hidden border border-border bg-card">
-                <div className="relative overflow-hidden">
-                  <Picture name="rafting" alt="Летний сплав по реке Белой среди уральских скал" sizes="(min-width: 768px) 33vw, 100vw" className="aspect-[5/4] w-full object-cover transition-transform duration-500 group-hover:scale-105" />
-                  <span className="absolute bottom-3 left-3 border border-white/30 bg-graphite/70 px-3 py-1.5 text-[10px] font-semibold tracking-[0.18em] text-white">02 · РЕКИ</span>
-                </div>
-                <div className="p-6">
-                  <h3 className="text-2xl font-semibold">Открыть реки</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Сплавы по Белой и водные путешествия, организованные вместе с партнёрами.</p>
-                  <span className="mt-5 inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase">Сплавы и реки <ArrowUpRight className="h-3.5 w-3.5" /></span>
-                </div>
-              </Link>
-              <Link to="/lyudi" className="group mineral-route-card overflow-hidden border border-border bg-card">
-                <div className="relative overflow-hidden">
-                  <Picture name="aigir-real" alt="Участники совместного похода на скалах Айгира" sizes="(min-width: 768px) 33vw, 100vw" className="aspect-[5/4] w-full object-cover transition-transform duration-500 group-hover:scale-105" />
-                  <span className="absolute bottom-3 left-3 border border-white/30 bg-graphite/70 px-3 py-1.5 text-[10px] font-semibold tracking-[0.18em] text-white">03 · ЛЮДИ</span>
-                </div>
-                <div className="p-6">
-                  <h3 className="text-2xl font-semibold">Путешествовать вместе</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Семейные программы, детские походы и авторские сценарии для команд.</p>
-                  <span className="mt-5 inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase">Программы для людей <ArrowUpRight className="h-3.5 w-3.5" /></span>
-                </div>
-              </Link>
-            </div>
-          </div>
-        </section>
-
-        <TrustSection />
 
         <section id="routes" className="mineral-routes bg-stone-surface py-16 sm:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-8">
@@ -262,9 +215,9 @@ function HomePage() {
         <section id="people-programs" className="border-b border-border bg-card py-14 sm:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-8">
             <div className="mb-8 max-w-3xl">
-              <p className="editorial-eyebrow text-turquoise">Особые программы</p>
-              <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">Путешествия, которые создают общий опыт</h2>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Два самостоятельных продукта для тех, кому важен не только маршрут, но и то, что происходит между людьми в пути.</p>
+              <p className="editorial-eyebrow text-turquoise">Люди · семейные и командные программы</p>
+              <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">Путешествие, в котором важен каждый</h2>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Два самостоятельных формата: совместный путь родителя и подростка и программы для организаций и коллективов.</p>
             </div>
             <div className="grid gap-6 md:grid-cols-2">
               <article className="grid overflow-hidden border border-border bg-stone-warm sm:grid-cols-5">
@@ -307,9 +260,6 @@ function HomePage() {
               <p className="mt-5 text-base leading-relaxed text-muted-foreground">
                 Андрей лично ведёт пешие маршруты и координирует выезды. Сплавы по Белой проводит команда партнёра. Транспорт, размещение и расписание согласуем заранее — вы общаетесь напрямую с организатором.
               </p>
-              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-                Аттестованный инструктор-проводник. Сведения о действующей аттестации внесены в единый федеральный реестр. Около 30 лет в горах; Андрей знает район на практике и подбирает маршрут и темп с учётом реальных условий.
-              </p>
               <div id="approach" className="mt-8 grid gap-6 border-t border-border pt-8 sm:grid-cols-3">
                 <div>
                   <Compass className="h-4 w-4 text-turquoise" />
@@ -336,6 +286,8 @@ function HomePage() {
             </div>
           </div>
         </section>
+
+        <TrustSection />
 
         <section id="kyrgyzstan" className="border-b border-border bg-stone-warm py-14 sm:py-20">
           <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-8 lg:grid-cols-12 lg:items-center">
