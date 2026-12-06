@@ -43,6 +43,16 @@ jobs:
         env:
           SITE_TARGET: test
         run: npm run build
+      - name: Chromium visual and functional QA
+        run: node scripts/browser-qa.mjs
+      - name: Upload browser QA screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-qa-screenshots
+          path: artifacts/browser-qa
+          if-no-files-found: warn
+          retention-days: 7
       - name: Verify prerender
         run: |
           test -f dist/index.html
