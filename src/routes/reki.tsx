@@ -3,6 +3,7 @@ import { ArrowUpRight, Waves, ShieldCheck } from "lucide-react";
 import { CONTACTS, OG_IMAGE, SITE_URL } from "@/data/site-data";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Picture } from "@/components/Picture";
 
 export const Route = createFileRoute("/reki")({
@@ -31,6 +32,7 @@ function RiversPage() {
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <SiteHeader lang="ru" />
       <main className="flex-1">
+        <Breadcrumbs items={[{ label: "Реки" }]} />
         <section className="relative overflow-hidden border-b border-border bg-graphite text-graphite-foreground">
           <div className="absolute inset-0">
             <Picture name="rafting" alt="Сплав по реке Белой среди скал Южного Урала" sizes="100vw" className="h-full w-full object-cover opacity-45" />
