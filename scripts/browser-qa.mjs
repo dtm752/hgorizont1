@@ -181,6 +181,9 @@ async function inspectPage(path, width, height, screenshot = true) {
   assert(data.brokenImages.length === 0, `Broken images: ${path} at ${width}x${height}: ${data.brokenImages.join(", ")}`);
   assert(data.emptyLinks.length === 0, `Empty links: ${path} at ${width}x${height}: ${data.emptyLinks.join(", ")}`);
   assert(!data.contactCtaInPrimaryNav, `Contact CTA leaked into primary navigation: ${path}`);
+  if (["/gory", "/reki", "/lyudi", "/guide"].includes(path)) {
+    assert(data.desktopNavLinks.some((link) => link.current === "page" && link.href?.endsWith(path)), `Desktop active state missing for ${path}`);
+  }
   return data;
 }
 
@@ -339,12 +342,7 @@ async function main() {
 
   await send("Page.enable");
   await send("Runtime.enable");
-  await send("Browser.grantPermissions", {
-    origin: origin,
-    permissions: ["clipboardReadWrite", "clipboardSanitizedWrite"],
-  });
-
-  const pages = [
+   const pages = [
     "/", "/gory", "/reki", "/lyudi", "/marshruty", "/programmy",
     "/podrostki", "/komandnye-programmy", "/guide", "/kyrgyzstan",
     "/napravleniya", "/booking",
