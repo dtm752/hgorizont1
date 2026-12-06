@@ -1,4 +1,5 @@
 import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
 import { cleanup, render, screen } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
@@ -35,6 +36,14 @@ async function renderAt(path: string) {
     .map((el) => el.textContent?.trim() ?? "");
   return links;
 }
+
+describe("static site metadata", () => {
+  it("uses the verified instructor qualification wording", () => {
+    const html = readFileSync("index.html", "utf8");
+    expect(html).toContain("Аттестованный инструктор-проводник. Сведения о действующей аттестации внесены в единый федеральный реестр.");
+    expect(html).not.toMatch(/инструктор-проводник с лицензией/i);
+  });
+});
 
 describe("rendered navigation", () => {
   it("uses the same homepage visual structure in Russian as in English", async () => {
@@ -185,8 +194,8 @@ describe("rendered navigation", () => {
   it("shows expanded Russian menu labels, not translation keys", async () => {
     const links = await renderAt("/");
 
-    expect(links.some((label) => label.includes("Горы") && label.includes("Маршруты Южного Урала"))).toBe(true);
-    expect(links.some((label) => label.includes("Реки") && label.includes("Сплавы по рекам"))).toBe(true);
+    expect(links.some((label) => label.includes("Горы · Реки") && label.includes("Маршруты и сплавы"))).toBe(true);
+    expect(links.some((label) => label.includes("Горы") && label.includes("Реки"))).toBe(true);
     expect(links.some((label) => label.includes("Люди") && label.includes("Семьи, дети, команды"))).toBe(true);
     expect(links.some((label) => label.includes("О нас") && label.includes("Команда и подход"))).toBe(true);
     const headerLinks = Array.from(document.querySelectorAll("header nav a"));
@@ -195,7 +204,7 @@ describe("rendered navigation", () => {
     const desktopCaptions = Array.from(
       document.querySelectorAll("header nav:not(#mobile-nav) a > span:nth-child(3)"),
     );
-    expect(desktopCaptions).toHaveLength(4);
+    expect(desktopCaptions).toHaveLength(3);
     expect(desktopCaptions.every((caption) => caption.classList.contains("text-[12px]"))).toBe(true);
     expect(desktopCaptions.every((caption) => caption.classList.contains("font-medium"))).toBe(true);
     expect(desktopCaptions.every((caption) => caption.classList.contains("italic"))).toBe(true);
