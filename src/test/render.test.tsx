@@ -333,7 +333,7 @@ describe("rendered navigation", () => {
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: /Открывай Южный Урал\. Открывай больше\./i,
+        name: /Давайте откроем Южный Урал/i,
       }),
     ).toBeTruthy();
     expect(screen.getAllByText(/аттестованный инструктор-проводник/i).length).toBeGreaterThan(0);
