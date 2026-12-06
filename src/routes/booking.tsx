@@ -7,13 +7,13 @@ import { SiteFooter } from "@/components/SiteFooter";
 export const Route = createFileRoute("/booking")({
   head: () => ({
     meta: [
-      { title: "Как проходит запись — Хрустальный горизонт" },
+      { title: "Давайте обсудим вашу поездку — Хрустальный горизонт" },
       {
         name: "description",
         content:
-          "Порядок записи на пешие маршруты и сплавы по Южному Уралу: согласование даты, подготовки, экипировки и условий участия.",
+          "Поможем выбрать маршрут по Южному Уралу, обсудить подготовку, экипировку, дорогу, стоимость и условия поездки.",
       },
-      { property: "og:title", content: "Как проходит запись — Хрустальный горизонт" },
+      { property: "og:title", content: "Давайте обсудим вашу поездку — Хрустальный горизонт" },
       {
         property: "og:description",
         content: "Информация для участников путешествий «Хрустальный горизонт».",
@@ -43,19 +43,22 @@ function BookingPage() {
           <span>На главную</span>
         </Link>
         <p className="editorial-eyebrow mt-6 text-turquoise">Перед путешествием</p>
-        <h1 className="mt-2 text-4xl font-semibold sm:text-5xl">Как проходит запись</h1>
-        <p className="mt-3 text-sm text-muted-foreground">
-          Информация для участников путешествий «Хрустальный горизонт»
+        <h1 className="mt-2 text-4xl font-semibold sm:text-5xl">Давайте обсудим вашу поездку</h1>
+        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+          Не обязательно заранее знать название маршрута или точно представлять программу.
+          Расскажите, кто поедет, когда вам удобно и какой отдых вам ближе. Андрей поможет
+          сориентироваться и ответит на вопросы о нагрузке, подготовке, дороге и стоимости.
         </p>
 
         <section className="route-detail-panel mt-12 border border-border bg-card p-6 sm:p-8">
-          <p className="editorial-eyebrow text-turquoise">Связаться с организатором</p>
+          <p className="editorial-eyebrow text-turquoise">Первый разговор</p>
           <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">
-            Уточнить ближайший выезд
+            Поможем выбрать подходящее путешествие
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-            Позвоните или напишите напрямую. Андрей уточнит возможность участия,
-            дату, стоимость, подготовку и условия конкретного маршрута.
+            Позвоните или напишите Андрею. Обсудите, кто поедет, какой маршрут вам
+            интересен и что важно учесть. Андрей расскажет о нагрузке, подготовке и
+            условиях конкретного выезда.
           </p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <a
@@ -100,7 +103,7 @@ function BookingPage() {
               </h3>
               <ul className="mt-3 space-y-2 text-sm leading-relaxed text-foreground/90">
                 <li>маршрут и число дней;</li>
-                <li>число участников и подходящая конфигурация группы;</li>
+                <li>количество участников и особенности маршрута;</li>
                 <li>трансфер и квадро-заброска;</li>
                 <li>проживание и питание;</li>
                 <li>аренда снаряжения.</li>
@@ -108,12 +111,12 @@ function BookingPage() {
             </div>
             <div>
               <h3 className="text-xs font-semibold tracking-wider text-turquoise uppercase">
-                Организационная основа
+                Что учитываем заранее
               </h3>
               <ul className="mt-3 space-y-2 text-sm leading-relaxed text-foreground/90">
                 <li>работа инструктора-проводника;</li>
                 <li>организация маршрута и логистики;</li>
-                <li>групповая безопасность: аптечка и связь;</li>
+                <li>аптечка, средства связи и инструктаж;</li>
                 <li>инструктаж перед выходом.</li>
               </ul>
             </div>
@@ -139,15 +142,14 @@ function BookingPage() {
 
         <div className="mt-10 space-y-8 border-t border-border pt-8 text-sm leading-relaxed text-foreground/90">
           <section>
-            <h2 className="text-2xl font-semibold">1. Уточните ближайший выезд</h2>
+            <h2 className="text-2xl font-semibold">1. Расскажите, что вы ищете</h2>
             <p className="mt-2 text-muted-foreground">
-              До подтверждения участия организатор сообщает дату, маршрут,
-              продолжительность, место и время встречи, стоимость, включённые услуги и
-              требования к участникам.
+              Расскажите, какой маршрут или формат вам интересен, кто поедет и когда вам удобно.
+              Андрей поможет сориентироваться и расскажет, какие варианты можно рассмотреть.
             </p>
           </section>
           <section>
-            <h2 className="text-2xl font-semibold">2. Обсудите подготовку</h2>
+            <h2 className="text-2xl font-semibold">2. Разберитесь с подготовкой</h2>
             <p className="mt-2 text-muted-foreground">
               Заранее уточните физическую нагрузку, протяжённость пешей части,
               особенности рельефа, экипировку, питание, трансфер и возможные ограничения
@@ -155,15 +157,15 @@ function BookingPage() {
             </p>
           </section>
           <section>
-            <h2 className="text-2xl font-semibold">3. Подтвердите участие</h2>
+            <h2 className="text-2xl font-semibold">3. Согласуйте условия</h2>
             <p className="mt-2 text-muted-foreground">
-              Место считается подтверждённым только после того, как организатор согласовал
-              с вами условия конкретного выезда и отдельно сообщил порядок оплаты, если
-              она предусмотрена.
+              Участие считается подтверждённым после того, как вы обсудили условия конкретного
+              выезда и получили информацию о стоимости, включённых услугах и порядке
+              оплаты, если она предусмотрена.
             </p>
           </section>
           <section>
-            <h2 className="text-2xl font-semibold">4. Изменения и отмена</h2>
+            <h2 className="text-2xl font-semibold">4. Что может измениться</h2>
             <p className="mt-2 text-muted-foreground">
               Погодные и иные условия могут повлиять на маршрут или время выхода.
               Возможность переноса, отмены и возврата оплаты согласовывается до оплаты и
