@@ -75,8 +75,9 @@ function HomePage() {
               Горы. Реки. Люди.
             </p>
             <h1 className="home-hero__title mt-3 max-w-4xl text-5xl leading-[0.98] font-semibold tracking-normal sm:text-7xl">
-              Давайте откроем{" "}
-              <span className="home-hero__title-accent italic text-sand">Южный Урал.</span>
+              Открывай{" "}
+              <span className="home-hero__title-accent italic text-sand">Южный Урал.</span>{" "}
+              Открывай больше.
             </h1>
             <p className="home-hero__lead mt-6 max-w-2xl text-base leading-relaxed text-graphite-foreground/85 sm:text-lg">
               Пешие маршруты из Белорецка, знакомые вершины и новые тропы, летние сплавы по Белой. Поможем выбрать путешествие по душе, разобраться с подготовкой и продумать детали поездки.
