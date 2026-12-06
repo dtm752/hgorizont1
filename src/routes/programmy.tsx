@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 
 interface Program {
   slug: string;
-  group: "corporate" | "family" | "special";
+  group: "corporate" | "family" | "children" | "special";
   eyebrow: string;
   title: string;
   lead: string;
@@ -95,7 +95,7 @@ const PROGRAMS: Program[] = [
   },
   {
     slug: "social",
-    group: "family",
+    group: "children",
     eyebrow: "Социальный туризм · партнёрские проекты",
     title: "Походы для детей",
     lead: "Образовательные и познавательные выезды для детей, которым важно открыть природу Южного Урала и получить первый опыт настоящего похода.",
@@ -228,10 +228,17 @@ function ProgramsPage() {
             items: PROGRAMS.filter((program) => program.group === "family"),
           },
           {
+            id: "children-programs",
+            eyebrow: "Для детей и подростков",
+            title: "Детские, образовательные и социальные программы",
+            description: "Походы для детей и школьных групп, знакомство с природой и туристскими навыками. Социальные выезды организуются совместно со школами, фондами и другими партнёрами.",
+            items: PROGRAMS.filter((program) => program.group === "children"),
+          },
+          {
             id: "special-programs",
             eyebrow: "Навыки и экспедиции",
             title: "Учиться, исследовать, идти дальше",
-            description: "Школа альпинизма, подготовка к сложным маршрутам и дальние горные путешествия.",
+            description: "Школа альпинизма, подготовка к сложным маршрутам и помощь в организации международных путешествий.",
             items: PROGRAMS.filter((program) => program.group === "special"),
           },
         ].map((section) => (
