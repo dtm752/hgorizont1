@@ -3,6 +3,7 @@ import { ArrowUpRight, Compass, HeartHandshake, ShieldCheck } from "lucide-react
 import { ASSETS, CONTACTS, OG_IMAGE, TRUST_FACTS, SITE_URL } from "@/data/site-data";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 
 export const Route = createFileRoute("/guide")({
   head: () => ({
@@ -80,6 +81,7 @@ function GuidePage() {
       <SiteHeader lang="ru" />
 
       <main className="flex-1">
+        <Breadcrumbs items={[{ label: "О компании" }]} />
         <section className="guide-hero border-b border-border bg-stone-surface py-16 sm:py-20">
           <div className="catalog-hero__inner mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-8 lg:grid-cols-12">
             <div className="guide-portrait-shell lg:col-span-5">
