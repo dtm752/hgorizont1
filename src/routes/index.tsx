@@ -71,10 +71,10 @@ function HomePage() {
             </p>
             <h1 className="home-hero__title mt-3 max-w-4xl text-5xl leading-[0.98] font-semibold tracking-tight sm:text-7xl">
               Открывай Южный Урал.{" "}
-              <span className="italic text-sand">Открывай больше.</span>
+              <span className="home-hero__title-accent italic text-sand">Открывай больше.</span>
             </h1>
             <p className="home-hero__lead mt-6 max-w-xl text-base leading-relaxed text-graphite-foreground/85 sm:text-lg">
-              Ялангас на рассвете, скалы Айгира, тихие плёсы Белой. Пешие маршруты по Южному Уралу и летние сплавы — с вниманием к безопасности, темпу группы и деталям пути.
+              Ялангас на рассвете, скалы Айгира, плёсы Белой. Пешие маршруты и летние сплавы по Южному Уралу — с вниманием к погоде, маршруту и каждому участнику.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-4">
               <a
@@ -88,12 +88,12 @@ function HomePage() {
                 href="#guide"
                 className="inline-flex items-center gap-2 border border-graphite-foreground/40 px-6 py-3.5 text-sm font-medium text-graphite-foreground hover:bg-graphite-foreground/10"
               >
-                <span>Познакомиться с командой</span>
+                <span>О команде</span>
               </a>
             </div>
             <div className="home-hero__facts mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-graphite-foreground/25 pt-4 text-xs text-graphite-foreground/80">
               <p>Белорецк — точка старта</p>
-              <p>Пешие маршруты по Южному Уралу</p>
+              <p>Маршруты Южного Урала</p>
               <p>Летние сплавы по Белой</p>
             </div>
           </div>
@@ -109,7 +109,7 @@ function HomePage() {
                 </h2>
               </div>
               <p className="max-w-md text-sm text-muted-foreground">
-                Выходы из Белорецка круглый год. Даты, стоимость и условия участия уточняются перед каждым выездом с учётом погоды и состава группы.
+                Однодневные выходы из Белорецка круглый год. Даты и условия каждого выезда подтверждаем заранее.
               </p>
             </div>
 
