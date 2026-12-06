@@ -100,6 +100,8 @@ function HomePage() {
           </div>
         </section>
 
+        <TrustSection />
+
         <section id="routes" className="mineral-routes bg-stone-surface py-16 sm:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-8">
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -287,7 +289,6 @@ function HomePage() {
           </div>
         </section>
 
-        <TrustSection />
 
         <section id="kyrgyzstan" className="border-b border-border bg-stone-warm py-14 sm:py-20">
           <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-8 lg:grid-cols-12 lg:items-center">
