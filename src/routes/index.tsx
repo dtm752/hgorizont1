@@ -299,7 +299,7 @@ function HomePage() {
             <div className="lg:col-span-8">
               <p className="editorial-eyebrow text-turquoise">За пределами Южного Урала</p>
               <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">Киргизия — путешествие с партнёрами на месте</h2>
-              <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">Помогаем познакомиться с возможностями поездки в горы Киргизии и обсудить организацию с местными партнёрами. Ориентир по продолжительности — 8–9 дней; маршрут и условия подтверждаются отдельно.</p>
+              <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">Помощь в организации путешествий в Киргизию с партнёрами на месте. Продолжительность, маршрут, даты и условия согласуются с принимающей стороной.</p>
             </div>
             <div className="lg:col-span-4 lg:justify-self-end">
               <Link to="/kyrgyzstan" className="inline-flex items-center gap-2 border border-primary px-5 py-3 text-sm font-medium text-primary transition-colors hover:bg-primary hover:text-primary-foreground">Узнать о направлении <ArrowUpRight className="h-4 w-4" /></Link>
