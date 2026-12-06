@@ -113,7 +113,7 @@ describe("rendered navigation", () => {
       ["/lyudi", "Люди"],
       ["/kyrgyzstan", "Киргизия"],
       ["/napravleniya", "Направления"],
-      ["/guide", "О компании"],
+      ["/guide", "О нас"],
     ] as const;
 
     for (const [path, current] of cases) {
@@ -182,9 +182,14 @@ describe("rendered navigation", () => {
 
     expect(links.some((label) => label.includes("Горы · Реки") && label.includes("Маршруты и сплавы"))).toBe(true);
     expect(links.some((label) => label.includes("Люди") && label.includes("Семьи, дети, команды"))).toBe(true);
-    expect(links.some((label) => label.includes("Киргизия") && label.includes("Путешествия с партнёрами"))).toBe(true);
-    expect(links.some((label) => label.includes("О компании") && label.includes("Опыт и безопасность"))).toBe(true);
+    expect(links.some((label) => label.includes("О нас") && label.includes("Команда и подход"))).toBe(true);
     expect(links.some((label) => label.includes("Контакты") && label.includes("Связаться с организатором"))).toBe(true);
+    const headerLinks = Array.from(document.querySelectorAll("header nav a"));
+    expect(headerLinks.some((link) => link.getAttribute("href")?.includes("/kyrgyzstan"))).toBe(false);
+    expect(headerLinks.some((link) => link.textContent?.includes("О нас"))).toBe(true);
+    const separateDestination = document.querySelector("#footer-beyond-urals");
+    expect(separateDestination?.textContent).toContain("Другие путешествия");
+    expect(separateDestination?.textContent).toContain("Киргизия");
     expect(links.some((label) => label.includes("header.nav."))).toBe(false);
     expect(links).not.toContain("footer.ctaRu");
   });
