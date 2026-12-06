@@ -247,8 +247,8 @@ function TravelCatalogPage() {
                 <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">Многодневные горные путешествия</h2>
               </div>
               <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
-                Готовые маршруты для тех, кто приезжает на Южный Урал не на один выходной.
-                Трансфер, размещение и питание можно собрать в единый пакет.
+                Варианты путешествий для тех, кто приезжает на Южный Урал не на один выходной.
+                Состав маршрута, трансфер, размещение и питание согласуются под группу до подтверждения поездки.
               </p>
             </div>
             <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
