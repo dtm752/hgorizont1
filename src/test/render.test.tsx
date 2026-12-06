@@ -149,7 +149,7 @@ describe("rendered navigation", () => {
   it("keeps the Russian homepage section hierarchy aligned with the English page", async () => {
     await renderAt("/");
     const ids = Array.from(document.querySelectorAll("main section[id]"), (section) => section.id);
-    expect(ids).toEqual(["routes", "river", "multiday", "guide", "gallery", "contacts"]);
+    expect(ids).toEqual(["routes", "river", "multiday", "guide", "gallery", "faq", "contacts"]);
   });
 
   it("shows the expanded demonstration travel catalog and sample prices", async () => {
