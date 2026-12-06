@@ -3,6 +3,7 @@ import { ArrowUpRight, Check } from "lucide-react";
 import { OG_IMAGE, SITE_URL } from "@/data/site-data";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 
 interface Program {
   slug: string;
@@ -197,6 +198,7 @@ function ProgramsPage() {
       <SiteHeader lang="ru" />
 
       <main className="flex-1">
+        <Breadcrumbs items={[{ label: "Люди", to: "/lyudi" }, { label: "Программы" }]} />
         <section className="catalog-hero border-b border-border bg-stone-warm py-16 sm:py-20">
           <div className="catalog-hero__inner mx-auto max-w-7xl px-4 sm:px-8">
             <p className="editorial-eyebrow text-turquoise">Программы · команды · семьи</p>
