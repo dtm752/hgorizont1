@@ -62,10 +62,10 @@ export function SiteFooter({ lang = "ru" }: SiteFooterProps) {
               {t("footer.routes")}
             </p>
             <ul className="mt-4 space-y-2.5 text-sm text-graphite-foreground/80">
-              <li><Link to="/gory" className="hover:text-turquoise-soft">{isEn ? "Mountains" : "Горы"}</Link></li>
-              <li><Link to="/reki" className="hover:text-turquoise-soft">{isEn ? "Rivers" : "Реки"}</Link></li>
-              <li><Link to="/lyudi" className="hover:text-turquoise-soft">{isEn ? "People" : "Люди"}</Link></li>
-              <li><Link to="/kyrgyzstan" className="hover:text-turquoise-soft">{isEn ? "Kyrgyzstan" : "Киргизия"}</Link></li>
+              {!isEn && <li><Link to="/gory" className="hover:text-turquoise-soft">Горы</Link></li>}
+              {!isEn && <li><Link to="/reki" className="hover:text-turquoise-soft">Реки</Link></li>}
+              {!isEn && <li><Link to="/lyudi" className="hover:text-turquoise-soft">Люди</Link></li>}
+              {!isEn && <li><Link to="/kyrgyzstan" className="hover:text-turquoise-soft">Киргизия</Link></li>}
               <li>
                 <Link to="/marshrut-yalangas" className="hover:text-turquoise-soft">
                   {isEn ? t("footer.routeYalangasEn") : t("footer.routeYalangasRu")}
@@ -133,11 +133,13 @@ export function SiteFooter({ lang = "ru" }: SiteFooterProps) {
                   {isEn ? "About the company" : "О компании"}
                 </Link>
               </li>
-              <li>
-                <Link to="/komandnye-programmy" className="hover:text-turquoise-soft">
-                  {isEn ? "Team programmes" : "Командные программы"}
-                </Link>
-              </li>
+              {!isEn && (
+                <li>
+                  <Link to="/komandnye-programmy" className="hover:text-turquoise-soft">
+                    Командные программы
+                  </Link>
+                </li>
+              )}
               <li>
                 <Link to="/podrostki" className="hover:text-turquoise-soft">
                   {isEn ? "Parents & teens" : "Родители и подростки"}
