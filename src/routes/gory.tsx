@@ -76,7 +76,7 @@ function MountainsPage() {
               </Link>
             </div>
             <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 border-t border-graphite-foreground/25 pt-4 text-xs text-graphite-foreground/75">
-              <span>Из Белорецка</span><span>От одного дня до недели</span><span>Круглый год с учётом условий</span>
+              <span>Из Белорецка</span><span>Однодневные и многодневные маршруты</span><span>Круглый год с учётом условий</span>
             </div>
           </div>
         </section>
@@ -85,7 +85,7 @@ function MountainsPage() {
           <div className="mx-auto max-w-7xl px-4 sm:px-8">
             <div className="mb-8 max-w-3xl">
               <p className="editorial-eyebrow text-turquoise">Многодневные путешествия</p>
-              <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">Южный Урал — на два, три или семь дней</h2>
+              <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">Многодневное путешествие собирается под вашу группу</h2>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Можно выбрать знакомство с горами с базой в Белорецке или более насыщенную программу с несколькими хребтами. Детали, логистика и размещение согласуются под состав группы.</p>
             </div>
             <div className="grid gap-5 md:grid-cols-3">
