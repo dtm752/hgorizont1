@@ -154,7 +154,7 @@ async function inspectPage(path, width, height, screenshot = true) {
       vkLinks: document.querySelectorAll('a[href*="vk.ru"]').length,
       desktopNavDisplay: nav ? getComputedStyle(nav).display : "missing",
       desktopNavLinks: nav ? Array.from(nav.querySelectorAll("a")).map((link) => ({
-        label: link.textContent?.replace(/\\s+/g, " ").trim(),
+        label: link.textContent?.replace(/\s+/g, " ").trim(),
         href: link.getAttribute("href"),
         current: link.getAttribute("aria-current"),
         rect: (() => { const r = link.getBoundingClientRect(); return { left: r.left, right: r.right }; })(),
@@ -197,7 +197,7 @@ async function testNavigation() {
     return {
       count: links.length,
       hrefs: links.map((link) => new URL(link.href).pathname.replace("/hgorizont1", "")),
-      labels: links.map((link) => link.textContent?.replace(/\\s+/g, " ").trim()),
+      labels: links.map((link) => link.textContent?.replace(/\s+/g, " ").trim()),
       overlap: links.some((link, index) => index > 0 &&
         links[index - 1].getBoundingClientRect().right > link.getBoundingClientRect().left + 1),
       expected,
@@ -262,7 +262,7 @@ async function testNavigation() {
     const links = Array.from(document.querySelectorAll('header nav:not(#mobile-nav) a'));
     return {
       count: links.length,
-      labels: links.map((link) => link.textContent?.replace(/\\s+/g, " ").trim()),
+      labels: links.map((link) => link.textContent?.replace(/\s+/g, " ").trim()),
       hrefs: links.map((link) => link.getAttribute("href")),
     };
   })()`);
