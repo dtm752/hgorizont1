@@ -4,6 +4,7 @@ import { CONTACTS, DAY_ROUTES, type DayRouteInfo } from "@/data/site-data";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Picture } from "@/components/Picture";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 
 interface RouteDetailPageProps {
   route: DayRouteInfo;
@@ -17,6 +18,7 @@ export function RouteDetailPage({ route }: RouteDetailPageProps) {
       <SiteHeader lang="ru" />
 
       <main className="flex-1">
+        <Breadcrumbs items={[{ label: "Все маршруты", to: "/marshruty" }, { label: route.titleRu }]} />
         <section className="route-detail-hero relative overflow-hidden bg-graphite-deep text-graphite-foreground">
           <Picture
             name={route.imageName}
@@ -29,7 +31,7 @@ export function RouteDetailPage({ route }: RouteDetailPageProps) {
           <div className="hero-scrim absolute inset-0" />
           <div className="route-detail-hero__content relative mx-auto max-w-7xl px-4 py-20 sm:px-8 sm:py-28">
             <Link
-              to="/"
+              to="/marshruty"
               className="inline-flex items-center gap-2 text-xs font-medium tracking-wider text-turquoise-soft uppercase hover:text-graphite-foreground"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
