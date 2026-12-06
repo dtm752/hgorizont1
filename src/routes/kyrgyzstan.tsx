@@ -12,7 +12,7 @@ export const Route = createFileRoute("/kyrgyzstan")({
       {
         name: "description",
         content:
-          "Помогаем обсудить и организовать путешествие в Киргизию с партнёрами на месте. Ориентир по продолжительности — 8–9 дней; маршрут, даты и условия согласуются отдельно.",
+          "Помощь в организации путешествий в Киргизию с партнёрами на месте. Продолжительность, маршрут, даты и условия согласуются с принимающей стороной.",
       },
       { property: "og:title", content: "Киргизия — путешествие с партнёрами" },
       { property: "og:description", content: "Знакомство с возможностями горных путешествий в Киргизии и помощь в организации поездки." },
@@ -43,7 +43,7 @@ function KyrgyzstanPage() {
               Киргизия. <span className="italic text-turquoise-soft">Новый масштаб гор</span>
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-graphite-foreground/85 sm:text-lg">
-              Помогаем познакомиться с возможностями горных путешествий в Киргизии и организовать поездку во взаимодействии с партнёрами на месте. Ориентир по продолжительности — 8–9 дней.
+              Помощь в организации путешествий в Киргизию с партнёрами на месте. Продолжительность, маршрут, даты и условия согласуются с принимающей стороной.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link to="/booking" className="inline-flex items-center gap-2 bg-turquoise px-5 py-3 text-sm font-medium text-accent-foreground hover:bg-turquoise/90">Обсудить поездку <ArrowUpRight className="h-4 w-4" /></Link>
@@ -99,8 +99,8 @@ function KyrgyzstanPage() {
               <div className="md:col-span-8">
                 <p className="editorial-eyebrow text-turquoise">Подготовка дома</p>
                 <h2 className="mt-2 text-2xl font-semibold sm:text-3xl">Можно начать с маршрутов Южного Урала</h2>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Если вы присматриваетесь к более сложным горным путешествиям, обсудим подходящий подготовительный выход на Южном Урале. Его содержание и продолжительность также подбираются отдельно.</p>
-                <Link to="/marshruty/$slug" params={{ slug: "kirgiziya-podgotovka" }} className="mt-4 inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise">Посмотреть подготовительный маршрут <ArrowUpRight className="h-3.5 w-3.5" /></Link>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Если вам хочется отдельно потренироваться или познакомиться с походным бытом на Южном Урале, можно обсудить такой выход. Это самостоятельная возможность, а не обязательное условие поездки в Киргизию.</p>
+                <Link to="/marshruty/$slug" params={{ slug: "kirgiziya-podgotovka" }} className="mt-4 inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise">Обсудить тренировочный выход <ArrowUpRight className="h-3.5 w-3.5" /></Link>
               </div>
               <div className="md:col-span-4">
                 <Link to="/booking" className="inline-flex items-center gap-2 bg-primary px-5 py-3 text-sm font-medium text-primary-foreground hover:bg-turquoise">Обсудить возможности <ArrowUpRight className="h-4 w-4" /></Link>
