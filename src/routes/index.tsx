@@ -75,31 +75,30 @@ function HomePage() {
               Горы. Реки. Люди.
             </p>
             <h1 className="home-hero__title mt-3 max-w-4xl text-5xl leading-[0.98] font-semibold tracking-tight sm:text-7xl">
-              Открывай Южный Урал.{" "}
-              <span className="home-hero__title-accent italic text-sand">Открывай больше.</span>
+              Давайте откроем Южный Урал.
             </h1>
             <p className="home-hero__lead mt-6 max-w-xl text-base leading-relaxed text-graphite-foreground/85 sm:text-lg">
-              Ялангас, скалы Айгира и река Белая. Пешие маршруты и летние сплавы по Южному Уралу — с вниманием к людям, погоде и пути.
+              Пешие маршруты из Белорецка, знакомые вершины и новые тропы, летние сплавы по Белой. Поможем выбрать путешествие по душе, разобраться с подготовкой и продумать детали поездки.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-4">
               <a
                 href="#routes"
                 className="inline-flex items-center gap-3 bg-turquoise px-6 py-3.5 text-sm font-medium text-accent-foreground hover:bg-turquoise/90"
               >
-                <span>Смотреть маршруты</span>
+                <span>Посмотреть маршруты</span>
                 <ArrowUpRight className="h-4 w-4" />
               </a>
-              <a
-                href="#contacts"
-                className="inline-flex items-center gap-2 border border-graphite-foreground/40 px-6 py-3.5 text-sm font-medium text-graphite-foreground hover:bg-graphite-foreground/10"
+              <Link
+                to="/booking"
+                className="hidden items-center gap-2 border border-graphite-foreground/40 px-6 py-3.5 text-sm font-medium text-graphite-foreground hover:bg-graphite-foreground/10 sm:inline-flex"
               >
-                <span>Обсудить поездку</span>
-              </a>
+                <span>Помочь выбрать поездку</span>
+              </Link>
             </div>
             <div className="home-hero__facts mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-graphite-foreground/25 pt-4 text-xs text-graphite-foreground/80">
-              <p>Белорецк — точка старта</p>
+              <p>Стартуем из Белорецка</p>
               <p>Пешие маршруты по Южному Уралу</p>
-              <p>Летние сплавы по Белой</p>
+              <p>Сплавы по Белой с водной командой партнёра</p>
             </div>
           </div>
         </section>
@@ -112,11 +111,11 @@ function HomePage() {
               <div className="catalog-section-heading">
                 <p className="editorial-eyebrow text-turquoise">Однодневные маршруты</p>
                 <h2 className="mt-2 text-4xl font-semibold sm:text-5xl">
-                  Ялангас, Айгир, Яндык
+                  С чего начнём?
                 </h2>
               </div>
-              <p className="max-w-md text-sm text-muted-foreground">
-                Однодневные выходы из Белорецка. Даты и условия каждого маршрута согласуем с учётом погоды и группы.
+              <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
+                Можно отправиться на однодневную прогулку, провести выходные в горах или выбрать путешествие на несколько дней. Посмотрите маршруты — а если сомневаетесь, мы поможем определиться.
               </p>
             </div>
 
@@ -147,13 +146,13 @@ function HomePage() {
                         {route.summaryRu}
                       </p>
                     </div>
-                    <a
-                      href="#contacts"
-                      className="mt-6 inline-flex items-center gap-2 border-t border-border pt-4 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise"
+                    <Link
+                      to={route.slug}
+                      className="mt-6 inline-flex items-center gap-2 border-t border-border pt-4 text-sm font-semibold text-primary hover:text-turquoise"
                     >
-                      <span>Узнать о ближайшем выезде</span>
+                      <span>Подробнее о маршруте</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />
-                    </a>
+                    </Link>
                   </div>
                 </article>
               ))}
@@ -173,10 +172,10 @@ function HomePage() {
           <div className="river-feature__copy flex flex-col justify-center px-4 sm:px-10 lg:col-span-6 lg:px-16">
             <p className="river-feature__kicker editorial-eyebrow text-sand">Река Белая · летний сезон</p>
             <h2 className="mt-3 text-4xl font-semibold sm:text-5xl">
-              Увидеть Урал <span className="italic text-turquoise-soft">с воды.</span>
+              Река Белая — <span className="italic text-turquoise-soft">путешествие в другом ритме.</span>
             </h2>
             <p className="mt-5 max-w-lg text-base leading-relaxed text-graphite-foreground/85">
-              Сплавы по Белой проводит команда нашего партнёра, специализирующаяся на водном туризме. Вместе обсудим участок, даты, состав группы и формат поездки.
+              Сплав — возможность увидеть уральские скалы с воды и провести время на природе. Водную часть поездки проводит наша партнёрская команда. Поможем обсудить формат путешествия, состав группы и организационные детали.
             </p>
             <Link to="/reki" className="mt-6 inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-turquoise-soft uppercase hover:text-sand">
               Открыть направление «Реки» <ArrowUpRight className="h-3.5 w-3.5" />
@@ -205,13 +204,13 @@ function HomePage() {
                       {trip.description}
                     </p>
                   </div>
-                  <a
-                    href="#contacts"
-                    className="mt-6 inline-flex items-center gap-2 border-t border-border pt-4 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise"
+                  <Link
+                    to="/booking"
+                    className="mt-6 inline-flex items-center gap-2 border-t border-border pt-4 text-sm font-semibold text-primary hover:text-turquoise"
                   >
-                    <span>Запросить программу</span>
+                    <span>Обсудить путешествие</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
+                  </Link>
                 </article>
               ))}
             </div>
@@ -329,10 +328,10 @@ function HomePage() {
             <div className="lg:col-span-7">
               <p className="editorial-eyebrow text-sand">Начнём с разговора</p>
               <h2 className="mt-3 text-4xl font-semibold sm:text-5xl">
-                Спланируем путешествие по Южному Уралу
+                Давайте обсудим вашу поездку
               </h2>
-              <p className="mt-4 max-w-xl text-base text-graphite-foreground/80">
-                Обсудим даты, маршрут, состав группы и трансфер — подберём подходящий формат поездки.
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-graphite-foreground/80">
+                Не обязательно заранее знать название маршрута. Расскажите, кто поедет, когда вам удобно и какой отдых вам ближе. Андрей поможет сориентироваться и ответит на вопросы о нагрузке, подготовке, дороге и стоимости.
               </p>
             </div>
             <div className="space-y-3 lg:col-span-5">
