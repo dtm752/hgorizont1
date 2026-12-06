@@ -41,7 +41,7 @@ describe("rendered navigation", () => {
     await renderAt("/");
     const hero = document.querySelector("main > section");
     expect(hero?.querySelector("picture img")).toBeTruthy();
-    expect(hero?.querySelector(".hero-scrim")).toBeTruthy();
+    expect(hero?.querySelector(".home-hero__scrim")).toBeTruthy();
     expect(hero?.querySelector("h1")).toBeTruthy();
     expect(document.querySelectorAll("#routes article").length).toBe(3);
     expect(document.querySelector("#river picture img")).toBeTruthy();
