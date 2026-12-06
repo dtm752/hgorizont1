@@ -15,6 +15,10 @@ const routes = [
   { path: "komandnye-programmy", name: "team-programmes" },
   { path: "guide", name: "about" },
   { path: "kyrgyzstan", name: "kyrgyzstan" },
+  { path: "napravleniya", name: "directions-overview" },
+  { path: "booking", name: "booking" },
+  { path: "inogorodnim", name: "visitors" },
+  { path: "zima", name: "winter" },
 ];
 const viewports = [
   { name: "360x800", width: 360, height: 800 },
@@ -76,6 +80,16 @@ try {
       if (!layout.logoLoaded) errors.push("header logo did not load");
       if (layout.desktopNavVisible && layout.desktopNavLinks !== 4) errors.push(`expected 4 desktop navigation links, got ${layout.desktopNavLinks}`);
       if (layout.desktopNavVisible && layout.desktopNavOverlaps) errors.push("desktop navigation items overlap");
+      if (route.name === "booking") {
+        const contacts = await page.evaluate(() => ({
+          phone: document.querySelectorAll('a[href^="tel:"]').length,
+          vk: document.querySelectorAll('a[href^="https://vk.ru/"]').length,
+          forms: document.querySelectorAll("form").length,
+        }));
+        if (contacts.phone < 1) errors.push("booking page has no working telephone link");
+        if (contacts.vk < 1) errors.push("booking page has no VK contact link");
+        if (contacts.forms !== 0) errors.push("unexpected online form; this site is intentionally direct-contact only");
+      }
       if (pageErrors.length) errors.push(...pageErrors.map((error) => `page error: ${error}`));
 
       const screenshotPath = path.join(outputDir, `${viewport.name}-${route.name}.jpg`);
