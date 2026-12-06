@@ -83,6 +83,8 @@ describe("rendered navigation", () => {
     await renderAt("/gory");
     expect(screen.getByRole("heading", { level: 1, name: /от первой тропы до большого горизонта/i })).toBeTruthy();
     expect(screen.getByText("Ялангас")).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 2, name: /Южный Урал — на два, три или семь дней/i })).toBeTruthy();
+    expect(screen.getByText("Стоимость — по запросу")).toBeTruthy();
 
     await renderAt("/reki");
     expect(screen.getByRole("heading", { level: 1, name: /Увидеть Южный Урал с воды/i })).toBeTruthy();
@@ -99,6 +101,7 @@ describe("rendered navigation", () => {
 
     await renderAt("/komandnye-programmy");
     expect(screen.getByRole("heading", { level: 1, name: /Команда раскрывается в совместном пути/i })).toBeTruthy();
+    expect(screen.getByText(/Когда психологическое сопровождение включено/i)).toBeTruthy();
     expect(screen.getByText(/Сценарий подбирается не по шаблону/i)).toBeTruthy();
   });
 
