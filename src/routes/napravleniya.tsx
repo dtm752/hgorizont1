@@ -13,7 +13,7 @@ export const Route = createFileRoute("/napravleniya")({
       {
         name: "description",
         content:
-          "Три направления «Хрустального горизонта»: горные маршруты, сплавы и путешествия для людей, семей и команд. Отдельно — помощь в организации поездок в Киргизию с партнёрами.",
+          "Выберите основное направление путешествия: горные маршруты, сплавы или программы для семей, детей и команд. Отдельно — помощь в организации поездок в Киргизию с партнёрами на месте.",
       },
       { property: "og:title", content: "Направления путешествий — Хрустальный горизонт" },
       { property: "og:description", content: "Три направления проекта: горы, реки и люди. Международные поездки — отдельно, с партнёрами." },
@@ -67,10 +67,10 @@ function DirectionsIndexPage() {
           <div className="catalog-hero__inner mx-auto max-w-7xl px-4 sm:px-8">
             <p className="editorial-eyebrow text-turquoise">Хрустальный горизонт · направления</p>
             <h1 className="mt-3 max-w-4xl text-4xl leading-[1.05] font-semibold sm:text-6xl">
-              Горы. Реки. <span className="italic text-turquoise">Люди.</span>
+              Какое путешествие <span className="italic text-turquoise">вам ближе?</span>
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Три равноправных направления проекта. Выберите свой путь — на отдельной странице собраны подходящие форматы и способы обсудить поездку.
+              Три самостоятельных направления, объединённых опытом инструктора и вниманием к участникам. Выберите формат — на странице направления собраны подходящие маршруты и программы.
             </p>
           </div>
         </section>
