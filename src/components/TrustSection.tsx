@@ -13,7 +13,7 @@ export function TrustSection() {
           <div className="lg:col-span-5">
             <p className="editorial-eyebrow text-turquoise">Почему мы</p>
             <h2 className="mt-2 text-4xl leading-tight font-semibold sm:text-5xl">
-              Местная команда.{" "}
+              Местная экспертиза.{" "}
               <span className="italic text-turquoise">Личная ответственность.</span>
             </h2>
             <div className="mt-6 flex items-start gap-3 text-sm leading-relaxed text-muted-foreground">
