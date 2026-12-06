@@ -333,7 +333,7 @@ describe("rendered navigation", () => {
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: /Давайте откроем Южный Урал\./i,
+        name: /Открывай Южный Урал\. Открывай больше\./i,
       }),
     ).toBeTruthy();
     expect(document.querySelector(".home-hero__title-accent")?.classList.contains("italic")).toBe(true);
