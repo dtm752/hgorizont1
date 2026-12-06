@@ -183,7 +183,7 @@ describe("rendered navigation", () => {
     expect(ids).toEqual(["directions", "trust", "routes", "river", "multiday", "people-programs", "guide", "kyrgyzstan", "gallery", "faq", "contacts"]);
   });
 
-  it("shows the expanded demonstration travel catalog and sample prices", async () => {
+  it("shows the expanded travel catalogue without unconfirmed prices", async () => {
     await renderAt("/marshruty");
 
     expect(
@@ -199,8 +199,9 @@ describe("rendered navigation", () => {
       }),
     ).toBeTruthy();
     expect(screen.getByText("Медвежий хребет")).toBeTruthy();
-    expect(screen.getByText("от 17 900 ₽")).toBeTruthy();
-    expect(screen.getByText("Цены на сайте — демонстрационные ориентиры за участника.")).toBeTruthy();
+    expect(screen.getAllByText("По запросу").length).toBeGreaterThan(0);
+    expect(screen.getByText(/Стоимость каждого путешествия согласуется отдельно/i)).toBeTruthy();
+    expect(screen.queryByText(/от 17 900 ₽/)).toBeNull();
   });
 
   it("shows the four clear direction entry points on the legacy directions URL", async () => {
