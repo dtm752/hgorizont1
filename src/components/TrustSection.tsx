@@ -12,26 +12,29 @@ export function TrustSection() {
       className="trust-story border-y border-border bg-card py-12 sm:py-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
-        <div className="grid gap-6 border-b border-border pb-7 lg:grid-cols-12 lg:items-end">
+        <div className="grid gap-6 border-b border-border pb-7 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-5">
-            <p className="editorial-eyebrow text-turquoise">Ответственность в деталях</p>
+            <p className="editorial-eyebrow text-turquoise">Наш подход</p>
             <h2 className="mt-2 text-3xl leading-tight font-semibold sm:text-4xl">
-              Местная экспертиза.{" "}
-              <span className="italic text-turquoise">Личная ответственность.</span>
+              В путешествии вы не одни.
             </h2>
           </div>
 
-          <div className="lg:col-span-7 lg:pl-8">
-            <div className="flex items-start gap-3 text-sm leading-relaxed text-muted-foreground">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-turquoise" />
-              <p>
-                Организация путешествий базируется в Белорецке. Перед каждым выездом
-                оцениваем состояние маршрута и прогноз, подбираем темп и состав
-                сопровождения под группу. Пешие маршруты Андрей ведёт лично.
-                Водную часть сплавов обеспечивает команда партнёра,
-                специализирующаяся на водном туризме.
-              </p>
-            </div>
+          <div className="space-y-3 text-sm leading-relaxed text-muted-foreground lg:col-span-7 lg:pl-8">
+            <p>
+              Мы работаем из Белорецка и хорошо знаем Южный Урал. Андрей лично ведёт
+              пешие маршруты, заранее оценивает условия и помогает подобрать подходящий
+              темп для группы.
+            </p>
+            <p>
+              Если вы впервые собираетесь в горы, не нужно заранее разбираться во всех
+              тонкостях. До поездки можно спокойно обсудить маршрут, нагрузку, экипировку
+              и любые вопросы, которые вас волнуют.
+            </p>
+            <p>
+              Сплавы по Белой проводит наша партнёрская команда, специализирующаяся на
+              водном туризме.
+            </p>
           </div>
         </div>
 
