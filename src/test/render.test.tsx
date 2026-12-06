@@ -168,11 +168,18 @@ describe("rendered navigation", () => {
     expect(contactsLink.className).not.toContain("bg-card/60");
   });
 
+  it("links author routes directly to their catalogue section", async () => {
+    await renderAt("/");
+    const authorRoutesLink = Array.from(document.querySelectorAll("footer a")).find(
+      (link) => link.textContent?.trim() === "Авторские маршруты",
+    );
+    expect(authorRoutesLink?.getAttribute("href")).toBe("/marshruty#author-mountains");
+  });
+
   it("shows expanded Russian menu labels, not translation keys", async () => {
     const links = await renderAt("/");
 
-    expect(links.some((label) => label.includes("Горы") && label.includes("Маршруты и походы"))).toBe(true);
-    expect(links.some((label) => label.includes("Реки") && label.includes("Сплавы и водные маршруты"))).toBe(true);
+    expect(links.some((label) => label.includes("Горы · Реки") && label.includes("Маршруты и сплавы"))).toBe(true);
     expect(links.some((label) => label.includes("Люди") && label.includes("Семьи, дети, команды"))).toBe(true);
     expect(links.some((label) => label.includes("Киргизия") && label.includes("Путешествия с партнёрами"))).toBe(true);
     expect(links.some((label) => label.includes("О компании") && label.includes("Опыт и безопасность"))).toBe(true);
