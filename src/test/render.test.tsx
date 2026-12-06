@@ -102,7 +102,7 @@ describe("rendered navigation", () => {
     const routesMenu = links.find((label) => label.includes("Горы · Реки"));
     expect(routesMenu).toBeTruthy();
     expect(routesMenu!.indexOf("Горы · Реки")).toBeLessThan(routesMenu!.indexOf("Маршруты и сплавы"));
-    expect(links.some((label) => label.includes("Люди") && label.includes("Семейные и корпоративные программы"))).toBe(true);
+    expect(links.some((label) => label.includes("Люди") && label.includes("Семья и команды"))).toBe(true);
     expect(links.some((label) => label.includes("Команда") && label.includes("Гиды и партнёры"))).toBe(true);
     expect(links.some((label) => label.includes("header.nav."))).toBe(false);
     expect(links).not.toContain("footer.ctaRu");
