@@ -246,7 +246,7 @@ describe("rendered navigation", () => {
     expect(screen.getByRole("heading", { level: 2, name: "Корпоративные программы" })).toBeTruthy();
     expect(screen.getByRole("heading", { level: 2, name: "Семейные путешествия" })).toBeTruthy();
     expect(screen.getAllByText(/психолог/i).length).toBeGreaterThan(2);
-    expect(screen.getAllByText(/работа психолога/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/психолог — соавтор и ведущий программы/i).length).toBeGreaterThan(0);
   });
 
   it("keeps the mobile action bar aligned with direct contact, not a missing request form", async () => {
