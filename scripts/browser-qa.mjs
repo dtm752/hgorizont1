@@ -256,6 +256,18 @@ async function testNavigation() {
     assert(active, `Mobile active state missing for ${path}`);
   }
 
+  await navigate("/gory");
+  await setViewport(1366, 768);
+  const contactCta = await evaluate(`(() => {
+    const link = document.querySelector('header a[href$="#contacts"]');
+    if (!link) return false;
+    link.click();
+    return true;
+  })()`);
+  assert(contactCta, "Header contact CTA is missing");
+  await waitFor(() => evaluate('location.hash === "#contacts"'), "header contact CTA navigation");
+  assert(await evaluate('document.querySelector("#contacts") !== null'), "Header contact CTA target is missing");
+
   await navigate("/en");
   await setViewport(1366, 768);
   const english = await evaluate(`(() => {
