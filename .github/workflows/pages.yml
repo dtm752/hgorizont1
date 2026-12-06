@@ -63,6 +63,27 @@ jobs:
           echo "prerender ok: $page_count pages; noindex verified on every page"
       - name: Verify internal links
         run: npm run check:links
+      - name: Install temporary browser test runtime
+        run: npm install --no-save --no-package-lock playwright
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run responsive browser audit
+        run: |
+          npm run preview -- --host 127.0.0.1 --port 4173 > /tmp/hgorizont-preview.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:4173/hgorizont1/ > /dev/null; then break; fi
+            sleep 1
+          done
+          curl --fail --silent http://127.0.0.1:4173/hgorizont1/ > /dev/null
+          SITE_PREVIEW_URL=http://127.0.0.1:4173/hgorizont1/ node scripts/visual-audit.mjs
+      - name: Upload visual audit screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-audit-screenshots
+          path: artifacts/visual-audit/
+          if-no-files-found: warn
+          retention-days: 7
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact
