@@ -349,7 +349,7 @@ describe("rendered navigation", () => {
 
   it("shows three core directions and keeps Kyrgyzstan as a separate destination", async () => {
     await renderAt("/napravleniya");
-    expect(screen.getByRole("heading", { level: 1, name: /Горы\. Реки\. Люди\./i })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 1, name: /Какое путешествие вам ближе\?/i })).toBeTruthy();
     expect(screen.getByRole("link", { name: /Горы.*Открыть направление/i })).toBeTruthy();
     expect(screen.getByRole("link", { name: /Реки.*Открыть направление/i })).toBeTruthy();
     expect(screen.getByRole("link", { name: /Люди.*Открыть направление/i })).toBeTruthy();
