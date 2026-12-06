@@ -3,6 +3,7 @@ import { ArrowUpRight, HeartHandshake, Users, Sprout } from "lucide-react";
 import { OG_IMAGE, SITE_URL } from "@/data/site-data";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Picture } from "@/components/Picture";
 
 export const Route = createFileRoute("/lyudi")({
@@ -31,6 +32,7 @@ function PeoplePage() {
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <SiteHeader lang="ru" />
       <main className="flex-1">
+        <Breadcrumbs items={[{ label: "Люди" }]} />
         <section className="relative overflow-hidden border-b border-border bg-graphite text-graphite-foreground">
           <div className="absolute inset-0">
             <Picture name="aigir-real" alt="Участники похода на скалах Южного Урала" sizes="100vw" className="h-full w-full object-cover opacity-35" />
