@@ -78,7 +78,7 @@ function MountainsPage() {
             </div>
             <div className="grid gap-5 md:grid-cols-3">
               {MULTIDAY_TRIPS_RU.filter((trip) => trip.kind === "mountain").map((trip) => (
-                <article key={title} className="mineral-expedition-card flex flex-col border border-border bg-card p-6">
+                <article key={trip.title} className="mineral-expedition-card flex flex-col border border-border bg-card p-6">
                   <p className="text-xs font-semibold tracking-wider text-turquoise uppercase">{trip.duration}</p>
                   <h3 className="mt-3 text-xl font-semibold">{trip.title}</h3>
                   <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{trip.description}</p>
