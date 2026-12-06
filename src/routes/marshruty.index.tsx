@@ -8,6 +8,7 @@ import {
 } from "@/data/site-data";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Picture } from "@/components/Picture";
 
 export const Route = createFileRoute("/marshruty/")({
@@ -72,6 +73,7 @@ function TravelCatalogPage() {
       <SiteHeader lang="ru" />
 
       <main className="flex-1">
+        <Breadcrumbs items={[{ label: "Все маршруты" }]} />
         <section className="catalog-hero border-b border-border bg-stone-surface py-16 sm:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-8">
             <p className="editorial-eyebrow text-turquoise">Маршруты · Горы. Реки.</p>
