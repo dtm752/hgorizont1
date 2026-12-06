@@ -108,6 +108,23 @@ try {
         "obshchiy-marshrut", "team-programmes", "about", "kyrgyzstan",
       ]);
       if (fullPageRoutes.has(route.name) && ["390x844", "1440x900"].includes(viewport.name)) {
+        const brokenImages = await page.evaluate(async () => {
+          const images = [...document.images];
+          images.forEach((img) => { img.loading = "eager"; });
+          const pageHeight = document.documentElement.scrollHeight;
+          for (let y = 0; y < pageHeight; y += Math.max(600, window.innerHeight)) {
+            window.scrollTo(0, y);
+            await new Promise((resolve) => requestAnimationFrame(resolve));
+          }
+          window.scrollTo(0, 0);
+          await Promise.all(images.map((img) => img.decode().catch(() => null)));
+          return images
+            .filter((img) => img.src && img.complete && img.naturalWidth === 0)
+            .map((img) => img.currentSrc || img.src);
+        });
+        if (brokenImages.length) {
+          errors.push(...brokenImages.map((src) => "broken image: " + src));
+        }
         await page.screenshot({
           path: path.join(outputDir, `${viewport.name}-${route.name}-full.jpg`),
           type: "jpeg",
