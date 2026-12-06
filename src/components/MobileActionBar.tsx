@@ -1,4 +1,3 @@
-import { Link } from "@tanstack/react-router";
 import { MessageCircle, Phone } from "lucide-react";
 import { CONTACTS } from "@/data/site-data";
 
