@@ -104,7 +104,7 @@ function PeoplePage() {
                 <p className="editorial-eyebrow text-turquoise">Как строится программа</p>
                 <h3 className="mt-2 text-2xl font-semibold">Сначала знакомство, потом поездка</h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">До выезда семья обсуждает ожидания, готовность, маршрут и нагрузку. После путешествия предусмотрена обратная связь в согласованном формате.</p>
-                <Link to="/podrostki#how-it-works" className="mt-5 inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise">Этапы программы <ArrowUpRight className="h-3.5 w-3.5" /></Link>
+                <Link to="/podrostki" hash="how-it-works" className="mt-5 inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise">Этапы программы <ArrowUpRight className="h-3.5 w-3.5" /></Link>
               </article>
             </div>
           </div>
