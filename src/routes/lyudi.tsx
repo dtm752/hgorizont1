@@ -84,7 +84,8 @@ function PeoplePage() {
                   <div><dt className="text-xs uppercase text-muted-foreground">Форматы</dt><dd className="mt-1 text-sm font-medium">2 дня / 1 ночь или 3 дня / 2 ночи</dd></div>
                   <div><dt className="text-xs uppercase text-muted-foreground">Для кого</dt><dd className="mt-1 text-sm font-medium">Один подросток и взрослый из одной семьи</dd></div>
                 </dl>
-                <p className="mt-4 text-xs leading-relaxed text-muted-foreground">Горный маршрут, психологическая работа и совместные задачи. Участие подростка добровольное; программа не является психотерапией.</p>
+                <p className="mt-4 text-sm leading-relaxed text-muted-foreground">Психолог — соавтор и ведущий программы: разрабатывает психологическую логику и задания, проводит обсуждения и помогает семье сформулировать договорённости. Инструктор отвечает за маршрут и туристическую безопасность.</p>
+                <p className="mt-3 text-xs leading-relaxed text-muted-foreground">Участие подростка добровольное; программа не является психотерапией.</p>
                 <Link to="/podrostki" className="mt-6 inline-flex items-center gap-2 bg-primary px-5 py-3 text-sm font-medium text-primary-foreground hover:bg-turquoise">
                   Открыть программу «Общий маршрут» <ArrowUpRight className="h-4 w-4" />
                 </Link>
