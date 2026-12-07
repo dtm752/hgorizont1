@@ -64,9 +64,11 @@ jobs:
       - name: Verify internal links
         run: npm run check:links
       - name: Install temporary browser test runtime
-        run: npm install --no-save --no-package-lock playwright
+        run: |
+          npm install --prefix "$RUNNER_TEMP/hgorizont-playwright" --no-save --no-package-lock playwright
+          ln -s "$RUNNER_TEMP/hgorizont-playwright/node_modules/playwright" node_modules/playwright
       - name: Install Chromium
-        run: npx playwright install --with-deps chromium
+        run: "$RUNNER_TEMP/hgorizont-playwright/node_modules/.bin/playwright" install --with-deps chromium
       - name: Run responsive browser audit
         run: |
           node scripts/visual-preview-server.mjs > /tmp/hgorizont-preview.log 2>&1 &
