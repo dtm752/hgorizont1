@@ -9,10 +9,10 @@ import { Picture } from "@/components/Picture";
 export const Route = createFileRoute("/komandnye-programmy")({
   head: () => ({
     meta: [
-      { title: "Командные программы и тимбилдинг на Южном Урале — Хрустальный горизонт" },
-      { name: "description", content: "Авторские программы командного взаимодействия в природной среде Южного Урала. Маршрут, совместные задачи и работа ведущих подбираются под цели и состав команды." },
-      { property: "og:title", content: "Командные программы — Хрустальный горизонт" },
-      { property: "og:description", content: "Не просто корпоративный поход, а продуманная программа совместного опыта на природе." },
+      { title: "Корпоративные тимбилдинги на природе Южного Урала — Хрустальный горизонт" },
+      { name: "description", content: "Корпоративные тимбилдинги в Белорецке и окрестностях: активные командные мероприятия, походы и многодневные выезды. Разработка сценария и участие психолога по запросу." },
+      { property: "og:title", content: "Корпоративные тимбилдинги на Южном Урале" },
+      { property: "og:description", content: "Организуем командные выезды на природе: от активного дня до многодневного путешествия." },
       { property: "og:url", content: `${SITE_URL}/komandnye-programmy` },
       { property: "og:type", content: "website" },
       { property: "og:image", content: OG_IMAGE },
@@ -36,11 +36,11 @@ function TeamProgramsPage() {
           </div>
           <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-8 sm:py-24">
             <p className="editorial-eyebrow text-sand">Люди · для организаций и команд</p>
-            <h1 className="mt-3 max-w-4xl text-4xl leading-[1.04] font-semibold sm:text-6xl">Команда раскрывается <span className="italic text-turquoise-soft">в совместном пути</span></h1>
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-graphite-foreground/85 sm:text-lg">Авторские программы командного взаимодействия в природной среде Южного Урала. Маршрут, общие задачи и работа ведущих создают пространство, где можно увидеть, как команда договаривается, распределяет роли и принимает решения.</p>
+            <h1 className="mt-3 max-w-5xl text-4xl leading-[1.04] font-semibold sm:text-6xl">Корпоративные тимбилдинги <span className="italic text-turquoise-soft">на природе Южного Урала</span></h1>
+            <p className="mt-5 max-w-3xl text-base leading-relaxed text-graphite-foreground/85 sm:text-lg">Организуем корпоративные выезды в Белорецке и окрестностях: от активных командных мероприятий и походов до многодневных путешествий. Разработаем программу под вашу компанию. По желанию подключим психолога — от подготовки сценария до участия в проведении. Организацией займёмся мы.</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href={CONTACTS.phonePrimaryHref} className="inline-flex items-center gap-2 bg-turquoise px-5 py-3 text-sm font-medium text-accent-foreground hover:bg-turquoise/90">Обсудить программу для команды <ArrowUpRight className="h-4 w-4" /></a>
-              <Link to="/lyudi" className="inline-flex items-center gap-2 border border-graphite-foreground/40 px-5 py-3 text-sm font-medium text-graphite-foreground hover:bg-graphite-foreground/10">Все программы направления «Люди»</Link>
+              <a href={CONTACTS.phonePrimaryHref} className="inline-flex items-center gap-2 bg-turquoise px-5 py-3 text-sm font-medium text-accent-foreground hover:bg-turquoise/90">Обсудить тимбилдинг <ArrowUpRight className="h-4 w-4" /></a>
+              <a href="#formats" className="inline-flex items-center gap-2 border border-graphite-foreground/40 px-5 py-3 text-sm font-medium text-graphite-foreground hover:bg-graphite-foreground/10">Форматы программ</a>
             </div>
           </div>
         </section>
@@ -90,7 +90,7 @@ function TeamProgramsPage() {
           </div>
         </section>
 
-        <section className="border-y border-border bg-stone-warm py-14 sm:py-20">
+        <section id="formats" className="scroll-mt-24 border-y border-border bg-stone-warm py-14 sm:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-8">
             <div className="mb-8 max-w-3xl">
               <p className="editorial-eyebrow text-turquoise">Два сценария</p>
@@ -130,6 +130,33 @@ function TeamProgramsPage() {
             <p className="mt-5 text-xs leading-relaxed text-muted-foreground">
               Возможные задачи — не гарантированные результаты. Программа не обещает автоматического сплочения коллектива или решения рабочих конфликтов.
             </p>
+          </div>
+        </section>
+
+        <section id="services" className="scroll-mt-24 py-14 sm:py-20">
+          <div className="mx-auto max-w-7xl px-4 sm:px-8">
+            <div className="max-w-3xl">
+              <p className="editorial-eyebrow text-turquoise">Что можно включить</p>
+              <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">Организация выезда — в одной связке</h2>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Состав предложения зависит от задачи, количества участников, сезона и продолжительности. До подтверждения выезда согласуем, какие элементы берём на себя и какие услуги предоставляют отдельные исполнители.</p>
+            </div>
+            <div className="mt-8 grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                ["Сценарий", "Обсуждение задачи компании и разработка программы под участников."],
+                ["Маршрут или площадка", "Подбор места и уровня активности с учётом сезона и возможностей группы."],
+                ["Командные активности", "Совместные задания, распределение ролей, ориентирование и общие задачи."],
+                ["Инструктор", "Сопровождение маршрута, инструктаж и организация туристической безопасности."],
+                ["Психолог по запросу", "Подготовка сценария, упражнения и ведение психологической части в согласованном объёме."],
+                ["Транспорт", "Подбор и согласование трансфера под место и состав выезда."],
+                ["Питание", "Организация питания в рамках согласованного формата."],
+                ["Размещение", "Подбор проживания для программ выходного дня и многодневных путешествий."],
+              ].map(([title, text]) => (
+                <article key={title} className="bg-card p-5 sm:p-6">
+                  <h3 className="font-semibold">{title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
 

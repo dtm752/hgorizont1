@@ -1,5 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight, Check, HeartHandshake, ShieldCheck } from "lucide-react";
+import {
+  ArrowUpRight,
+  Check,
+  Compass,
+  HeartHandshake,
+  ShieldCheck,
+  Users,
+} from "lucide-react";
 import { CONTACTS, OG_IMAGE, SITE_URL } from "@/data/site-data";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -9,10 +16,18 @@ import { Picture } from "@/components/Picture";
 export const Route = createFileRoute("/podrostki")({
   head: () => ({
     meta: [
-      { title: "Общий маршрут — семейное путешествие родителя и подростка | Хрустальный горизонт" },
-      { name: "description", content: "Совместное путешествие родителя и подростка по Южному Уралу с участием психолога и инструктора-проводника. Форматы 2 дня / 1 ночь и 3 дня / 2 ночи, групповое или индивидуальное участие." },
-      { property: "og:title", content: "Общий маршрут — родители и подростки" },
-      { property: "og:description", content: "Путешествие для совместного опыта, общения и новых впечатлений — без принуждения и обещаний терапевтического результата." },
+      { title: "Общий маршрут — программа для подростков и родителей | Хрустальный горизонт" },
+      {
+        name: "description",
+        content:
+          "Авторская программа для подростков и родителей на Южном Урале: совместные маршруты, командные задачи и работа с психологом. Два формата — 2 дня / 1 ночь и 3 дня / 2 ночи.",
+      },
+      { property: "og:title", content: "Общий маршрут. Время услышать друг друга." },
+      {
+        property: "og:description",
+        content:
+          "Совместное путешествие подростка и родителя: горный маршрут, психологическая работа и опыт, который можно продолжить дома.",
+      },
       { property: "og:url", content: `${SITE_URL}/podrostki` },
       { property: "og:type", content: "website" },
       { property: "og:image", content: OG_IMAGE },
@@ -24,11 +39,49 @@ export const Route = createFileRoute("/podrostki")({
 });
 
 const PRINCIPLES = [
-  "Участие подростка добровольное: без его согласия поездка не проводится.",
-  "Никого не заставляют рассказывать личное или обсуждать семейные конфликты.",
-  "От любого упражнения можно отказаться без объяснений.",
-  "Общий разговор в конце программы — только по желанию каждого участника.",
-  "До поездки психолог помогает оценить готовность семьи и понять, подходит ли такой формат.",
+  "Участие подростка добровольное. Одного согласия родителя недостаточно.",
+  "Никого не заставляют рассказывать личное или обсуждать семейные конфликты перед группой.",
+  "От психологического упражнения можно отказаться без объяснений и последствий.",
+  "Участник может сообщить об усталости, тревоге или необходимости остановиться.",
+  "Правила туристической безопасности обязательны для всех, независимо от роли и возраста.",
+];
+
+const DAYS = [
+  {
+    day: "01",
+    title: "Знакомство и первые совместные действия",
+    lead: "Спокойно освоиться, познакомиться с командой и почувствовать себя частью общей группы.",
+    items: [
+      "Встреча, знакомство с программой, размещение и проверка снаряжения.",
+      "Общие правила: уважение, личные границы, право попросить о помощи и отказаться от упражнения.",
+      "Небольшая совместная задача с распределением ролей — без соревнования родителей и подростков.",
+      "Лёгкий прогулочный маршрут, чтобы привыкнуть к движению в группе и оценить темп.",
+      "Вечернее обсуждение дня с психологом — только в комфортном для участников формате.",
+    ],
+  },
+  {
+    day: "02",
+    title: "Общий маршрут и командное действие",
+    lead: "Пройти подобранный под группу маршрут и попробовать решать задачи вместе.",
+    items: [
+      "Утренний сбор, оценка самочувствия, проверка экипировки и обсуждение плана.",
+      "Основной маршрут с остановками и возможностью изменить план по погоде и состоянию группы.",
+      "Безопасные командные задачи: распределение ролей, совместное планирование, просьба о помощи и смена ролей.",
+      "Разговор с психологом после выхода на безопасное место: что помогало договариваться и что участники заметили друг в друге.",
+      "Спокойное завершение дня и подведение промежуточных итогов.",
+    ],
+  },
+  {
+    day: "03",
+    title: "Осмысление и возвращение домой",
+    lead: "Собрать опыт поездки и договориться о небольших шагах, которые семья захочет попробовать в обычной жизни.",
+    items: [
+      "Короткая совместная задача и итоговый маршрут или прогулка — по состоянию группы.",
+      "Индивидуальная рефлексия: что я заметил в себе и другом, что получилось вместе.",
+      "Две-три реалистичные семейные договорённости — только добровольно и без навязанных решений.",
+      "Общее завершение, обратная связь и возвращение.",
+    ],
+  },
 ];
 
 function FamilyRoutePage() {
@@ -37,56 +90,130 @@ function FamilyRoutePage() {
       <SiteHeader lang="ru" />
       <main className="flex-1">
         <Breadcrumbs items={[{ label: "Люди", to: "/lyudi" }, { label: "Общий маршрут" }]} />
+
         <section className="program-detail-hero relative overflow-hidden border-b border-border bg-graphite text-graphite-foreground">
           <div className="absolute inset-0">
-            <Picture name="gallery-1" alt="Природный ландшафт Южного Урала — место для совместного путешествия" sizes="100vw" className="h-full w-full object-cover opacity-35" />
+            <Picture
+              name="gallery-1"
+              alt="Горный ландшафт Южного Урала — пространство для общего семейного путешествия"
+              sizes="100vw"
+              className="h-full w-full object-cover opacity-35"
+            />
             <div className="absolute inset-0 bg-gradient-to-r from-graphite-deep/95 via-graphite-deep/75 to-graphite-deep/35" />
           </div>
           <div className="program-detail-hero__inner relative mx-auto max-w-7xl px-4 py-16 sm:px-8 sm:py-24">
-            <p className="editorial-eyebrow text-sand">Семейная программа · родители и подростки</p>
-            <h1 className="mt-3 max-w-4xl text-4xl leading-[1.03] font-semibold sm:text-6xl">Общий маршрут. <span className="italic text-turquoise-soft">Время быть рядом.</span></h1>
-            <p className="mt-6 max-w-2xl text-base leading-relaxed text-graphite-foreground/85 sm:text-lg">Совместное путешествие, в котором дорога, общие задачи и новые впечатления создают возможность для более внимательного взаимодействия родителя и подростка. Это профессионально организованная программа совместного опыта, а не обещание психологического результата.</p>
+            <p className="editorial-eyebrow text-sand">Флагман направления «Люди» · подростки и родители</p>
+            <h1 className="mt-3 max-w-4xl text-4xl leading-[1.03] font-semibold sm:text-6xl">
+              Общий маршрут. <span className="italic text-turquoise-soft">Время услышать друг друга.</span>
+            </h1>
+            <p className="mt-6 max-w-3xl text-base leading-relaxed text-graphite-foreground/85 sm:text-lg">
+              Авторская программа для подростков и родителей на Южном Урале. Совместные маршруты, командные задачи и работа с психологом помогают по-новому взглянуть друг на друга, попробовать договариваться и провести время вместе вне привычной обстановки.
+            </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href={CONTACTS.phonePrimaryHref} className="inline-flex items-center gap-2 bg-turquoise px-5 py-3 text-sm font-medium text-accent-foreground hover:bg-turquoise/90">Обсудить программу <ArrowUpRight className="h-4 w-4" /></a>
-              <Link to="/lyudi" className="inline-flex items-center gap-2 border border-graphite-foreground/40 px-5 py-3 text-sm font-medium text-graphite-foreground hover:bg-graphite-foreground/10">Все программы для людей и семей</Link>
+              <a
+                href={CONTACTS.phonePrimaryHref}
+                className="inline-flex min-h-12 items-center gap-2 bg-turquoise px-5 py-3 text-sm font-medium text-accent-foreground hover:bg-turquoise/90"
+              >
+                Обсудить участие <ArrowUpRight className="h-4 w-4" />
+              </a>
+              <a
+                href="#how-it-works"
+                className="inline-flex min-h-12 items-center gap-2 border border-graphite-foreground/40 px-5 py-3 text-sm font-medium text-graphite-foreground hover:bg-graphite-foreground/10"
+              >
+                Как проходит программа
+              </a>
             </div>
             <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 border-t border-graphite-foreground/25 pt-4 text-xs text-graphite-foreground/75">
-              <span>2 дня / 1 ночь</span><span>3 дня / 2 ночи</span><span>Групповой и индивидуальный формат</span>
+              <span>2 дня / 1 ночь</span>
+              <span>3 дня / 2 ночи · основной формат</span>
+              <span>Белорецк и Южный Урал</span>
             </div>
           </div>
         </section>
 
         <section className="py-14 sm:py-20">
-          <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-8 lg:grid-cols-12">
+          <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-8 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-7">
               <HeartHandshake className="h-6 w-6 text-turquoise" />
               <p className="editorial-eyebrow mt-4 text-turquoise">Для кого</p>
-              <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">Для родителя и подростка, которые хотят пройти путь вместе</h2>
-              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">Программа подойдёт тем, кому хочется провести время вне привычных ролей и повседневной спешки, попробовать совместные задачи и получить общий опыт в природной среде.</p>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Возраст подростка не определяется только цифрой: до согласования формата обсуждаются зрелость, готовность и интерес обоих участников. Участие подростка возможно только при его добровольном согласии.</p>
+              <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">
+                Для семей, которым хочется снова быть командой
+              </h2>
+              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+                «Общий маршрут» подойдёт подросткам и родителям, которым важно лучше понимать друг друга, научиться действовать вместе и найти новые точки соприкосновения. Не обязательно ждать серьёзного конфликта: иногда семье просто хочется выйти из привычного расписания и побыть вместе по-другому.
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                Здесь не пытаются «переделать» подростка, не читают нотаций и не оценивают семью. Участники получают общий опыт, в котором можно попробовать новые способы взаимодействия — в своём темпе и с уважением к личным границам.
+              </p>
             </div>
             <aside className="border border-border bg-stone-warm p-6 sm:p-8 lg:col-span-5">
-              <p className="editorial-eyebrow text-turquoise">Подготовка семьи</p>
-              <h3 className="mt-2 text-xl font-semibold">Сначала знакомство и оценка готовности</h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">До поездки проходит предварительная встреча с психологом. На ней обсуждаются ожидания, особенности участников, границы и соответствие программы ситуации семьи.</p>
-              <p className="mt-3 border-t border-border pt-4 text-xs leading-relaxed text-muted-foreground">Если участникам нужна профильная психологическая или медицинская помощь, туристическая программа не заменяет её и может не подойти.</p>
+              <p className="editorial-eyebrow text-turquoise">Ориентир пилотной группы</p>
+              <h3 className="mt-2 text-xl font-semibold">Небольшая группа семей</h3>
+              <dl className="mt-4 space-y-4">
+                <div className="border-b border-border pb-3">
+                  <dt className="text-xs text-muted-foreground">Предлагаемый состав</dt>
+                  <dd className="mt-1 text-base font-semibold">4–6 семей</dd>
+                  <p className="mt-1 text-xs leading-relaxed text-muted-foreground">Один подросток и один родитель или другой законный представитель от семьи.</p>
+                </div>
+                <div className="border-b border-border pb-3">
+                  <dt className="text-xs text-muted-foreground">Рекомендуемый возраст для пилота</dt>
+                  <dd className="mt-1 text-base font-semibold">13–17 лет</dd>
+                  <p className="mt-1 text-xs leading-relaxed text-muted-foreground">Возрастной состав и окончательные критерии участия утверждают психолог и инструктор после оценки маршрута и группы.</p>
+                </div>
+                <div>
+                  <dt className="text-xs text-muted-foreground">Принцип участия</dt>
+                  <dd className="mt-1 text-base font-semibold">Добровольно для подростка и взрослого</dd>
+                </div>
+              </dl>
             </aside>
           </div>
         </section>
 
         <section className="border-y border-border bg-stone-warm py-14 sm:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-8">
-            <p className="editorial-eyebrow text-turquoise">Как проходит путешествие</p>
-            <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">Общий опыт складывается из нескольких частей</h2>
-            <div className="mt-8 grid gap-px border border-border bg-border md:grid-cols-2 lg:grid-cols-4">
+            <div className="max-w-3xl">
+              <p className="editorial-eyebrow text-turquoise">Почему это устроено иначе</p>
+              <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">Три части одной общей работы</h2>
+            </div>
+            <div className="mt-8 grid gap-px border border-border bg-border md:grid-cols-3">
+              <article className="bg-card p-6 sm:p-8">
+                <Compass className="h-5 w-5 text-turquoise" />
+                <h3 className="mt-4 text-xl font-semibold">Горы и практическое действие</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                  В новой обстановке нужно взаимодействовать, распределять роли, принимать решения и помогать друг другу. Маршрут и нагрузка подбираются не ради испытания, а под возможности группы.
+                </p>
+              </article>
+              <article className="bg-card p-6 sm:p-8">
+                <HeartHandshake className="h-5 w-5 text-turquoise" />
+                <h3 className="mt-4 text-xl font-semibold">Психология как часть методики</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                  Психолог участвует в разработке сценария, готовит задания, наблюдает за взаимодействием и помогает спокойно осмыслить полученный опыт. Это не отдельная лекция и не формальное присутствие.
+                </p>
+              </article>
+              <article className="bg-card p-6 sm:p-8">
+                <Users className="h-5 w-5 text-turquoise" />
+                <h3 className="mt-4 text-xl font-semibold">Продолжение в обычной жизни</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                  В завершение семья может сформулировать небольшие договорённости, которые захочет попробовать дома. После поездки предусмотрена обратная связь, чтобы вернуться к этому опыту.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="how-it-works" className="scroll-mt-24 py-14 sm:py-20">
+          <div className="mx-auto max-w-7xl px-4 sm:px-8">
+            <p className="editorial-eyebrow text-turquoise">Путь семьи</p>
+            <h2 className="mt-2 max-w-3xl text-3xl font-semibold sm:text-4xl">Программа начинается до поездки и продолжается после</h2>
+            <div id="stages" className="mt-8 grid gap-px border border-border bg-border md:grid-cols-2 lg:grid-cols-4">
               {[
-                ["Знакомство", "Психолог и инструктор помогают участникам разобраться в программе, правилах, нагрузке и ожиданиях."],
-                ["Дорога и маршрут", "Дневные выходы на природу, остановки и общие задачи. Темп и маршрут выбираются под состав семьи."],
-                ["Время вместе", "Комфортная база размещения и пространство для отдыха. Автономная палаточная ночёвка не является обязательным условием."],
-                ["Продолжение", "Через 7–14 дней после программы предусмотрена онлайн-встреча с психологом, чтобы спокойно вернуться к опыту путешествия."],
-              ].map(([title, text], index) => (
-                <article key={title} className="bg-card p-6">
-                  <span className="font-display text-3xl text-sand">0{index + 1}</span>
+                ["01", "Знакомство", "Отдельно обсуждаем ожидания и вопросы родителя и подростка. Важно понять, подходит ли семье групповой формат и хочет ли подросток участвовать."],
+                ["02", "Подготовка", "Согласуем маршрут, нагрузку, размещение, питание, транспорт, экипировку, правила и необходимые документы."],
+                ["03", "Путешествие", "Проходим маршрут, выполняем добровольные совместные задания, отдыхаем и обсуждаем опыт с психологом."],
+                ["04", "Обратная связь", "В проектную модель заложены онлайн-встреча через 7–10 дней и итоговая обратная связь через 3–4 недели. Формат и участие специалиста подтверждаются до согласования поездки."],
+              ].map(([number, title, text]) => (
+                <article key={number} className="bg-card p-6">
+                  <span className="font-display text-3xl text-sand">{number}</span>
                   <h3 className="mt-3 text-lg font-semibold">{title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p>
                 </article>
@@ -95,67 +222,207 @@ function FamilyRoutePage() {
           </div>
         </section>
 
-        <section className="py-14 sm:py-20">
-          <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-8 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <p className="editorial-eyebrow text-turquoise">Два формата</p>
-              <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">Продолжительность выбирается под участников</h2>
-              <div className="mt-6 grid gap-5 sm:grid-cols-2">
-                <article className="border border-border bg-card p-6">
-                  <p className="editorial-eyebrow text-turquoise">Короткое путешествие</p>
-                  <h3 className="mt-2 text-2xl font-semibold">2 дня / 1 ночь</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Знакомство с программой, совместный дневной маршрут и время для отдыха и общения на базе размещения.</p>
-                </article>
-                <article className="border border-border bg-card p-6">
-                  <p className="editorial-eyebrow text-turquoise">Расширенный формат</p>
-                  <h3 className="mt-2 text-2xl font-semibold">3 дня / 2 ночи</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Больше времени для нескольких дневных выходов, совместных задач и спокойного ритма путешествия.</p>
-                </article>
-              </div>
-              <p className="mt-5 text-sm leading-relaxed text-muted-foreground">Оба формата можно согласовать для небольшой группы или индивидуально для одной семьи. Район Белорецка, размещение, маршруты и логистика подбираются при подготовке программы.</p>
+        <section id="program-schedule" className="border-y border-border bg-stone-warm py-14 sm:py-20">
+          <div className="mx-auto max-w-7xl px-4 sm:px-8">
+            <div className="max-w-3xl">
+              <p className="editorial-eyebrow text-turquoise">Сценарий поездки</p>
+              <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">Что происходит на общем маршруте</h2>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                Ниже — основа программы. Точный маршрут, порядок блоков, продолжительность переходов и задания утверждаются для конкретного заезда после совместной подготовки психолога и инструктора.
+              </p>
             </div>
-            <aside className="border border-border bg-stone-warm p-6 sm:p-8 lg:col-span-5">
+            <div className="mt-8 space-y-4">
+              {DAYS.map((day) => (
+                <article key={day.day} className="grid gap-5 border border-border bg-card p-6 sm:grid-cols-12 sm:p-8">
+                  <div className="sm:col-span-2">
+                    <span className="font-display text-5xl text-sand">{day.day}</span>
+                    <p className="mt-1 text-xs uppercase tracking-wider text-muted-foreground">День</p>
+                  </div>
+                  <div className="sm:col-span-10">
+                    <h3 className="text-xl font-semibold sm:text-2xl">{day.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{day.lead}</p>
+                    <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+                      {day.items.map((item) => (
+                        <li key={item} className="flex items-start gap-2 text-sm leading-relaxed text-foreground/85">
+                          <Check className="mt-1 h-4 w-4 shrink-0 text-turquoise" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="py-14 sm:py-20">
+          <div className="mx-auto max-w-7xl px-4 sm:px-8">
+            <div className="max-w-3xl">
+              <p className="editorial-eyebrow text-turquoise">Два формата</p>
+              <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">Можно начать с короткого пути или выбрать расширенный</h2>
+            </div>
+            <div className="mt-8 grid gap-5 lg:grid-cols-2">
+              <article className="border border-border bg-card p-6 sm:p-8">
+                <p className="editorial-eyebrow text-turquoise">Формат знакомства</p>
+                <h3 className="mt-2 text-2xl font-semibold">2 дня / 1 ночь</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                  Короткая программа для первого совместного опыта: знакомство, базовые командные задачи, один основной дневной маршрут и итоговое обсуждение. Содержание психологической работы адаптируется к продолжительности.
+                </p>
+                <p className="mt-5 border-t border-border pt-4 text-xs leading-relaxed text-muted-foreground">
+                  Подходит для знакомства с методикой. Состав группы, размещение и конкретный маршрут согласуются отдельно.
+                </p>
+              </article>
+              <article className="border border-turquoise bg-stone-warm p-6 sm:p-8">
+                <p className="editorial-eyebrow text-turquoise">Основной расширенный формат</p>
+                <h3 className="mt-2 text-2xl font-semibold">3 дня / 2 ночи</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                  Рекомендуемая модель флагмана: больше времени для знакомства, нескольких этапов совместного действия, спокойной рефлексии и семейных договорённостей. Не требуется искусственно увеличивать физическую нагрузку.
+                </p>
+                <p className="mt-5 border-t border-border pt-4 text-xs leading-relaxed text-muted-foreground">
+                  Этот формат предлагается как основной для пилотной проверки методики.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section className="border-y border-border bg-stone-warm py-14 sm:py-20">
+          <div className="mx-auto max-w-7xl px-4 sm:px-8">
+            <p className="editorial-eyebrow text-turquoise">Кто будет рядом</p>
+            <h2 className="mt-2 max-w-3xl text-3xl font-semibold sm:text-4xl">Психолог и инструктор разрабатывают программу вместе</h2>
+            <div className="mt-8 grid gap-5 md:grid-cols-2">
+              <article className="border border-border bg-card p-6 sm:p-8">
+                <HeartHandshake className="h-5 w-5 text-turquoise" />
+                <h3 className="mt-3 text-xl font-semibold">Ведущий психолог</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                  Участвует в разработке психологической логики программы, подготавливает упражнения, проводит предварительные беседы, наблюдает за взаимодействием группы, ведёт обсуждения и помогает семье сформулировать дальнейшие договорённости.
+                </p>
+              </article>
+              <article className="border border-border bg-card p-6 sm:p-8">
+                <Compass className="h-5 w-5 text-turquoise" />
+                <h3 className="mt-3 text-xl font-semibold">Главный инструктор-проводник</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                  Подбирает маршрут и нагрузку, готовит план движения, оценивает погодные и маршрутные условия, отвечает за инструктаж, снаряжение и туристическую безопасность. Психологические задания согласуются с ним заранее.
+                </p>
+              </article>
+            </div>
+            <div className="mt-5 grid gap-5 md:grid-cols-3">
+              {[
+                ["Психолог-супервизор", "Для пилотного этапа рекомендуется второй специалист: независимая оценка методики, разбор сложных ситуаций и супервизия."],
+                ["Второй инструктор", "В пилотном выездном формате предусматривается второй инструктор: замыкание группы, контроль темпа и помощь участникам."],
+                ["Координатор", "Организационная связь с родителями, документы, транспорт, размещение, питание и координация контрольных точек."],
+              ].map(([title, text]) => (
+                <article key={title} className="border border-border bg-card p-5">
+                  <h3 className="font-semibold">{title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p>
+                </article>
+              ))}
+            </div>
+            <p className="mt-5 text-xs leading-relaxed text-muted-foreground">
+              Имена, образование, квалификация и опыт конкретных специалистов публикуются только после подтверждения. Состав команды каждого выезда сообщается семье до оформления участия.
+            </p>
+          </div>
+        </section>
+
+        <section className="py-14 sm:py-20">
+          <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-8 lg:grid-cols-12">
+            <div className="lg:col-span-7">
               <ShieldCheck className="h-6 w-6 text-turquoise" />
-              <p className="editorial-eyebrow mt-4 text-turquoise">Кто ведёт программу</p>
-              <h3 className="mt-2 text-xl font-semibold">Психолог и инструктор-проводник — два равноправных ведущих</h3>
-              <p className="mt-3 text-sm leading-relaxed text-foreground/85"><strong>Психолог</strong> — соавтор программы и ведущий психологической части: предварительная оценка готовности, упражнения, границы взаимодействия и постсопровождение.</p>
-              <p className="mt-3 text-sm leading-relaxed text-foreground/85"><strong>Инструктор-проводник</strong> отвечает за маршрут, погоду, транспорт, размещение, питание, снаряжение и организацию безопасности путешествия.</p>
-              <p className="mt-4 border-t border-border pt-4 text-xs leading-relaxed text-muted-foreground">Конкретный состав команды и содержание программы подтверждаются до согласования поездки.</p>
+              <p className="editorial-eyebrow mt-4 text-turquoise">Безопасность и забота</p>
+              <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">Сначала возможности участников — потом маршрут</h2>
+              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+                До каждого выезда инструктор должен подготовить паспорт конкретного маршрута и план безопасности: сложные участки, точки отдыха и схода, погодные ограничения, связь, варианты эвакуации и действия при ухудшении самочувствия. Маршрут можно изменить или отменить, если условия этого требуют.
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                До подтверждения участия обсуждаются физическая готовность, возможные ограничения и нужные условия сопровождения. Медицинские и чувствительные психологические сведения не собираются через публичные сообщения.
+              </p>
+            </div>
+            <aside className="border border-border bg-card p-6 sm:p-8 lg:col-span-5">
+              <h3 className="text-xl font-semibold">Что важно для участия</h3>
+              <ul className="mt-4 space-y-3">
+                {PRINCIPLES.map((principle) => (
+                  <li key={principle} className="flex items-start gap-3 text-sm leading-relaxed text-foreground/85">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-turquoise" />
+                    <span>{principle}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-5 border-t border-border pt-4 text-xs leading-relaxed text-muted-foreground">
+                Программа не является диагностикой, психотерапией или лечением. Она не гарантирует примирения, изменения поведения или решения семейных конфликтов.
+              </p>
             </aside>
           </div>
         </section>
 
         <section className="border-y border-border bg-stone-warm py-14 sm:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-8">
-            <p className="editorial-eyebrow text-turquoise">Добровольность и границы</p>
-            <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">Без давления и обязательных откровений</h2>
-            <div className="mt-7 grid gap-3 sm:grid-cols-2">
-              {PRINCIPLES.map((principle) => (
-                <div key={principle} className="flex items-start gap-3 border border-border bg-card p-4 text-sm leading-relaxed text-foreground/85">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-turquoise" /><span>{principle}</span>
-                </div>
+            <p className="editorial-eyebrow text-turquoise">Что может остаться после</p>
+            <h2 className="mt-2 max-w-3xl text-3xl font-semibold sm:text-4xl">Не обещание перемен, а опыт, к которому можно вернуться</h2>
+            <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                "Общий опыт и воспоминания, созданные вместе.",
+                "Попытка новых способов договариваться и просить о помощи.",
+                "Более ясное понимание личных границ и потребностей.",
+                "Небольшие семейные договорённости, выбранные самими участниками.",
+              ].map((item) => (
+                <div key={item} className="border border-border bg-card p-5 text-sm leading-relaxed text-foreground/85">{item}</div>
               ))}
             </div>
-            <p className="mt-5 max-w-3xl text-xs leading-relaxed text-muted-foreground">«Общий маршрут» — развивающая программа совместного опыта, не психотерапия, не диагностика и не способ лечения семейных конфликтов. Она не гарантирует примирения или изменения отношений.</p>
+            <p className="mt-5 text-xs leading-relaxed text-muted-foreground">
+              Это возможные результаты совместного опыта, а не гарантированный эффект. Обратная связь после поездки включается в согласованный сценарий и подтверждается до участия.
+            </p>
           </div>
         </section>
 
-        <section className="py-14 sm:py-20">
+        <section id="participation" className="scroll-mt-24 py-14 sm:py-20">
           <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-8 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <p className="editorial-eyebrow text-turquoise">Организация</p>
-              <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">База в районе Белорецка и дневные выходы на природу</h2>
-              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">Базовая концепция пилота — комфортное размещение и маршруты на природе в течение дня. Мы не делаем обязательными автономный поход и ночёвку в палатках. Транспорт, питание, размещение и точная программа согласуются под выбранный формат.</p>
+              <p className="editorial-eyebrow text-turquoise">Как попасть на программу</p>
+              <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">Сначала разговор — не автоматическое бронирование</h2>
+              <ol className="mt-6 space-y-4">
+                {[
+                  "Родитель связывается с организатором и получает первичную информацию.",
+                  "Семья знакомится с программой; отдельно выясняется желание подростка участвовать.",
+                  "Психолог обсуждает с семьёй ожидания и соответствие группового формата ситуации.",
+                  "Инструктор подбирает маршрут и оценивает нагрузку и организационные условия.",
+                  "Семья получает подтверждённый состав команды, сценарий, условия и список документов.",
+                  "Участие оформляется только при согласии законного представителя и добровольном согласии подростка.",
+                ].map((step, index) => (
+                  <li key={step} className="flex gap-4 text-sm leading-relaxed">
+                    <span className="font-display text-xl text-sand">0{index + 1}</span>
+                    <span>{step}</span>
+                  </li>
+                ))}
+              </ol>
             </div>
-            <aside className="border border-border bg-card p-6 lg:col-span-5">
-              <p className="editorial-eyebrow text-turquoise">Следующий шаг</p>
-              <h3 className="mt-2 text-xl font-semibold">Обсудить, подойдёт ли программа вашей семье</h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Сначала расскажите о составе семьи и ожиданиях. Далее можно согласовать предварительную встречу с психологом и обсудить подходящий формат.</p>
-              <div className="mt-5 flex flex-wrap gap-3">
-                <a href={CONTACTS.phonePrimaryHref} className="inline-flex items-center border border-border px-4 py-2.5 text-sm font-medium">{CONTACTS.phonePrimary}</a>
-                <a href={CONTACTS.vkUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground hover:bg-turquoise">Написать в VK <ArrowUpRight className="h-4 w-4" /></a>
+            <aside className="border border-border bg-graphite p-6 text-graphite-foreground sm:p-8 lg:col-span-5">
+              <p className="editorial-eyebrow text-sand">Обсудить участие</p>
+              <h3 className="mt-2 text-2xl font-semibold">Расскажите, какой формат рассматриваете</h3>
+              <p className="mt-3 text-sm leading-relaxed text-graphite-foreground/80">
+                Для первого разговора достаточно имени родителя и удобного способа связи. Не отправляйте в открытые сообщения диагнозы, медицинские сведения или подробности семейных конфликтов.
+              </p>
+              <div className="mt-6 flex flex-col gap-3">
+                <a href={CONTACTS.phonePrimaryHref} className="inline-flex items-center justify-between border border-graphite-foreground/30 px-4 py-3 text-sm font-medium hover:border-turquoise-soft">
+                  <span>{CONTACTS.phonePrimary}</span><ArrowUpRight className="h-4 w-4" />
+                </a>
+                <a href={CONTACTS.vkUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-between bg-turquoise px-4 py-3 text-sm font-medium text-accent-foreground hover:bg-turquoise/90">
+                  <span>Написать во ВКонтакте</span><ArrowUpRight className="h-4 w-4" />
+                </a>
               </div>
+              <p className="mt-5 border-t border-graphite-foreground/20 pt-4 text-xs leading-relaxed text-graphite-foreground/65">
+                Стоимость, даты, доступность специалистов, размещение и состав услуг сообщаются после уточнения запроса. На странице нет автоматического бронирования.
+              </p>
             </aside>
+          </div>
+        </section>
+
+        <section className="border-t border-border py-8">
+          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 sm:px-8">
+            <p className="text-sm text-muted-foreground">Другие программы направления «Люди»</p>
+            <Link to="/lyudi" className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-turquoise">
+              Все программы <ArrowUpRight className="h-4 w-4" />
+            </Link>
           </div>
         </section>
       </main>

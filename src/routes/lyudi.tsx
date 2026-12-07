@@ -52,7 +52,7 @@ function PeoplePage() {
               Совместный опыт на природе — для родителей и подростков, детей, друзей и рабочих команд. Формат программы подбирается под возраст, состав группы и задачу поездки.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#family-programs" className="inline-flex items-center gap-2 bg-turquoise px-5 py-3 text-sm font-medium text-accent-foreground hover:bg-turquoise/90">Семейные программы <ArrowUpRight className="h-4 w-4" /></a>
+              <a href="#obshchiy-marshrut" className="inline-flex items-center gap-2 bg-turquoise px-5 py-3 text-sm font-medium text-accent-foreground hover:bg-turquoise/90">Общий маршрут <ArrowUpRight className="h-4 w-4" /></a>
               <a href="#team-programs" className="inline-flex items-center gap-2 border border-graphite-foreground/40 px-5 py-3 text-sm font-medium text-graphite-foreground hover:bg-graphite-foreground/10">Командные программы</a>
             </div>
           </div>
@@ -66,28 +66,45 @@ function PeoplePage() {
               <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">Время вместе — за пределами привычного расписания</h2>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Не все семейные поездки должны быть испытанием на выносливость. Можно выбрать мягкий маршрут, образовательный выход или специально разработанную программу для родителя и подростка.</p>
             </div>
-            <div className="grid gap-6 md:grid-cols-2">
-              <article id="obshchiy-marshrut" className="scroll-mt-24 border border-border bg-card">
-                <Picture name="gallery-1" alt="Долина реки Белой в Южном Урале" sizes="(min-width: 768px) 50vw, 100vw" className="aspect-[16/9] w-full object-cover" />
-                <div className="p-6 sm:p-8">
-                  <p className="editorial-eyebrow text-turquoise">Флагманская семейная программа</p>
-                  <h3 className="mt-2 text-2xl font-semibold sm:text-3xl">{familyProgram.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{familyProgram.lead}</p>
-                  <dl className="mt-5 grid gap-3 border-y border-border py-4 sm:grid-cols-2">
-                    <div><dt className="text-xs uppercase text-muted-foreground">Продолжительность и формат</dt><dd className="mt-1 text-sm font-medium">{familyProgram.format}</dd></div>
-                    <div><dt className="text-xs uppercase text-muted-foreground">Для кого</dt><dd className="mt-1 text-sm font-medium">{familyProgram.forWhom}</dd></div>
-                  </dl>
-                  <Link to={familyProgram.detailPath ?? "/booking"} className="mt-5 inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise">О программе «{familyProgram.title}» <ArrowUpRight className="h-3.5 w-3.5" /></Link>
-                </div>
-              </article>
-              <article className="border border-border bg-card">
+            <article id="obshchiy-marshrut" className="scroll-mt-24 grid overflow-hidden border border-turquoise bg-stone-warm lg:grid-cols-12">
+              <div className="relative min-h-[260px] lg:col-span-5">
+                <Picture
+                  name="gallery-1"
+                  alt="Горный ландшафт Южного Урала для совместного семейного путешествия"
+                  sizes="(min-width: 1024px) 42vw, 100vw"
+                  className="absolute inset-0 h-full w-full object-cover"
+                />
+                <span className="absolute left-4 top-4 border border-white/40 bg-graphite/70 px-3 py-1.5 text-[10px] font-semibold tracking-[0.2em] text-white uppercase">Флагман направления</span>
+              </div>
+              <div className="p-6 sm:p-8 lg:col-span-7 lg:p-10">
+                <p className="editorial-eyebrow text-turquoise">Подростки и родители · совместный маршрут</p>
+                <h3 className="mt-2 text-3xl font-semibold sm:text-4xl">Общий маршрут. <span className="italic text-turquoise">Время услышать друг друга.</span></h3>
+                <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground">{familyProgram.lead}</p>
+                <dl className="mt-5 grid gap-4 border-y border-border py-4 sm:grid-cols-2">
+                  <div><dt className="text-xs uppercase text-muted-foreground">Форматы</dt><dd className="mt-1 text-sm font-medium">2 дня / 1 ночь или 3 дня / 2 ночи</dd></div>
+                  <div><dt className="text-xs uppercase text-muted-foreground">Для кого</dt><dd className="mt-1 text-sm font-medium">Один подросток и взрослый из одной семьи</dd></div>
+                </dl>
+                <p className="mt-4 text-xs leading-relaxed text-muted-foreground">Горный маршрут, психологическая работа и совместные задачи. Участие подростка добровольное; программа не является психотерапией.</p>
+                <Link to="/podrostki" className="mt-6 inline-flex items-center gap-2 bg-primary px-5 py-3 text-sm font-medium text-primary-foreground hover:bg-turquoise">
+                  Открыть программу «Общий маршрут» <ArrowUpRight className="h-4 w-4" />
+                </Link>
+              </div>
+            </article>
+            <div className="mt-6 grid gap-6 md:grid-cols-2">
+              <article className="border border-border bg-card md:col-span-1">
                 <Picture name="yandyk" alt="Мягкий травянистый склон хребта Маярдак" sizes="(min-width: 768px) 50vw, 100vw" className="aspect-[16/9] w-full object-cover" />
                 <div className="p-6 sm:p-8">
                   <p className="editorial-eyebrow text-turquoise">Семейные путешествия</p>
-                  <h3 className="mt-2 text-2xl font-semibold sm:text-3xl">Первые горы и поездки выходного дня</h3>
+                  <h3 className="mt-2 text-2xl font-semibold">Первые горы и поездки выходного дня</h3>
                   <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Яндык и другие подходящие маршруты, поездки в Солнечную Долину и программы с комфортным темпом. Нагрузка и возрастные условия согласуются до выезда.</p>
                   <Link to="/marshrut-yandyk" className="mt-5 inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise">Посмотреть Яндык <ArrowUpRight className="h-3.5 w-3.5" /></Link>
                 </div>
+              </article>
+              <article className="border border-border bg-card p-6 sm:p-8">
+                <p className="editorial-eyebrow text-turquoise">Как строится программа</p>
+                <h3 className="mt-2 text-2xl font-semibold">Сначала знакомство, потом поездка</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">До выезда семья обсуждает ожидания, готовность, маршрут и нагрузку. После путешествия предусмотрена обратная связь в согласованном формате.</p>
+                <Link to="/podrostki#how-it-works" className="mt-5 inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise">Этапы программы <ArrowUpRight className="h-3.5 w-3.5" /></Link>
               </article>
             </div>
           </div>
@@ -126,9 +143,9 @@ function PeoplePage() {
             <div className="lg:col-span-7">
               <Users className="h-6 w-6 text-turquoise" />
               <p className="editorial-eyebrow mt-4 text-turquoise">Для организаций и рабочих групп · {teamProgram.format}</p>
-              <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">Командные программы на природе</h2>
+              <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">Корпоративные тимбилдинги на природе Южного Урала</h2>
               <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{teamProgram.lead}</p>
-              <Link to={teamProgram.detailPath ?? "/booking"} className="mt-5 inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise">Программы для команд <ArrowUpRight className="h-3.5 w-3.5" /></Link>
+              <Link to={teamProgram.detailPath ?? "/booking"} className="mt-5 inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise">Корпоративные программы <ArrowUpRight className="h-3.5 w-3.5" /></Link>
             </div>
             <div className="border border-border bg-stone-warm p-6 lg:col-span-5">
               <h3 className="text-xl font-semibold">Индивидуальный сценарий для вашей команды</h3>

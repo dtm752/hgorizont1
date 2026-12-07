@@ -104,6 +104,7 @@ describe("rendered navigation", () => {
 
     await renderAt("/lyudi");
     expect(screen.getByRole("heading", { level: 1, name: /Путешествия, в которых важны люди/i })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: /Общий маршрут\. Время услышать друг друга\./i })).toBeTruthy();
     expect(document.querySelector("#obshchiy-marshrut")).toBeTruthy();
     expect(document.querySelector("#team-programs")).toBeTruthy();
 
@@ -114,7 +115,9 @@ describe("rendered navigation", () => {
     expect(screen.getByText(/принимающая сторона/i)).toBeTruthy();
 
     await renderAt("/komandnye-programmy");
-    expect(screen.getByRole("heading", { level: 1, name: /Команда раскрывается в совместном пути/i })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 1, name: /Корпоративные тимбилдинги на природе Южного Урала/i })).toBeTruthy();
+    expect(screen.getByText(/от активных командных мероприятий и походов до многодневных путешествий/i)).toBeTruthy();
+    expect(screen.getByText(/Организацией займёмся мы/i)).toBeTruthy();
     expect(screen.getAllByText(/Когда психологическое сопровождение включено/i).length).toBeGreaterThan(0);
     expect(screen.getByText(/Сценарий подбирается не по шаблону/i)).toBeTruthy();
   });
@@ -424,13 +427,15 @@ describe("rendered navigation", () => {
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: /Общий маршрут\. Время быть рядом\./i,
+        name: /Общий маршрут\. Время услышать друг друга\./i,
       }),
     ).toBeTruthy();
     expect(screen.getAllByText(/2 дня \/ 1 ночь/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/3 дня \/ 2 ночи/i).length).toBeGreaterThan(0);
     expect(screen.getByText(/Участие подростка добровольное/i)).toBeTruthy();
-    expect(screen.getByText(/не психотерапия/i)).toBeTruthy();
+    expect(screen.getByText(/не является диагностикой, психотерапией или лечением/i)).toBeTruthy();
+    expect(document.querySelector("#program-schedule")?.textContent).toContain("Знакомство и первые совместные действия");
+    expect(document.querySelector("#stages")?.textContent).toContain("Обратная связь");
     expect(screen.queryByText(/набор не открыт/i)).toBeNull();
   });
 

@@ -79,7 +79,7 @@ function HomePage() {
               <span className="home-hero__title-accent italic text-sand">Открывай больше.</span>
             </h1>
             <p className="home-hero__lead mt-6 max-w-2xl text-base leading-relaxed text-graphite-foreground/85 sm:text-lg">
-              Пешие маршруты из Белорецка, знакомые вершины и новые тропы, летние сплавы по Белой. Поможем выбрать путешествие по душе, разобраться с подготовкой и продумать детали поездки.
+              Пешие маршруты из Белорецка, летние сплавы по Белой, семейные программы и корпоративные выезды. Поможем выбрать путешествие, подготовиться к нему и продумать детали поездки.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a
@@ -222,26 +222,27 @@ function HomePage() {
           <div className="mx-auto max-w-7xl px-4 sm:px-8">
             <div className="mb-8 max-w-3xl">
               <p className="editorial-eyebrow text-turquoise">Люди · семейные и командные программы</p>
-              <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">Путешествие, в котором важен каждый</h2>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Два самостоятельных формата: совместный путь родителя и подростка и программы для организаций и коллективов.</p>
+              <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">Путешествия, в которых важен каждый</h2>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Семейный флагман «Общий маршрут», программы для детей и подростков и корпоративные тимбилдинги на природе Южного Урала.</p>
             </div>
-            <div className="grid gap-6 md:grid-cols-2">
-              <article className="grid overflow-hidden border border-border bg-stone-warm sm:grid-cols-5">
-                <Picture name="gallery-1" alt="Долина реки Белой в Южном Урале" sizes="(min-width: 640px) 40vw, 100vw" className="h-full min-h-[220px] w-full object-cover sm:col-span-2" />
-                <div className="p-6 sm:col-span-3 sm:p-7">
-                  <p className="editorial-eyebrow text-turquoise">Семьи · родители и подростки</p>
-                  <h3 className="mt-2 text-2xl font-semibold">{familyProgram.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{familyProgram.lead} <span className="block mt-2 text-xs">{familyProgram.format}</span></p>
-                  <Link to="/podrostki" className="mt-5 inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise">Открыть семейную программу <ArrowUpRight className="h-3.5 w-3.5" /></Link>
+            <div className="grid gap-6 lg:grid-cols-12">
+              <article className="grid overflow-hidden border border-turquoise bg-stone-warm sm:grid-cols-5 lg:col-span-8">
+                <Picture name="gallery-1" alt="Просторный горный ландшафт Южного Урала" sizes="(min-width: 1024px) 34vw, 100vw" className="h-full min-h-[260px] w-full object-cover sm:col-span-2" />
+                <div className="p-6 sm:col-span-3 sm:p-8">
+                  <p className="editorial-eyebrow text-turquoise">Флагман · родители и подростки</p>
+                  <h3 className="mt-2 text-2xl font-semibold sm:text-3xl">Общий маршрут. <span className="italic text-turquoise">Время услышать друг друга.</span></h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{familyProgram.lead}</p>
+                  <p className="mt-3 text-xs text-muted-foreground">2 дня / 1 ночь или 3 дня / 2 ночи · психологическая работа и совместный маршрут</p>
+                  <Link to="/podrostki" className="mt-5 inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise">О программе «Общий маршрут» <ArrowUpRight className="h-3.5 w-3.5" /></Link>
                 </div>
               </article>
-              <article className="grid overflow-hidden border border-border bg-stone-warm sm:grid-cols-5">
-                <Picture name="guide-andrey" alt="Организатор путешествий на Южном Урале" sizes="(min-width: 640px) 40vw, 100vw" className="h-full min-h-[220px] w-full object-cover object-top sm:col-span-2" />
-                <div className="p-6 sm:col-span-3 sm:p-7">
+              <article className="flex flex-col border border-border bg-stone-warm lg:col-span-4">
+                <Picture name="guide-andrey" alt="Организатор путешествий на Южном Урале" sizes="(min-width: 1024px) 25vw, 100vw" className="h-48 w-full object-cover object-top" />
+                <div className="flex flex-1 flex-col p-6 sm:p-7">
                   <p className="editorial-eyebrow text-turquoise">Для организаций и коллективов</p>
-                  <h3 className="mt-2 text-2xl font-semibold">{teamProgram.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{teamProgram.lead} <span className="block mt-2 text-xs">{teamProgram.format}</span></p>
-                  <Link to="/komandnye-programmy" className="mt-5 inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise">Открыть программы для команд <ArrowUpRight className="h-3.5 w-3.5" /></Link>
+                  <h3 className="mt-2 text-2xl font-semibold">Корпоративный тимбилдинг</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{teamProgram.lead}</p>
+                  <Link to="/komandnye-programmy" className="mt-auto inline-flex items-center gap-2 pt-6 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise">Тимбилдинги для компаний <ArrowUpRight className="h-3.5 w-3.5" /></Link>
                 </div>
               </article>
             </div>
