@@ -535,6 +535,37 @@
     background: linear-gradient(90deg, var(--turquoise), var(--sand));
   }
 
+  /* Цитата Месснера: световой срез минерала, без декоративной карточки. */
+  .crystal-quote {
+    background:
+      radial-gradient(ellipse at 88% 48%, oklch(0.84 0.05 185 / .2), transparent 34%),
+      linear-gradient(112deg, var(--mineral-chalk), oklch(0.955 0.018 180) 62%, var(--mineral-paper));
+  }
+  .crystal-quote__text { position: relative; max-width: 58rem; text-wrap: pretty; }
+  .crystal-quote__facets {
+    position: absolute; z-index: -1; top: -65%; right: 7%;
+    width: clamp(15rem, 34vw, 31rem); height: 230%; opacity: .42;
+    transform: rotate(18deg); border: 1px solid oklch(0.56 0.06 190 / .25);
+    clip-path: polygon(50% 0, 100% 20%, 84% 80%, 50% 100%, 16% 80%, 0 20%);
+    background:
+      linear-gradient(32deg, transparent 49.7%, oklch(0.56 0.06 190 / .22) 50%, transparent 50.3%),
+      linear-gradient(148deg, transparent 49.7%, oklch(0.56 0.06 190 / .16) 50%, transparent 50.3%),
+      linear-gradient(115deg, transparent 30%, oklch(0.98 0.01 90 / .6) 50%, transparent 70%);
+  }
+  .crystal-quote__mark {
+    position: relative; border: 1px solid oklch(0.56 0.06 190 / .35);
+    clip-path: polygon(50% 0, 100% 20%, 84% 80%, 50% 100%, 16% 80%, 0 20%);
+    background:
+      linear-gradient(32deg, transparent 49.5%, oklch(0.56 0.06 190 / .42) 50%, transparent 50.5%),
+      linear-gradient(148deg, transparent 49.5%, oklch(0.56 0.06 190 / .3) 50%, transparent 50.5%),
+      linear-gradient(135deg, oklch(0.99 0.01 90 / .8), oklch(0.78 0.04 185 / .3));
+  }
+  @media (max-width: 639px) {
+    .crystal-quote { padding-block: 2rem; }
+    .crystal-quote__text { max-width: 34rem; font-size: clamp(1.35rem, 6vw, 1.8rem); line-height: 1.35; }
+    .crystal-quote__facets { right: -34%; opacity: .24; }
+  }
+
   /* Маршруты — редакторская галерея, не однотипная сетка карточек */
   .mineral-routes {
     position: relative;
