@@ -112,8 +112,6 @@ export const CONTACTS = {
   regionEn: "Beloretsk · Republic of Bashkortostan · Southern Urals",
 } as const;
 
-export const HEADER_QUOTE =
-  "«Мир имеет свойство раздвигаться» — Райнхольд Месснер, «Хрустальный горизонт»";
 
 export interface DayRouteInfo {
   slug: "/marshrut-yalangas" | "/marshrut-aigir" | "/marshrut-yandyk";

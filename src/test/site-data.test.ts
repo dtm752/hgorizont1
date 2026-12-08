@@ -8,7 +8,6 @@ import {
   DAY_ROUTES,
   DIRECTIONS,
   GALLERY_ITEMS,
-  HEADER_QUOTE,
   jpgFallback,
   LOGO,
   OG_IMAGE,
@@ -80,9 +79,6 @@ describe("site-data integrity", () => {
     expect(slugs).toContain("/marshrut-yandyk");
   });
 
-  it("HEADER_QUOTE is non-empty", () => {
-    expect(HEADER_QUOTE.length).toBeGreaterThan(0);
-  });
 });
 
 describe("responsive images", () => {

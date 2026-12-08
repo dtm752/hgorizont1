@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { HEADER_QUOTE, LOGO } from "@/data/site-data";
+import { LOGO } from "@/data/site-data";
 import { syncLanguage } from "@/i18n";
 
 interface SiteHeaderProps {
@@ -82,10 +82,10 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
 
   return (
     <header className="site-header sticky top-0 z-30 border-b border-border bg-stone-surface/95 backdrop-blur-md">
-      <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-1.5 sm:px-8 sm:py-2 xl:flex xl:justify-between xl:gap-5">
+      <div data-header-main className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-1.5 sm:px-8 sm:py-2 xl:flex xl:justify-between xl:gap-5">
         <Link
           to={homePath}
-          className="site-header__brand flex min-w-0 shrink-0 flex-col items-start justify-center"
+          className="flex min-w-0 shrink-0 items-center"
           aria-label={
             isEn
               ? "Crystal Horizon — home"
@@ -102,9 +102,6 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
             height={LOGO.headerHeight}
             decoding="async"
           />
-          <span className="site-header__quote" lang={isEn ? "en" : "ru"}>
-            {HEADER_QUOTE}
-          </span>
         </Link>
 
         <nav
@@ -209,6 +206,28 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
             {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             <span>{isEn ? t("header.menu") : t("header.mobileMenu")}</span>
           </button>
+        </div>
+      </div>
+
+      <div
+        data-header-quote-strip
+        className="border-t border-graphite/15 bg-graphite-deep px-4 py-1.5 text-graphite-foreground sm:px-8"
+      >
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-1">
+          <p
+            data-header-quote
+            lang={isEn ? "en" : "ru"}
+            className="font-display text-[15px] leading-snug tracking-normal text-graphite-foreground text-balance sm:text-base"
+          >
+            {t("common.headerQuote")}
+          </p>
+          <span
+            data-header-location
+            lang={isEn ? "en" : "ru"}
+            className="hidden shrink-0 text-[10px] font-medium tracking-[0.2em] text-sand uppercase lg:inline"
+          >
+            {isEn ? t("common.locationEn") : t("common.locationRu")}
+          </span>
         </div>
       </div>
 

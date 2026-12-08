@@ -20,6 +20,17 @@ describe("i18n resources", () => {
     expect(i18n.t("header.nav.gallery", { lng: "en" })).not.toBe("header.nav.gallery");
   });
 
+  it("localizes the Messner quote and location in Russian and English", () => {
+    expect(i18n.t("common.headerQuote", { lng: "ru" })).toBe(
+      "«Мир имеет свойство раздвигаться» — Райнхольд Месснер, «Хрустальный горизонт»",
+    );
+    expect(i18n.t("common.headerQuote", { lng: "en" })).toBe(
+      '"The world has a way of expanding" — Reinhold Messner, Crystal Horizon',
+    );
+    expect(i18n.t("common.locationRu", { lng: "ru" })).toBe("Белорецк · Южный Урал");
+    expect(i18n.t("common.locationEn", { lng: "en" })).toBe("Beloretsk · Southern Urals");
+  });
+
   it("contains no double-encoded UTF-8 in Russian labels", () => {
     // Mojibake looks like "РњР°СЂС€СЂСѓС‚С‹" — a cyrillic letter followed by a
     // cp1251 punctuation glyph.

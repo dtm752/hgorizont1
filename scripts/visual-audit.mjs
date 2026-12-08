@@ -6,6 +6,7 @@ const baseUrl = (process.env.SITE_PREVIEW_URL ?? "http://127.0.0.1:4173/hgorizon
 const outputDir = path.resolve("artifacts/visual-audit");
 const routes = [
   { path: "", name: "home" },
+  { path: "en", name: "home-en", lang: "en" },
   { path: "gory", name: "gory" },
   { path: "reki", name: "reki" },
   { path: "lyudi", name: "lyudi" },
@@ -90,44 +91,101 @@ try {
       if (layout.stylesheets === 0) errors.push("site stylesheet did not load");
       if (layout.horizontalOverflow) errors.push(`horizontal overflow: ${layout.documentWidth}px > ${layout.viewportWidth}px`);
       if (!layout.logoLoaded) errors.push("header logo did not load");
-      if (route.name === "home") {
-        const quoteAudit = await page.evaluate(async () => {
-          const header = document.querySelector("header.site-header");
-          const quote = header?.querySelector(".site-header__quote");
-          const initialText = quote?.textContent?.replace(/\\s+/g, " ").trim() ?? "";
-          const position = header ? getComputedStyle(header).position : "";
-          window.scrollTo(0, 500);
-          await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-          const headerRect = header?.getBoundingClientRect();
-          const quoteRect = quote?.getBoundingClientRect();
-          const stickyVisible = Boolean(
-            header && quote && position === "sticky" &&
-            headerRect && quoteRect &&
-            headerRect.top >= -1 && headerRect.top <= 1 &&
-            quoteRect.top >= headerRect.top &&
-            quoteRect.bottom <= headerRect.bottom &&
-            quoteRect.bottom > 0
-          );
-          return { text: initialText, stickyVisible };
-        });
-        if (quoteAudit.text !== "«Мир имеет свойство раздвигаться» — Райнхольд Месснер, «Хрустальный горизонт»") {
-          errors.push("header Messner quote is missing or changed");
-        }
-        if (!quoteAudit.stickyVisible) {
-          errors.push("header quote must remain visible inside the sticky header after scrolling");
-        }
-        if (["390x844", "1440x900"].includes(viewport.name)) {
-          await page.screenshot({
-            path: path.join(outputDir, `${viewport.name}-home-scrolled-header-quote.jpg`),
-            type: "jpeg",
-            quality: 88,
-            fullPage: false,
-          });
-        }
-        await page.evaluate(() => window.scrollTo(0, 0));
-      }
+      const quoteAudit = await page.evaluate(async () => {
+        const header = document.querySelector("header.site-header");
+        const mainRow = header?.querySelector("[data-header-main]");
+        const strip = header?.querySelector("[data-header-quote-strip]");
+        const quote = strip?.querySelector("[data-header-quote]");
+        const location = strip?.querySelector("[data-header-location]");
+        const quoteText = quote?.textContent?.replace(/\\s+/g, " ").trim() ?? "";
+        const quoteRectBeforeScroll = quote?.getBoundingClientRect();
+        const stripRectBeforeScroll = strip?.getBoundingClientRect();
+        const stripStyle = strip ? getComputedStyle(strip) : null;
+        const quoteStyle = quote ? getComputedStyle(quote) : null;
+        const locationVisible = location ? getComputedStyle(location).display !== "none" : false;
+        const quoteFits = Boolean(
+          quoteRectBeforeScroll && stripRectBeforeScroll &&
+          quoteRectBeforeScroll.left >= stripRectBeforeScroll.left - 1 &&
+          quoteRectBeforeScroll.right <= stripRectBeforeScroll.right + 1 &&
+          quote && quote.scrollWidth <= quote.clientWidth + 1
+        );
+        window.scrollTo(0, 500);
+        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        const headerRect = header?.getBoundingClientRect();
+        const stripRect = strip?.getBoundingClientRect();
+        const quoteRect = quote?.getBoundingClientRect();
+        const stickyVisible = Boolean(
+          header && strip && quote && getComputedStyle(header).position === "sticky" &&
+          headerRect && stripRect && quoteRect &&
+          headerRect.top >= -1 && headerRect.top <= 1 &&
+          stripRect.top >= headerRect.top &&
+          stripRect.bottom <= headerRect.bottom &&
+          stripRect.bottom > 0 &&
+          quoteRect.top >= stripRect.top &&
+          quoteRect.bottom <= stripRect.bottom &&
+          quoteRect.bottom > 0
+        );
+        const duplicateInMain = Boolean(
+          quoteText && [...document.querySelectorAll("main")].some((main) => main.textContent?.includes(quoteText))
+        );
+        const backgroundColor = stripStyle?.backgroundColor ?? "";
+        const quoteColor = quoteStyle?.color ?? "";
+        return {
+          text: quoteText,
+          lang: quote?.getAttribute("lang") ?? "",
+          quoteCount: document.querySelectorAll("[data-header-quote]").length,
+          stripFollowsMain: Boolean(mainRow && strip?.previousElementSibling === mainRow),
+          stripHasHistoricalClasses: Boolean(
+            strip?.classList.contains("bg-graphite-deep") &&
+            strip?.classList.contains("border-t") &&
+            strip?.classList.contains("border-graphite/15")
+          ),
+          quoteHasContrast: Boolean(
+            quote?.classList.contains("text-graphite-foreground") &&
+            backgroundColor &&
+            backgroundColor !== "rgba(0, 0, 0, 0)" &&
+            quoteColor !== backgroundColor
+          ),
+          quoteFits,
+          duplicateInMain,
+          locationText: location?.textContent?.trim() ?? "",
+          locationVisible,
+          stickyVisible,
+        };
+      });
+      const expectedQuote = route.lang === "en"
+        ? '"The world has a way of expanding" — Reinhold Messner, Crystal Horizon'
+        : "«Мир имеет свойство раздвигаться» — Райнхольд Месснер, «Хрустальный горизонт»";
+      const expectedLocation = route.lang === "en"
+        ? "Beloretsk · Southern Urals"
+        : "Белорецк · Южный Урал";
+      if (quoteAudit.text !== expectedQuote) errors.push("header Messner quote is missing, untranslated, or changed");
+      if (quoteAudit.lang !== (route.lang ?? "ru")) errors.push("header quote lang does not match the page language");
+      if (quoteAudit.quoteCount !== 1) errors.push(`expected one header quote, got ${quoteAudit.quoteCount}`);
+      if (!quoteAudit.stripFollowsMain) errors.push("dark quote strip must immediately follow the main header row");
+      if (!quoteAudit.stripHasHistoricalClasses) errors.push("quote strip lost its original graphite background or top border");
+      if (!quoteAudit.quoteHasContrast) errors.push("quote text does not contrast with the graphite strip");
+      if (!quoteAudit.quoteFits) errors.push("quote text overflows its strip");
+      if (quoteAudit.duplicateInMain) errors.push("duplicate Messner quote found in page content");
+      if (quoteAudit.locationText !== expectedLocation) errors.push("header location is missing or untranslated");
+      if (viewport.width >= 1024 && !quoteAudit.locationVisible) errors.push("header location should be visible on large screens");
+      if (viewport.width < 1024 && quoteAudit.locationVisible) errors.push("header location should be hidden below the large breakpoint");
+      if (!quoteAudit.stickyVisible) errors.push("both header rows and the quote must remain visible after scrolling");
 
-      if (layout.desktopNavVisible && layout.desktopNavLinks !== 4) errors.push(`expected 4 desktop navigation links, got ${layout.desktopNavLinks}`);
+      if (
+        ["home", "gory"].includes(route.name) &&
+        ["390x844", "1440x900"].includes(viewport.name)
+      ) {
+        await page.screenshot({
+          path: path.join(outputDir, `${viewport.name}-${route.name}-scrolled-header-quote.jpg`),
+          type: "jpeg",
+          quality: 88,
+          fullPage: false,
+        });
+      }
+      await page.evaluate(() => window.scrollTo(0, 0));
+
+      if (layout.desktopNavVisible      if (layout.desktopNavVisible && layout.desktopNavLinks !== 4) errors.push(`expected 4 desktop navigation links, got ${layout.desktopNavLinks}`);
       if (layout.desktopNavVisible && layout.desktopNavOverlaps) errors.push("desktop navigation items overlap");
       if (route.name === "booking") {
         const contacts = await page.evaluate(() => ({

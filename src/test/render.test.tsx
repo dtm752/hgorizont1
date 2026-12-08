@@ -58,10 +58,18 @@ describe("rendered navigation", () => {
     expect(document.querySelector("#directions")).toBeNull();
     expect(document.querySelector("#trust")).toBeTruthy();
     const header = document.querySelector("header.site-header");
-    const brand = header?.querySelector(".site-header__brand");
-    const quote = brand?.querySelector(".site-header__quote");
+    const mainRow = header?.querySelector("[data-header-main]");
+    const quoteStrip = header?.querySelector("[data-header-quote-strip]");
+    const quote = quoteStrip?.querySelector("[data-header-quote]");
+    const location = quoteStrip?.querySelector("[data-header-location]");
     expect(quote?.textContent).toBe("«Мир имеет свойство раздвигаться» — Райнхольд Месснер, «Хрустальный горизонт»");
-    expect(brand?.querySelector("img")?.nextElementSibling).toBe(quote);
+    expect(quote?.getAttribute("lang")).toBe("ru");
+    expect(quoteStrip?.previousElementSibling).toBe(mainRow);
+    expect(quoteStrip?.className).toContain("bg-graphite-deep");
+    expect(quote?.className).toContain("text-[15px]");
+    expect(location?.textContent?.trim()).toBe("Белорецк · Южный Урал");
+    expect(quoteStrip?.querySelectorAll("[data-header-quote]")).toHaveLength(1);
+    expect(mainRow?.querySelector("[data-header-quote]")).toBeNull();
     expect(header?.className).toContain("sticky");
     expect(header?.className).toContain("top-0");
     expect(document.querySelector("main .crystal-quote")).toBeNull();
@@ -73,6 +81,23 @@ describe("rendered navigation", () => {
     expect(document.querySelector(".mineral-routes .mineral-route-card")).toBeTruthy();
     expect(document.querySelector("#river.river-feature .river-feature__media")).toBeTruthy();
     expect(document.querySelector("#multiday.mineral-expeditions")).toBeTruthy();
+  });
+
+  it("renders the same quote strip on internal pages", async () => {
+    await renderAt("/gory");
+    const header = document.querySelector("header.site-header");
+    const mainRow = header?.querySelector("[data-header-main]");
+    const quoteStrip = header?.querySelector("[data-header-quote-strip]");
+    expect(quoteStrip?.previousElementSibling).toBe(mainRow);
+    expect(quoteStrip?.querySelector("[data-header-quote]")?.textContent).toContain("Райнхольд Месснер");
+  });
+
+  it("renders the English quote and location from the EN locale", async () => {
+    await renderAt("/en");
+    const quote = await screen.findByText('"The world has a way of expanding" — Reinhold Messner, Crystal Horizon');
+    expect(quote.closest("[data-header-quote-strip]")).toBeTruthy();
+    expect(document.querySelector("[data-header-location]")?.textContent?.trim()).toBe("Beloretsk · Southern Urals");
+    expect(quote.getAttribute("lang")).toBe("en");
   });
 
   it("carries the crystal and river visual language into the catalogue and route detail", async () => {
