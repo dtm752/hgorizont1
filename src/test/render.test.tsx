@@ -295,6 +295,11 @@ describe("rendered navigation", () => {
     expect(desktopCaptions).toHaveLength(4);
     expect(desktopCaptions.every((caption) => caption.classList.contains("text-[13px]"))).toBe(true);
     expect(desktopCaptions.every((caption) => caption.classList.contains("font-display"))).toBe(true);
+    const desktopPrimaryLabels = Array.from(
+      document.querySelectorAll("header nav:not(#mobile-nav) .site-header__nav-label"),
+    );
+    expect(desktopPrimaryLabels).toHaveLength(4);
+    expect(desktopPrimaryLabels.every((label) => label.classList.contains("font-display"))).toBe(true);
     expect(desktopCaptions.every((caption) => caption.classList.contains("font-medium"))).toBe(true);
     expect(desktopCaptions.every((caption) => caption.classList.contains("italic"))).toBe(true);
     expect(headerLinks.some((link) => link.textContent?.includes("Контакты"))).toBe(false);

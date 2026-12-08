@@ -1104,7 +1104,7 @@
 .home-page[lang="ru"] .home-hero__facts {
   max-width: 800px;
 }
-.home-page[lang="ru"] .site-header__nav-item .font-display {
+.home-page[lang="ru"] .site-header__nav-item .site-header__nav-label {
   font-size: clamp(1.12rem, 1.25vw, 1.3rem);
 }
 .home-page[lang="ru"] .site-header__nav-item .site-header__nav-detail {

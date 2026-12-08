@@ -121,7 +121,7 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
                 <span className="mb-1 font-sans text-[9px] font-semibold leading-none tracking-[0.24em] text-sand">
                   0{index + 1}
                 </span>
-                <span className="font-display text-[18px] font-semibold leading-[1.02] tracking-tight text-foreground 2xl:text-[19px]">
+                <span className="site-header__nav-label font-display text-[18px] font-semibold leading-[1.02] tracking-tight text-foreground 2xl:text-[19px]">
                   {item.label}
                 </span>
                 <span className={desktopNavDetailClass}>
