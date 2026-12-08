@@ -58,7 +58,9 @@ describe("rendered navigation", () => {
     expect(document.querySelector("#directions")).toBeNull();
     expect(document.querySelector("#trust")).toBeTruthy();
     const mainChildren = Array.from(document.querySelector("main")?.children ?? []);
-    expect(mainChildren[1]).toBe(document.querySelector("#trust"));
+    expect(mainChildren[1]).toBe(document.querySelector(".crystal-quote"));
+    expect(document.querySelector(".crystal-quote blockquote")?.textContent).toBe("«Мир имеет свойство раздвигаться» — Райнхольд Месснер, «Хрустальный горизонт»");
+    expect(mainChildren[2]).toBe(document.querySelector("#trust"));
     expect(document.querySelector("#river picture img")).toBeTruthy();
     expect(document.querySelector("#contacts")).toBeTruthy();
     expect(document.querySelector(".home-hero")).toBeTruthy();
