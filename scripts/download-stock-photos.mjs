@@ -6,7 +6,7 @@ const photos = [
   ["family-conversation.jpg", "https://images.pexels.com/photos/8550830/pexels-photo-8550830.jpeg?auto=compress&dpr=1&h=1200&w=1600"],
   ["family-autumn-forest.jpg", "https://images.pexels.com/photos/5533872/pexels-photo-5533872.jpeg?auto=compress&dpr=1&h=1200&w=1600"],
   ["forest-hike.jpg", "https://images.pexels.com/photos/33720066/pexels-photo-33720066/free-photo-of-group-hiking-through-lush-forest-trail.jpeg?auto=compress&dpr=1&h=1200&w=1600"],
-  ["team-activity.jpg", "https://images.pexels.com/photos/7551264/pexels-photo-7551264.jpeg?cs=srgb&dl=pexels-rdne-7551264.jpg&fm=jpg"],
+  ["team-forest-activity.jpg", "https://images.pexels.com/photos/10855491/pexels-photo-10855491.jpeg?auto=compress&dpr=1&h=1200&w=1600"],
 ];
 const directory = path.resolve("public/assets/img/stock");
 await mkdir(directory, { recursive: true });
