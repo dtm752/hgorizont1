@@ -305,12 +305,12 @@ try {
             const captions = [...document.querySelectorAll("#mobile-nav .site-header__mobile-detail")];
             return captions.map((caption) => ({
               fontSans: caption.classList.contains("font-sans"),
-              fontSize: caption.className.match(/text-\\[(\\d+)px\\]/)?.[1] ?? "",
+              fontSize13: caption.classList.contains("text-[13px]"),
               fontFamily: getComputedStyle(caption).fontFamily,
             }));
           });
           if (mobileTypography.length !== 4) errors.push(`expected four Russian mobile navigation captions, got ${mobileTypography.length}`);
-          if (mobileTypography.some((caption) => !caption.fontSans || caption.fontSize !== "13")) {
+          if (mobileTypography.some((caption) => !caption.fontSans || !caption.fontSize13)) {
             errors.push("Russian mobile menu captions must use the same Golos Text font-sans face at 13px");
           }
         }
