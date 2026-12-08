@@ -26,7 +26,8 @@ describe("stock photo selection", () => {
     expect(STOCK_PHOTOS.routePlanning.source).toBe("https://www.pexels.com/photo/a-family-walking-in-the-forest-5533872/");
     expect(STOCK_PHOTOS.routePlanning.photographer).toBe("Bulat Khamitov");
     expect(STOCK_PHOTOS.routePlanning.alt).toMatch(/мама с двумя детьми.*осенней лесной тропе/i);
-    expect(STOCK_PHOTOS.routePlanning.caption).toMatch(/идти вместе/i);
+    expect(STOCK_PHOTOS.routePlanning.caption).toBe("Открывать лесные тропы вместе");
+    expect(STOCK_PHOTOS.routePlanning.caption).not.toBe("Идти вместе и находить общий путь");
   });
 
   it("uses real project-archive group photographs on the corporate team-building page", () => {
