@@ -88,6 +88,24 @@ try {
       if (layout.stylesheets === 0) errors.push("site stylesheet did not load");
       if (layout.horizontalOverflow) errors.push(`horizontal overflow: ${layout.documentWidth}px > ${layout.viewportWidth}px`);
       if (!layout.logoLoaded) errors.push("header logo did not load");
+      if (route.name === "home") {
+        const quoteAudit = await page.evaluate(() => {
+          const quote = document.querySelector(".crystal-quote blockquote");
+          const trust = document.querySelector("#trust");
+          return {
+            text: quote?.textContent?.replace(/\\s+/g, " ").trim() ?? "",
+            quoteTop: quote?.getBoundingClientRect().top ?? -1,
+            trustTop: trust?.getBoundingClientRect().top ?? -1,
+          };
+        });
+        if (quoteAudit.text !== "«Мир имеет свойство раздвигаться» — Райнхольд Месснер, «Хрустальный горизонт»") {
+          errors.push("homepage Messner quote is missing or changed");
+        }
+        if (quoteAudit.quoteTop < 0 || quoteAudit.trustTop < quoteAudit.quoteTop) {
+          errors.push("homepage quote must appear before the trust section");
+        }
+      }
+
       if (layout.desktopNavVisible && layout.desktopNavLinks !== 4) errors.push(`expected 4 desktop navigation links, got ${layout.desktopNavLinks}`);
       if (layout.desktopNavVisible && layout.desktopNavOverlaps) errors.push("desktop navigation items overlap");
       if (route.name === "booking") {
