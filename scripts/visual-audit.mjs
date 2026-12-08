@@ -23,6 +23,8 @@ const routes = [
 const viewports = [
   { name: "360x800", width: 360, height: 800 },
   { name: "390x844", width: 390, height: 844 },
+  { name: "768x1024", width: 768, height: 1024 },
+  { name: "1280x900", width: 1280, height: 900 },
   { name: "1366x768", width: 1366, height: 768 },
   { name: "1440x900", width: 1440, height: 900 },
   { name: "1920x1080", width: 1920, height: 1080 },
@@ -106,7 +108,6 @@ try {
             quoteRect.bottom <= headerRect.bottom &&
             quoteRect.bottom > 0
           );
-          window.scrollTo(0, 0);
           return { text: initialText, stickyVisible };
         });
         if (quoteAudit.text !== "«Мир имеет свойство раздвигаться» — Райнхольд Месснер, «Хрустальный горизонт»") {
@@ -115,6 +116,15 @@ try {
         if (!quoteAudit.stickyVisible) {
           errors.push("header quote must remain visible inside the sticky header after scrolling");
         }
+        if (["390x844", "1440x900"].includes(viewport.name)) {
+          await page.screenshot({
+            path: path.join(outputDir, `${viewport.name}-home-scrolled-header-quote.jpg`),
+            type: "jpeg",
+            quality: 88,
+            fullPage: false,
+          });
+        }
+        await page.evaluate(() => window.scrollTo(0, 0));
       }
 
       if (layout.desktopNavVisible && layout.desktopNavLinks !== 4) errors.push(`expected 4 desktop navigation links, got ${layout.desktopNavLinks}`);
