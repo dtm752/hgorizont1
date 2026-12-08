@@ -57,10 +57,14 @@ describe("rendered navigation", () => {
     expect(document.querySelector('.home-hero a[href="/marshruty"]')).toBeTruthy();
     expect(document.querySelector("#directions")).toBeNull();
     expect(document.querySelector("#trust")).toBeTruthy();
-    const mainChildren = Array.from(document.querySelector("main")?.children ?? []);
-    expect(mainChildren[1]).toBe(document.querySelector(".crystal-quote"));
-    expect(document.querySelector(".crystal-quote blockquote")?.textContent).toBe("«Мир имеет свойство раздвигаться» — Райнхольд Месснер, «Хрустальный горизонт»");
-    expect(mainChildren[2]).toBe(document.querySelector("#trust"));
+    const header = document.querySelector("header.site-header");
+    const brand = header?.querySelector(".site-header__brand");
+    const quote = brand?.querySelector(".site-header__quote");
+    expect(quote?.textContent).toBe("«Мир имеет свойство раздвигаться» — Райнхольд Месснер, «Хрустальный горизонт»");
+    expect(brand?.querySelector("img")?.nextElementSibling).toBe(quote);
+    expect(getComputedStyle(header as HTMLElement).position).toBe("sticky");
+    expect(document.querySelector("main .crystal-quote")).toBeNull();
+    expect(document.querySelector("#trust")).toBeTruthy();
     expect(document.querySelector("#river picture img")).toBeTruthy();
     expect(document.querySelector("#contacts")).toBeTruthy();
     expect(document.querySelector(".home-hero")).toBeTruthy();
