@@ -179,6 +179,20 @@ try {
         });
       }
 
+      if (route.name === "home" && ["390x844", "1440x900"].includes(viewport.name)) {
+        await page.evaluate(() => {
+          const quote = document.querySelector(".crystal-quote");
+          if (quote) window.scrollTo(0, quote.getBoundingClientRect().top + window.scrollY - 120);
+        });
+        await page.waitForTimeout(150);
+        await page.screenshot({
+          path: path.join(outputDir, `${viewport.name}-home-quote.jpg`),
+          type: "jpeg",
+          quality: 88,
+          fullPage: false,
+        });
+      }
+
       if (viewport.width < 1280 && route.name === "home") {
         const menuButton = page.locator('header button[aria-controls="mobile-nav"]');
         await menuButton.click();
