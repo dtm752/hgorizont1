@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, Compass, Phone, ShieldCheck, Users } from "lucide-react";
-import { CONTACTS, DAY_ROUTES, FAQ_RU, HEADER_QUOTE, MULTIDAY_TRIPS_RU, OG_IMAGE, SITE_URL } from "@/data/site-data";
+import { CONTACTS, DAY_ROUTES, FAQ_RU, MULTIDAY_TRIPS_RU, OG_IMAGE, SITE_URL } from "@/data/site-data";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { PhotoGallery } from "@/components/PhotoGallery";
@@ -97,16 +97,6 @@ function HomePage() {
               <p>Пешие маршруты по Южному Уралу</p>
               <p>Летние сплавы по Белой</p>
             </div>
-          </div>
-        </section>
-
-        <section className="crystal-quote relative isolate overflow-hidden border-y border-border py-10 sm:py-14" aria-label="Цитата Райнхольда Месснера">
-          <div className="crystal-quote__facets" aria-hidden="true" />
-          <div className="relative mx-auto grid max-w-7xl gap-5 px-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-10 sm:px-8">
-            <blockquote className="crystal-quote__text max-w-4xl font-display text-2xl leading-snug tracking-tight text-foreground sm:text-3xl lg:text-4xl">
-              {HEADER_QUOTE}
-            </blockquote>
-            <span className="crystal-quote__mark hidden h-20 w-20 shrink-0 sm:block" aria-hidden="true" />
           </div>
         </section>
 
