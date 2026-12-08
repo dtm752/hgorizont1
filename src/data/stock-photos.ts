@@ -41,3 +41,5 @@ export const STOCK_PHOTOS = {
     caption: "Действовать сообща и поддерживать друг друга",
   },
 } satisfies Record<string, StockPhotoAsset>;
+
+// The team-activity image is a Pexels stock illustration; its geographic origin is not verified.
