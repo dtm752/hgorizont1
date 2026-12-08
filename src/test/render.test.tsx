@@ -293,7 +293,8 @@ describe("rendered navigation", () => {
       document.querySelectorAll("header nav:not(#mobile-nav) a > span:nth-child(3)"),
     );
     expect(desktopCaptions).toHaveLength(4);
-    expect(desktopCaptions.every((caption) => caption.classList.contains("text-[12px]"))).toBe(true);
+    expect(desktopCaptions.every((caption) => caption.classList.contains("text-[13px]"))).toBe(true);
+    expect(desktopCaptions.every((caption) => caption.classList.contains("font-sans"))).toBe(true);
     expect(desktopCaptions.every((caption) => caption.classList.contains("font-medium"))).toBe(true);
     expect(desktopCaptions.every((caption) => caption.classList.contains("italic"))).toBe(true);
     expect(headerLinks.some((link) => link.textContent?.includes("Контакты"))).toBe(false);
@@ -322,6 +323,12 @@ describe("rendered navigation", () => {
     expect(mobileNav?.querySelector('a[href="/reki"]')).toBeTruthy();
     expect(mobileNav?.querySelectorAll("a")).toHaveLength(5);
     expect(mobileNav?.querySelector('a[href="/#contacts"]')).toBeTruthy();
+    const mobileCaptions = Array.from(
+      mobileNav?.querySelectorAll(".site-header__mobile-detail") ?? [],
+    );
+    expect(mobileCaptions).toHaveLength(4);
+    expect(mobileCaptions.every((caption) => caption.classList.contains("font-sans"))).toBe(true);
+    expect(mobileCaptions.every((caption) => caption.classList.contains("text-[13px]"))).toBe(true);
 
     await renderAt("/reki");
     nav = document.querySelector('header nav[aria-label="Основная навигация"]');
@@ -340,6 +347,11 @@ describe("rendered navigation", () => {
     expect(englishNav?.textContent).toContain("Mountains · Rivers");
     expect(englishNav?.textContent).toContain("People");
     expect(englishNav?.textContent).toContain("Team");
+    const englishDesktopCaptions = Array.from(
+      englishNav?.querySelectorAll("a > span:nth-child(3)") ?? [],
+    );
+    expect(englishDesktopCaptions.every((caption) => caption.classList.contains("text-[12px]"))).toBe(true);
+    expect(englishDesktopCaptions.every((caption) => caption.classList.contains("font-sans"))).toBe(true);
     expect(englishNav?.querySelector('a[href="/gory"]')).toBeNull();
   });
 

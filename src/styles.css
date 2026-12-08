@@ -1107,9 +1107,9 @@
 .home-page[lang="ru"] .site-header__nav-item .font-display {
   font-size: clamp(1.12rem, 1.25vw, 1.3rem);
 }
-.home-page[lang="ru"] .site-header__nav-item .text-muted-foreground {
+.home-page[lang="ru"] .site-header__nav-item .site-header__nav-detail {
   max-width: 170px;
-  min-height: 2.15em;
+  min-height: 2.5em;
   text-wrap: balance;
 }
 @media (max-width: 767px) {

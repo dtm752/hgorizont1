@@ -81,6 +81,14 @@ try {
           desktopNavVisible: desktopNav ? getComputedStyle(desktopNav).display !== "none" : false,
           desktopNavLinks: navLinks.length,
           desktopNavOverlaps: overlaps,
+          desktopDetail: (() => {
+            const detail = header?.querySelector("nav:not(#mobile-nav) a > .site-header__nav-detail");
+            return detail ? {
+              fontSans: detail.classList.contains("font-sans"),
+              fontSize: getComputedStyle(detail).fontSize,
+              fontFamily: getComputedStyle(detail).fontFamily,
+            } : null;
+          })(),
           logoLoaded: (header?.querySelector("img"))?.naturalWidth > 0,
         };
       });
@@ -192,6 +200,10 @@ try {
 
       if (layout.desktopNavVisible && layout.desktopNavLinks !== 4) errors.push(`expected 4 desktop navigation links, got ${layout.desktopNavLinks}`);
       if (layout.desktopNavVisible && layout.desktopNavOverlaps) errors.push("desktop navigation items overlap");
+      if (layout.desktopNavVisible && route.lang !== "en") {
+        if (!layout.desktopDetail?.fontSans) errors.push("Russian desktop navigation captions must use the Golos Text font-sans face");
+        if (layout.desktopDetail?.fontSize !== "13px") errors.push(`Russian desktop navigation captions should be 13px, got ${layout.desktopDetail?.fontSize}`);
+      }
       if (route.name === "booking") {
         const contacts = await page.evaluate(() => ({
           phone: document.querySelectorAll('a[href^="tel:"]').length,
@@ -287,6 +299,20 @@ try {
         );
         if (mobileLinks !== 5 || hasFourDirections.some((value) => !value)) {
           errors.push(`mobile menu should have 4 directions plus contact CTA; found ${mobileLinks} links`);
+        }
+        if (route.lang !== "en") {
+          const mobileTypography = await page.evaluate(() => {
+            const captions = [...document.querySelectorAll("#mobile-nav .site-header__mobile-detail")];
+            return captions.map((caption) => ({
+              fontSans: caption.classList.contains("font-sans"),
+              fontSize: caption.className.match(/text-\\[(\\d+)px\\]/)?.[1] ?? "",
+              fontFamily: getComputedStyle(caption).fontFamily,
+            }));
+          });
+          if (mobileTypography.length !== 4) errors.push(`expected four Russian mobile navigation captions, got ${mobileTypography.length}`);
+          if (mobileTypography.some((caption) => !caption.fontSans || caption.fontSize !== "13")) {
+            errors.push("Russian mobile menu captions must use the same Golos Text font-sans face at 13px");
+          }
         }
         await page.screenshot({
           path: path.join(outputDir, `${viewport.name}-home-mobile-menu.jpg`),

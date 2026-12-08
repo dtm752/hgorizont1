@@ -79,6 +79,12 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
     "site-header__nav-item group relative flex min-w-0 flex-1 flex-col items-center justify-center border-x border-transparent px-2 py-2.5 text-center transition-colors duration-200 after:absolute after:bottom-0 after:left-1/2 after:h-[3px] after:w-0 after:-translate-x-1/2 after:bg-turquoise after:transition-[width] after:duration-300";
   const mobileNavClass =
     "site-header__mobile-item group flex items-center gap-4 border-l-2 border-transparent py-4 pl-3 pr-2 text-foreground transition-colors hover:border-turquoise hover:bg-card/50 hover:text-primary";
+  const desktopNavDetailClass = isEn
+    ? "site-header__nav-detail mt-1.5 min-h-[2.5em] max-w-[160px] font-sans text-[12px] font-medium italic leading-[1.25] tracking-[0.01em] text-foreground/75"
+    : "site-header__nav-detail mt-1.5 min-h-[2.5em] max-w-[160px] font-sans text-[13px] font-medium italic leading-[1.25] tracking-[0.01em] text-foreground/75";
+  const mobileNavDetailClass = isEn
+    ? "site-header__mobile-detail text-[13px] font-medium italic leading-snug text-foreground/75"
+    : "site-header__mobile-detail font-sans text-[13px] font-medium italic leading-snug text-foreground/75";
 
   return (
     <header className="site-header sticky top-0 z-30 border-b border-border bg-stone-surface/95 backdrop-blur-md">
@@ -118,7 +124,7 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
                 <span className="font-display text-[18px] font-semibold leading-[1.02] tracking-tight text-foreground 2xl:text-[19px]">
                   {item.label}
                 </span>
-                <span className="mt-1.5 min-h-[2.5em] max-w-[160px] font-sans text-[12px] font-medium italic leading-[1.25] tracking-[0.01em] text-foreground/75">
+                <span className={desktopNavDetailClass}>
                   {item.detail}
                 </span>
               </>
@@ -249,7 +255,7 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
                     <span className="font-display text-xl font-semibold leading-none text-foreground transition-colors group-hover:text-primary">
                       {item.label}
                     </span>
-                    <span className="text-[13px] font-medium italic leading-snug text-foreground/75">
+                    <span className={mobileNavDetailClass}>
                       {item.detail}
                     </span>
                   </span>
