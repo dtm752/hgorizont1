@@ -294,7 +294,7 @@ describe("rendered navigation", () => {
     );
     expect(desktopCaptions).toHaveLength(4);
     expect(desktopCaptions.every((caption) => caption.classList.contains("text-[13px]"))).toBe(true);
-    expect(desktopCaptions.every((caption) => caption.classList.contains("font-sans"))).toBe(true);
+    expect(desktopCaptions.every((caption) => caption.classList.contains("font-display"))).toBe(true);
     expect(desktopCaptions.every((caption) => caption.classList.contains("font-medium"))).toBe(true);
     expect(desktopCaptions.every((caption) => caption.classList.contains("italic"))).toBe(true);
     expect(headerLinks.some((link) => link.textContent?.includes("Контакты"))).toBe(false);
@@ -327,7 +327,7 @@ describe("rendered navigation", () => {
       mobileNav?.querySelectorAll(".site-header__mobile-detail") ?? [],
     );
     expect(mobileCaptions).toHaveLength(4);
-    expect(mobileCaptions.every((caption) => caption.classList.contains("font-sans"))).toBe(true);
+    expect(mobileCaptions.every((caption) => caption.classList.contains("font-display"))).toBe(true);
     expect(mobileCaptions.every((caption) => caption.classList.contains("text-[13px]"))).toBe(true);
 
     await renderAt("/reki");

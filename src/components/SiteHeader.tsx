@@ -81,10 +81,10 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
     "site-header__mobile-item group flex items-center gap-4 border-l-2 border-transparent py-4 pl-3 pr-2 text-foreground transition-colors hover:border-turquoise hover:bg-card/50 hover:text-primary";
   const desktopNavDetailClass = isEn
     ? "site-header__nav-detail mt-1.5 min-h-[2.5em] max-w-[160px] font-sans text-[12px] font-medium italic leading-[1.25] tracking-[0.01em] text-foreground/75"
-    : "site-header__nav-detail mt-1.5 min-h-[2.5em] max-w-[160px] font-sans text-[13px] font-medium italic leading-[1.25] tracking-[0.01em] text-foreground/75";
+    : "site-header__nav-detail mt-1.5 min-h-[2.5em] max-w-[160px] font-display text-[13px] font-medium italic leading-[1.25] tracking-[0.01em] text-foreground/75";
   const mobileNavDetailClass = isEn
     ? "site-header__mobile-detail text-[13px] font-medium italic leading-snug text-foreground/75"
-    : "site-header__mobile-detail font-sans text-[13px] font-medium italic leading-snug text-foreground/75";
+    : "site-header__mobile-detail font-display text-[13px] font-medium italic leading-snug text-foreground/75";
 
   return (
     <header className="site-header sticky top-0 z-30 border-b border-border bg-stone-surface/95 backdrop-blur-md">

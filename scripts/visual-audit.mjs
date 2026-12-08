@@ -84,9 +84,10 @@ try {
           desktopDetail: (() => {
             const detail = header?.querySelector("nav:not(#mobile-nav) a > .site-header__nav-detail");
             return detail ? {
-              fontSans: detail.classList.contains("font-sans"),
+              fontDisplay: detail.classList.contains("font-display"),
               fontSize: getComputedStyle(detail).fontSize,
               fontFamily: getComputedStyle(detail).fontFamily,
+              expectedFontFamily: getComputedStyle(document.documentElement).getPropertyValue("--font-display").trim(),
             } : null;
           })(),
           logoLoaded: (header?.querySelector("img"))?.naturalWidth > 0,
@@ -201,7 +202,7 @@ try {
       if (layout.desktopNavVisible && layout.desktopNavLinks !== 4) errors.push(`expected 4 desktop navigation links, got ${layout.desktopNavLinks}`);
       if (layout.desktopNavVisible && layout.desktopNavOverlaps) errors.push("desktop navigation items overlap");
       if (layout.desktopNavVisible && route.lang !== "en") {
-        if (!layout.desktopDetail?.fontSans) errors.push("Russian desktop navigation captions must use the Golos Text font-sans face");
+        if (!layout.desktopDetail?.fontDisplay || layout.desktopDetail?.fontFamily !== layout.desktopDetail?.expectedFontFamily) errors.push("Russian desktop navigation captions must use the reference Cormorant display face");
         if (layout.desktopDetail?.fontSize !== "13px") errors.push(`Russian desktop navigation captions should be 13px, got ${layout.desktopDetail?.fontSize}`);
       }
       if (route.name === "booking") {
@@ -304,14 +305,15 @@ try {
           const mobileTypography = await page.evaluate(() => {
             const captions = [...document.querySelectorAll("#mobile-nav .site-header__mobile-detail")];
             return captions.map((caption) => ({
-              fontSans: caption.classList.contains("font-sans"),
+              fontDisplay: caption.classList.contains("font-display"),
               fontSize13: caption.classList.contains("text-[13px]"),
               fontFamily: getComputedStyle(caption).fontFamily,
+              expectedFontFamily: getComputedStyle(document.documentElement).getPropertyValue("--font-display").trim(),
             }));
           });
           if (mobileTypography.length !== 4) errors.push(`expected four Russian mobile navigation captions, got ${mobileTypography.length}`);
-          if (mobileTypography.some((caption) => !caption.fontSans || !caption.fontSize13)) {
-            errors.push("Russian mobile menu captions must use the same Golos Text font-sans face at 13px");
+          if (mobileTypography.some((caption) => !caption.fontDisplay || !caption.fontSize13 || caption.fontFamily !== caption.expectedFontFamily)) {
+            errors.push("Russian mobile menu captions must use the reference Cormorant display face at 13px");
           }
         }
         await page.screenshot({
