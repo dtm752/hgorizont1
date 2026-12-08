@@ -89,6 +89,9 @@ describe("rendered navigation", () => {
 
     await renderAt("/podrostki");
     expect(document.querySelector(".program-detail-hero")).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 2, name: /Когда стало трудно разговаривать/i })).toBeTruthy();
+    expect(document.querySelectorAll("figure img[alt]").length).toBe(3);
+    expect(screen.getByText(/стоковые фотографии для иллюстрации формата/i)).toBeTruthy();
   });
 
   it("renders the four direction landing pages and the dedicated corporate page", async () => {
@@ -120,6 +123,12 @@ describe("rendered navigation", () => {
     expect(screen.getByText(/Организацией займёмся мы/i)).toBeTruthy();
     expect(screen.getAllByText(/Когда психологическое сопровождение включено/i).length).toBeGreaterThan(0);
     expect(screen.getByText(/Сценарий подбирается не по шаблону/i)).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 2, name: /От активного дня до многодневного путешествия/i })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Активный тимбилдинг" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Корпоративные походы" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Программы выходного дня" })).toBeTruthy();
+    expect(document.querySelectorAll("figure img[alt]").length).toBe(3);
+    expect(screen.getByText(/стоковые фотографии показывают возможные форматы/i)).toBeTruthy();
   });
 
   it("provides working breadcrumbs across direction and programme pages", async () => {
@@ -346,6 +355,7 @@ describe("rendered navigation", () => {
     expect(screen.getAllByText(/Сплавы по Белой проводит команда нашего партнёра/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/команда партнёра/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/около 30 лет в горах/i).length).toBeGreaterThan(0);
+    expect(document.querySelector("#people-programs")?.textContent).toContain("которым стало труднее разговаривать и договариваться");
   });
 
   it("keeps the homepage focused on mountain routes and river trips", async () => {
@@ -478,5 +488,7 @@ describe("rendered navigation", () => {
     // Упоминаний два: в биографии и в карточке «Отвечает за безопасность».
     const mentions = await screen.findAllByText(/пик Ленина/i);
     expect(mentions.length).toBeGreaterThanOrEqual(2);
+    expect(document.body.textContent).toContain("Высотный опыт — восхождение на пик Ленина (7 134 м, Памир).");
+    expect(document.body.textContent).not.toContain("та же техника страховки");
   });
 });

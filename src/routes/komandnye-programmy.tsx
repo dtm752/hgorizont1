@@ -5,6 +5,8 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Picture } from "@/components/Picture";
+import { StockPhoto } from "@/components/StockPhoto";
+import { STOCK_PHOTOS } from "@/data/stock-photos";
 
 export const Route = createFileRoute("/komandnye-programmy")({
   head: () => ({
@@ -41,6 +43,25 @@ function TeamProgramsPage() {
             <div className="mt-8 flex flex-wrap gap-3">
               <a href={CONTACTS.phonePrimaryHref} className="inline-flex items-center gap-2 bg-turquoise px-5 py-3 text-sm font-medium text-accent-foreground hover:bg-turquoise/90">Обсудить тимбилдинг <ArrowUpRight className="h-4 w-4" /></a>
               <a href="#formats" className="inline-flex items-center gap-2 border border-graphite-foreground/40 px-5 py-3 text-sm font-medium text-graphite-foreground hover:bg-graphite-foreground/10">Форматы программ</a>
+            </div>
+          </div>
+        </section>
+
+        <section className="py-10 sm:py-14">
+          <div className="mx-auto max-w-7xl px-4 sm:px-8">
+            <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p className="editorial-eyebrow text-turquoise">Команда в действии</p>
+                <h2 className="mt-2 text-2xl font-semibold sm:text-3xl">От совместной задачи до общего маршрута</h2>
+              </div>
+              <p className="max-w-md text-xs leading-relaxed text-muted-foreground">
+                Стоковые фотографии показывают возможные форматы, а не документируют уже проведённые мероприятия «Хрустального горизонта».
+              </p>
+            </div>
+            <div className="grid gap-4 md:grid-cols-3">
+              <StockPhoto photo={STOCK_PHOTOS.teamActivity} />
+              <StockPhoto photo={STOCK_PHOTOS.routePlanning} />
+              <StockPhoto photo={STOCK_PHOTOS.forestHike} />
             </div>
           </div>
         </section>
@@ -102,9 +123,9 @@ function TeamProgramsPage() {
             <div className="grid gap-5 md:grid-cols-2">
               <article className="border border-border bg-card p-6 sm:p-8">
                 <p className="editorial-eyebrow text-turquoise">Базовый формат</p>
-                <h3 className="mt-2 text-2xl font-semibold">Командная программа</h3>
+                <h3 className="mt-2 text-2xl font-semibold">Активный тимбилдинг с инструктором</h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                  Маршрут, совместные задачи, распределение ролей и общее подведение итогов. Инструктор-проводник отвечает за организацию путешествия, темп группы и безопасность.
+                  Однодневный выезд или поход с совместными заданиями, распределением ролей и общим подведением итогов. Инструктор-проводник отвечает за организацию путешествия, темп группы и безопасность. Психолог не обязателен.
                 </p>
                 <ul className="mt-5 space-y-2 text-sm leading-relaxed text-foreground/85">
                   <li>Знакомство и адаптация участников</li>
@@ -115,7 +136,7 @@ function TeamProgramsPage() {
               </article>
               <article className="border border-border bg-card p-6 sm:p-8">
                 <p className="editorial-eyebrow text-turquoise">Расширенный формат</p>
-                <h3 className="mt-2 text-2xl font-semibold">Командная программа с психологом</h3>
+                <h3 className="mt-2 text-2xl font-semibold">Тимбилдинг с психологом</h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                   Когда психологическое сопровождение включено в программу, специалист участвует в разработке сценария и ведёт психологическую часть. Задачи, упражнения и границы работы согласуются с заказчиком заранее.
                 </p>
@@ -164,18 +185,21 @@ function TeamProgramsPage() {
           <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-8 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <p className="editorial-eyebrow text-turquoise">Форматы</p>
-              <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">Продолжительность зависит от задачи</h2>
-              <div className="mt-6 divide-y divide-border border-y border-border">
+              <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">От активного дня до многодневного путешествия</h2>
+              <div className="mt-6 grid gap-3 sm:grid-cols-2">
                 {[
-                  ["Один день", "Маршрут и командные задачи в пределах одного выезда."],
-                  ["Выходные", "Более длительная программа с несколькими этапами и временем для общего обсуждения."],
-                  ["Многодневный выезд", "Путешествие с ночёвкой, размещением и логистикой, собранными под команду."],
-                  ["Индивидуальный сценарий", "Разработка программы под конкретные цели, сезон, состав и возможности участников."],
+                  ["Активный тимбилдинг", "Подвижные активности и общие задачи на природе — без экстремальных испытаний."],
+                  ["Командные задания", "Совместные действия, распределение ролей, ориентирование и принятие решений."],
+                  ["Корпоративные походы", "Маршруты по окрестностям Белорецка с подходящим темпом и сопровождением."],
+                  ["Однодневные выезды", "Активная программа на один день с возвращением в тот же день."],
+                  ["Программы выходного дня", "Несколько этапов путешествия, время для отдыха и общего обсуждения."],
+                  ["Многодневные путешествия", "Маршрут, ночёвки, размещение и логистика, собранные под команду."],
+                  ["Индивидуальный сценарий", "Разработка программы под задачи компании, сезон, состав и возможности участников."],
                 ].map(([title, text]) => (
-                  <div key={title} className="grid gap-2 py-4 sm:grid-cols-12">
-                    <h3 className="font-semibold sm:col-span-4">{title}</h3>
-                    <p className="text-sm leading-relaxed text-muted-foreground sm:col-span-8">{text}</p>
-                  </div>
+                  <article key={title} className="border border-border bg-card p-4">
+                    <h3 className="font-semibold">{title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p>
+                  </article>
                 ))}
               </div>
             </div>
