@@ -18,10 +18,10 @@ import {
   webpSrcSet,
 } from "@/data/site-data";
 import { ALL_ROUTE_DETAILS } from "@/data/route-details";
-import { STOCK_PHOTOS } from "@/data/stock-photos";
+import { STOCK_PHOTOS, TEAM_PHOTOS } from "@/data/stock-photos";
 
 describe("stock photo selection", () => {
-  it("uses a natural family-in-autumn-forest photo for the shared-route planning card", () => {
+  it("keeps the family route-planning photo assigned only to the family programme", () => {
     expect(STOCK_PHOTOS.routePlanning.src).toBe("assets/img/stock/family-autumn-forest.jpg");
     expect(STOCK_PHOTOS.routePlanning.source).toBe("https://www.pexels.com/photo/a-family-walking-in-the-forest-5533872/");
     expect(STOCK_PHOTOS.routePlanning.photographer).toBe("Bulat Khamitov");
@@ -29,12 +29,16 @@ describe("stock photo selection", () => {
     expect(STOCK_PHOTOS.routePlanning.caption).toMatch(/идти вместе/i);
   });
 
-  it("uses a separate forest teamwork photo for the team activities card", () => {
-    expect(STOCK_PHOTOS.teamActivity.src).toBe("assets/img/stock/team-forest-activity.jpg");
-    expect(STOCK_PHOTOS.teamActivity.source).toBe("https://www.pexels.com/photo/a-woman-standing-on-a-rope-while-touching-her-teammates-hand-10855491/");
-    expect(STOCK_PHOTOS.teamActivity.photographer).toBe("Danny Sanz");
-    expect(STOCK_PHOTOS.teamActivity.alt).toMatch(/помогают друг другу.*командное упражнение/i);
-    expect(STOCK_PHOTOS.teamActivity.caption).toMatch(/поддерживать друг друга/i);
+  it("uses real project-archive group photographs on the corporate team-building page", () => {
+    expect(TEAM_PHOTOS.teamActivity.src).toBe("assets/img/quad-passengers.jpg");
+    expect(TEAM_PHOTOS.teamActivity.alt).toMatch(/группа взрослых путешественников/i);
+    expect(TEAM_PHOTOS.routePlanning.src).toBe("assets/img/aigir-real.jpg");
+    expect(TEAM_PHOTOS.routePlanning.alt).toMatch(/группа туристов.*Айгира/i);
+    expect(TEAM_PHOTOS.routePlanning.caption).toBe("Идти вместе и находить общий путь");
+    expect(TEAM_PHOTOS.forestHike.src).toBe("assets/img/gallery-6.jpg");
+    expect(TEAM_PHOTOS.forestHike.alt).toMatch(/два туриста.*Южного Урала/i);
+    expect(new Set(Object.values(TEAM_PHOTOS).map((photo) => photo.src)).size).toBe(3);
+    expect(Object.values(TEAM_PHOTOS).every((photo) => !photo.src.includes("/stock/"))).toBe(true);
   });
 });
 

@@ -1,8 +1,9 @@
 export interface StockPhotoAsset {
   key: string;
   src: string;
-  source: string;
-  photographer: string;
+  source?: string;
+  photographer?: string;
+  credit?: string;
   alt: string;
   caption: string;
 }
@@ -40,6 +41,31 @@ export const STOCK_PHOTOS = {
     alt: "Участники помогают друг другу пройти командное упражнение на лесной поляне",
     caption: "Действовать сообща и поддерживать друг друга",
   },
+ } satisfies Record<string, StockPhotoAsset>;
+
+export const TEAM_PHOTOS = {
+  teamActivity: {
+    key: "team-activity",
+    src: "assets/img/quad-passengers.jpg",
+    credit: "Фото из архива проекта",
+    alt: "Группа взрослых путешественников собралась у квадроцикла перед совместным маршрутом",
+    caption: "Начать путь одной командой",
+  },
+  routePlanning: {
+    key: "team-route",
+    src: "assets/img/aigir-real.jpg",
+    credit: "Фото из архива проекта",
+    alt: "Группа туристов поднялась на скальные останцы Айгира",
+    caption: "Идти вместе и находить общий путь",
+  },
+  forestHike: {
+    key: "team-hike",
+    src: "assets/img/gallery-6.jpg",
+    credit: "Фото из архива проекта",
+    alt: "Два туриста идут по заснеженному горному склону Южного Урала",
+    caption: "Поддерживать общий темп на маршруте",
+  },
 } satisfies Record<string, StockPhotoAsset>;
 
-// The team-activity image is a Pexels stock illustration; its geographic origin is not verified.
+// Корпоративная страница использует фотографии из уже существующего архива проекта,
+// а не стоковые изображения с зарубежными моделями и неподтверждённой географией.

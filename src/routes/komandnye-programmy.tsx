@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Picture } from "@/components/Picture";
 import { StockPhoto } from "@/components/StockPhoto";
-import { STOCK_PHOTOS } from "@/data/stock-photos";
+import { TEAM_PHOTOS } from "@/data/stock-photos";
 
 export const Route = createFileRoute("/komandnye-programmy")({
   head: () => ({
@@ -59,9 +59,9 @@ function TeamProgramsPage() {
               </p>
             </div>
             <div className="grid gap-4 md:grid-cols-3">
-              <StockPhoto photo={STOCK_PHOTOS.teamActivity} />
-              <StockPhoto photo={STOCK_PHOTOS.routePlanning} />
-              <StockPhoto photo={STOCK_PHOTOS.forestHike} />
+              <StockPhoto photo={TEAM_PHOTOS.teamActivity} />
+              <StockPhoto photo={TEAM_PHOTOS.routePlanning} />
+              <StockPhoto photo={TEAM_PHOTOS.forestHike} />
             </div>
           </div>
         </section>
