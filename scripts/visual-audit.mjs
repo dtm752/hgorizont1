@@ -203,7 +203,7 @@ try {
       if (layout.desktopNavVisible && layout.desktopNavOverlaps) errors.push("desktop navigation items overlap");
       if (layout.desktopNavVisible && route.lang !== "en") {
         if (!layout.desktopDetail?.fontDisplay || layout.desktopDetail?.fontFamily !== layout.desktopDetail?.expectedFontFamily) errors.push("Russian desktop navigation captions must use the reference Cormorant display face");
-        if (layout.desktopDetail?.fontSize !== "13px") errors.push(`Russian desktop navigation captions should be 13px, got ${layout.desktopDetail?.fontSize}`);
+        if (layout.desktopDetail?.fontSize !== "14px") errors.push(`Russian desktop navigation captions should be 14px, got ${layout.desktopDetail?.fontSize}`);
       }
       if (route.name === "booking") {
         const contacts = await page.evaluate(() => ({
@@ -306,14 +306,14 @@ try {
             const captions = [...document.querySelectorAll("#mobile-nav .site-header__mobile-detail")];
             return captions.map((caption) => ({
               fontDisplay: caption.classList.contains("font-display"),
-              fontSize13: caption.classList.contains("text-[13px]"),
+              fontSize13: caption.classList.contains("text-[14px]"),
               fontFamily: getComputedStyle(caption).fontFamily,
               expectedFontFamily: getComputedStyle(document.documentElement).getPropertyValue("--font-display").trim(),
             }));
           });
           if (mobileTypography.length !== 4) errors.push(`expected four Russian mobile navigation captions, got ${mobileTypography.length}`);
           if (mobileTypography.some((caption) => !caption.fontDisplay || !caption.fontSize13 || caption.fontFamily !== caption.expectedFontFamily)) {
-            errors.push("Russian mobile menu captions must use the reference Cormorant display face at 13px");
+            errors.push("Russian mobile menu captions must use the reference Cormorant display face at 14px");
           }
         }
         await page.screenshot({

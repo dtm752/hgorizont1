@@ -293,7 +293,7 @@ describe("rendered navigation", () => {
       document.querySelectorAll("header nav:not(#mobile-nav) a > span:nth-child(3)"),
     );
     expect(desktopCaptions).toHaveLength(4);
-    expect(desktopCaptions.every((caption) => caption.classList.contains("text-[13px]"))).toBe(true);
+    expect(desktopCaptions.every((caption) => caption.classList.contains("text-[14px]"))).toBe(true);
     expect(desktopCaptions.every((caption) => caption.classList.contains("font-display"))).toBe(true);
     const desktopPrimaryLabels = Array.from(
       document.querySelectorAll("header nav:not(#mobile-nav) .site-header__nav-label"),
@@ -333,7 +333,7 @@ describe("rendered navigation", () => {
     );
     expect(mobileCaptions).toHaveLength(4);
     expect(mobileCaptions.every((caption) => caption.classList.contains("font-display"))).toBe(true);
-    expect(mobileCaptions.every((caption) => caption.classList.contains("text-[13px]"))).toBe(true);
+    expect(mobileCaptions.every((caption) => caption.classList.contains("text-[14px]"))).toBe(true);
 
     await renderAt("/reki");
     nav = document.querySelector('header nav[aria-label="Основная навигация"]');
