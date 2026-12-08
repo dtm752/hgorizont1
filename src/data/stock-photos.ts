@@ -18,11 +18,11 @@ export const STOCK_PHOTOS = {
   },
   routePlanning: {
     key: "route-planning",
-    src: "assets/img/stock/route-planning.jpg",
-    source: "https://www.pexels.com/photo/friends-looking-at-the-map-9630187/",
-    photographer: "Ivan S",
-    alt: "Небольшая группа путешественников вместе рассматривает карту в лесу",
-    caption: "Обсудить путь и принять общее решение",
+    src: "assets/img/stock/family-autumn-forest.jpg",
+    source: "https://www.pexels.com/photo/a-family-walking-in-the-forest-5533872/",
+    photographer: "Bulat Khamitov",
+    alt: "Мама с двумя детьми идут по осенней лесной тропе",
+    caption: "Идти вместе и находить общий путь",
   },
   forestHike: {
     key: "forest-hike",

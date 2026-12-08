@@ -7,7 +7,7 @@
 | Локальный файл | Использование | Фотограф | Исходная страница |
 |---|---|---|---|
 | `family-conversation.jpg` | Родитель и подросток беседуют на природе | Kindel Media | https://www.pexels.com/photo/a-man-face-to-face-with-his-son-8550830/ |
-| `route-planning.jpg` | Совместное обсуждение карты | Ivan S | https://www.pexels.com/photo/friends-looking-at-the-map-9630187/ |
+| `family-autumn-forest.jpg` | Мама с двумя детьми идут по осеннему лесу | Bulat Khamitov | https://www.pexels.com/photo/a-family-walking-in-the-forest-5533872/ |
 | `forest-hike.jpg` | Группа на лесной тропе | Golden Jojo | https://www.pexels.com/photo/group-hiking-through-lush-forest-trail-33720066/ |
 | `team-activity.jpg` | Командное упражнение на открытом воздухе | RDNE Stock project | https://www.pexels.com/photo/group-of-friends-participating-in-a-team-building-7551264/ |
 

@@ -18,6 +18,17 @@ import {
   webpSrcSet,
 } from "@/data/site-data";
 import { ALL_ROUTE_DETAILS } from "@/data/route-details";
+import { STOCK_PHOTOS } from "@/data/stock-photos";
+
+describe("stock photo selection", () => {
+  it("uses a natural family-in-autumn-forest photo for the shared-route planning card", () => {
+    expect(STOCK_PHOTOS.routePlanning.src).toBe("assets/img/stock/family-autumn-forest.jpg");
+    expect(STOCK_PHOTOS.routePlanning.source).toBe("https://www.pexels.com/photo/a-family-walking-in-the-forest-5533872/");
+    expect(STOCK_PHOTOS.routePlanning.photographer).toBe("Bulat Khamitov");
+    expect(STOCK_PHOTOS.routePlanning.alt).toMatch(/мама с двумя детьми.*осенней лесной тропе/i);
+    expect(STOCK_PHOTOS.routePlanning.caption).toMatch(/идти вместе/i);
+  });
+});
 
 describe("site-data integrity", () => {
   it("ASSETS contains all required image URLs", () => {
