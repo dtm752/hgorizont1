@@ -34,10 +34,10 @@ export const STOCK_PHOTOS = {
   },
   teamActivity: {
     key: "team-activity",
-    src: "assets/img/stock/team-activity.jpg",
-    source: "https://www.pexels.com/photo/group-of-friends-participating-in-a-team-building-7551264/",
-    photographer: "RDNE Stock project",
-    alt: "Участники выполняют совместное командное упражнение на открытом воздухе",
-    caption: "Командные активности без экстремальных испытаний",
+    src: "assets/img/stock/team-forest-activity.jpg",
+    source: "https://www.pexels.com/photo/a-woman-standing-on-a-rope-while-touching-her-teammates-hand-10855491/",
+    photographer: "Danny Sanz",
+    alt: "Участники помогают друг другу пройти командное упражнение на лесной поляне",
+    caption: "Действовать сообща и поддерживать друг друга",
   },
 } satisfies Record<string, StockPhotoAsset>;
