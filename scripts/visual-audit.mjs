@@ -142,7 +142,7 @@ try {
                   naturalWidth: img?.naturalWidth ?? 0,
                   naturalHeight: img?.naturalHeight ?? 0,
                   src,
-                  local: img ? new URL(src, location.href).origin === location.origin && src.includes("/hgorizont1/assets/img/stock/") : false,
+                  local: img ? new URL(src, location.href).origin === location.origin && src.includes("/hgorizont1/assets/img/") : false,
                 };
               }),
             };
