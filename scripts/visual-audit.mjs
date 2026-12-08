@@ -185,7 +185,7 @@ try {
       }
       await page.evaluate(() => window.scrollTo(0, 0));
 
-      if (layout.desktopNavVisible      if (layout.desktopNavVisible && layout.desktopNavLinks !== 4) errors.push(`expected 4 desktop navigation links, got ${layout.desktopNavLinks}`);
+      if (layout.desktopNavVisible && layout.desktopNavLinks !== 4) errors.push(`expected 4 desktop navigation links, got ${layout.desktopNavLinks}`);
       if (layout.desktopNavVisible && layout.desktopNavOverlaps) errors.push("desktop navigation items overlap");
       if (route.name === "booking") {
         const contacts = await page.evaluate(() => ({
