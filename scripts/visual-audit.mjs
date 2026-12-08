@@ -46,7 +46,9 @@ try {
       const pageErrors = [];
       page.on("pageerror", (error) => pageErrors.push(error.message));
       page.on("requestfailed", (request) => {
-        if (request.url().includes("/assets/") && /\.(css|js|mjs)(\?|$)/.test(request.url())) {
+        if (request.resourceType() === "image") {
+          pageErrors.push("image request failed: " + request.url());
+        } else if (request.url().includes("/assets/") && /\.(css|js|mjs)(\?|$)/.test(request.url())) {
           pageErrors.push("asset request failed: " + request.url());
         }
       });
@@ -124,6 +126,32 @@ try {
         });
         if (brokenImages.length) {
           errors.push(...brokenImages.map((src) => "broken image: " + src));
+        }
+        const expectedStockCount = route.name === "obshchiy-marshrut" || route.name === "team-programmes" ? 3 : 0;
+        if (expectedStockCount > 0) {
+          const stockAudit = await page.evaluate(() => {
+            const figures = [...document.querySelectorAll("figure[data-stock-photo]")];
+            return {
+              count: figures.length,
+              images: figures.map((figure) => {
+                const img = figure.querySelector("img");
+                const src = img?.currentSrc || img?.src || "";
+                return {
+                  key: figure.getAttribute("data-stock-photo"),
+                  complete: img?.complete === true,
+                  naturalWidth: img?.naturalWidth ?? 0,
+                  naturalHeight: img?.naturalHeight ?? 0,
+                  src,
+                  local: img ? new URL(src, location.href).origin === location.origin && src.includes("/hgorizont1/assets/img/stock/") : false,
+                };
+              }),
+            };
+          });
+          if (stockAudit.count !== expectedStockCount) errors.push(`expected ${expectedStockCount} stock-photo placements, got ${stockAudit.count}`);
+          for (const photo of stockAudit.images) {
+            if (!photo.complete || photo.naturalWidth <= 0 || photo.naturalHeight <= 0) errors.push(`stock photo did not decode: ${photo.key} (${photo.src})`);
+            if (!photo.local) errors.push(`stock photo is not loaded from this site: ${photo.key} (${photo.src})`);
+          }
         }
         await page.screenshot({
           path: path.join(outputDir, `${viewport.name}-${route.name}-full.jpg`),

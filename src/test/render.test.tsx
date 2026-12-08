@@ -53,7 +53,8 @@ describe("rendered navigation", () => {
     expect(hero?.querySelector(".home-hero__scrim")).toBeTruthy();
     expect(hero?.querySelector("h1")).toBeTruthy();
     expect(document.querySelectorAll("#routes article").length).toBe(3);
-    expect(document.querySelector(".home-hero a[href$='#routes']")).toBeTruthy();
+    expect(document.querySelector('#routes a[href="/marshruty"]')?.textContent).toMatch(/Смотреть все маршруты/i);
+    expect(document.querySelector('.home-hero a[href="/marshruty"]')).toBeTruthy();
     expect(document.querySelector("#directions")).toBeNull();
     expect(document.querySelector("#trust")).toBeTruthy();
     const mainChildren = Array.from(document.querySelector("main")?.children ?? []);
@@ -90,8 +91,12 @@ describe("rendered navigation", () => {
     await renderAt("/podrostki");
     expect(document.querySelector(".program-detail-hero")).toBeTruthy();
     expect(screen.getByRole("heading", { level: 2, name: /Когда стало трудно разговаривать/i })).toBeTruthy();
-    expect(document.querySelectorAll("figure img[alt]").length).toBe(3);
+    expect(document.querySelectorAll("figure[data-stock-photo] img[alt]").length).toBe(3);
     expect(screen.getByText(/стоковые фотографии для иллюстрации формата/i)).toBeTruthy();
+    expect(screen.getByText(/готовится к первому запуску/i)).toBeTruthy();
+    expect(screen.queryByText(/В проектную модель заложены онлайн-встреча/i)).toBeNull();
+    expect(document.querySelector("#team-details")).toBeTruthy();
+    expect(document.querySelector("#formats")).toBeTruthy();
   });
 
   it("renders the four direction landing pages and the dedicated corporate page", async () => {
@@ -120,14 +125,19 @@ describe("rendered navigation", () => {
     await renderAt("/komandnye-programmy");
     expect(screen.getByRole("heading", { level: 1, name: /Корпоративные тимбилдинги на природе Южного Урала/i })).toBeTruthy();
     expect(screen.getByText(/от активных командных мероприятий и походов до многодневных путешествий/i)).toBeTruthy();
-    expect(screen.getByText(/Организацией займёмся мы/i)).toBeTruthy();
+    expect(screen.getByText(/Помогаем собрать корпоративный выезд/i)).toBeTruthy();
+    expect(screen.queryByText(/Организацией займёмся мы/i)).toBeNull();
     expect(screen.getAllByText(/Когда психологическое сопровождение включено/i).length).toBeGreaterThan(0);
     expect(screen.getByText(/Сценарий подбирается не по шаблону/i)).toBeTruthy();
     expect(screen.getByRole("heading", { level: 2, name: /От активного дня до многодневного путешествия/i })).toBeTruthy();
     expect(screen.getByRole("heading", { name: "Активный тимбилдинг" })).toBeTruthy();
     expect(screen.getByRole("heading", { name: "Корпоративные походы" })).toBeTruthy();
     expect(screen.getByRole("heading", { name: "Программы выходного дня" })).toBeTruthy();
-    expect(document.querySelectorAll("figure img[alt]").length).toBe(3);
+    expect(screen.getByRole("heading", { level: 2, name: "Как может пройти командный день" })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 2, name: "Подбираем формат под состав команды" })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 2, name: "Что будет в предложении для вашей компании" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Что написать для первого расчёта" })).toBeTruthy();
+    expect(document.querySelectorAll("figure[data-stock-photo] img[alt]").length).toBe(3);
     expect(screen.getByText(/стоковые фотографии показывают возможные форматы/i)).toBeTruthy();
   });
 
@@ -477,6 +487,8 @@ describe("rendered navigation", () => {
     await renderAt("/booking");
     expect(screen.queryByText(/демонстрационные ориентиры/i)).toBeNull();
     expect(screen.getByText(/Стоимость указывается по запросу/i)).toBeTruthy();
+    expect(screen.queryByText(/Уточнить ближайший выезд/i)).toBeNull();
+    expect(screen.getByText(/постоянное онлайн-расписание не публикуется/i)).toBeTruthy();
 
     await renderAt("/offer");
     expect(screen.queryByText(/демонстрационной версии сайта/i)).toBeNull();

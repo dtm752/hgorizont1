@@ -133,7 +133,34 @@ function FamilyRoutePage() {
           </div>
         </section>
 
-        <section className="py-14 sm:py-20">
+        <section className="border-b border-border bg-stone-warm py-12 sm:py-16">
+          <div className="mx-auto max-w-7xl px-4 sm:px-8">
+            <p className="editorial-eyebrow text-turquoise">Перед первым запуском</p>
+            <h2 className="mt-2 max-w-3xl text-3xl font-semibold sm:text-4xl">Сначала знакомство и проверка готовности — потом поездка</h2>
+            <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+              «Общий маршрут» готовится к первому запуску. Эта страница описывает планируемую модель программы, а не отчёт о ранее проведённых выездах. Даты и запись появятся после подтверждения психолога, состава команды, маршрута, сценария и условий участия. Сейчас обращение — это знакомство и обсуждение интереса, а не бронирование.
+            </p>
+            <nav aria-label="Кратко о программе" className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {[
+                ["Для кого", "#for-whom"],
+                ["Как устроена работа", "#how-it-works"],
+                ["Как проходит поездка", "#program-schedule"],
+                ["Кто будет рядом", "#team-details"],
+                ["Форматы", "#formats"],
+                ["Обсудить участие", "#participation"],
+              ].map(([label, href], index) => (
+                <a key={href} href={href} className="flex items-center gap-3 border border-border bg-card px-4 py-3 text-sm font-medium text-foreground transition-colors hover:border-turquoise hover:text-primary">
+                  <span className="font-display text-xl text-sand">0{index + 1}</span>
+                  {label}
+                  <ArrowUpRight className="ml-auto h-4 w-4 shrink-0 text-turquoise" />
+                </a>
+              ))}
+            </nav>
+          </div>
+        </section>
+
+        <section id="for-whom" className="py-14 sm:py-20">
+          <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-8 lg:grid-cols-12 lg:items-start">        <section className="py-14 sm:py-20">
           <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-8 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-7">
               <HeartHandshake className="h-6 w-6 text-turquoise" />
@@ -155,24 +182,25 @@ function FamilyRoutePage() {
               </p>
             </div>
             <aside className="border border-border bg-stone-warm p-6 sm:p-8 lg:col-span-5">
-              <p className="editorial-eyebrow text-turquoise">Ориентир пилотной группы</p>
+              <p className="editorial-eyebrow text-turquoise">Предлагаемая модель группы</p>
               <h3 className="mt-2 text-xl font-semibold">Небольшая группа семей</h3>
               <dl className="mt-4 space-y-4">
                 <div className="border-b border-border pb-3">
-                  <dt className="text-xs text-muted-foreground">Предлагаемый состав</dt>
+                  <dt className="text-xs text-muted-foreground">Предварительный ориентир</dt>
                   <dd className="mt-1 text-base font-semibold">4–6 семей</dd>
                   <p className="mt-1 text-xs leading-relaxed text-muted-foreground">Один подросток и один родитель или другой законный представитель от семьи.</p>
                 </div>
                 <div className="border-b border-border pb-3">
-                  <dt className="text-xs text-muted-foreground">Рекомендуемый возраст для пилота</dt>
+                  <dt className="text-xs text-muted-foreground">Предварительный возрастной диапазон</dt>
                   <dd className="mt-1 text-base font-semibold">13–17 лет</dd>
-                  <p className="mt-1 text-xs leading-relaxed text-muted-foreground">Возрастной состав и окончательные критерии участия утверждают психолог и инструктор после оценки маршрута и группы.</p>
+                  <p className="mt-1 text-xs leading-relaxed text-muted-foreground">Возраст, размер и состав первой группы будут подтверждены после того, как определятся специалист, маршрут и требования безопасности.</p>
                 </div>
                 <div>
                   <dt className="text-xs text-muted-foreground">Принцип участия</dt>
                   <dd className="mt-1 text-base font-semibold">Добровольно для подростка и взрослого</dd>
                 </div>
               </dl>
+              <p className="mt-4 border-t border-border pt-4 text-xs leading-relaxed text-muted-foreground">Это ориентиры для проектирования, а не опубликованные условия набора.</p>
             </aside>
           </div>
         </section>
@@ -237,7 +265,7 @@ function FamilyRoutePage() {
                 ["01", "Знакомство", "Отдельно обсуждаем ожидания и вопросы родителя и подростка. Важно понять, подходит ли семье групповой формат и хочет ли подросток участвовать."],
                 ["02", "Подготовка", "Согласуем маршрут, нагрузку, размещение, питание, транспорт, экипировку, правила и необходимые документы."],
                 ["03", "Путешествие", "Проходим маршрут и выполняем добровольные задания, которые психолог и инструктор заранее встроили в сценарий путешествия. Обсуждаем опыт только в подходящих и безопасных местах."],
-                ["04", "Обратная связь", "В проектную модель заложены онлайн-встреча через 7–10 дней и итоговая обратная связь через 3–4 недели. Формат и участие специалиста подтверждаются до согласования поездки."],
+                ["04", "После возвращения", "Возможность и формат обратной связи обсуждаются отдельно. Они не считаются автоматически включённой услугой и будут указаны в условиях только после подтверждения специалиста и готовности команды."],
               ].map(([number, title, text]) => (
                 <article key={number} className="bg-card p-6">
                   <span className="font-display text-3xl text-sand">{number}</span>
@@ -283,7 +311,7 @@ function FamilyRoutePage() {
           </div>
         </section>
 
-        <section className="py-14 sm:py-20">
+        <section id="formats" className="py-14 sm:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-8">
             <div className="max-w-3xl">
               <p className="editorial-eyebrow text-turquoise">Два формата</p>
@@ -307,37 +335,38 @@ function FamilyRoutePage() {
                   Рекомендуемая модель флагмана: больше времени для знакомства, нескольких этапов совместного действия, спокойной рефлексии и семейных договорённостей. Не требуется искусственно увеличивать физическую нагрузку.
                 </p>
                 <p className="mt-5 border-t border-border pt-4 text-xs leading-relaxed text-muted-foreground">
-                  Этот формат предлагается как основной для пилотной проверки методики.
+                  Этот формат рассматривается как основной вариант. Доступность, сценарий и окончательные условия будут подтверждены до открытия записи.
                 </p>
               </article>
             </div>
           </div>
         </section>
 
-        <section className="border-y border-border bg-stone-warm py-14 sm:py-20">
+        <section id="team-details" className="border-y border-border bg-stone-warm py-14 sm:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-8">
             <p className="editorial-eyebrow text-turquoise">Кто будет рядом</p>
-            <h2 className="mt-2 max-w-3xl text-3xl font-semibold sm:text-4xl">Психолог и инструктор разрабатывают программу вместе</h2>
+            <h2 className="mt-2 max-w-3xl text-3xl font-semibold sm:text-4xl">Психолог и инструктор должны разработать программу вместе</h2>
+            <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">Планируемая методика объединяет психологическую и туристическую части. Конкретный психолог, его образование, квалификация и опыт будут представлены после подтверждения участия специалиста.</p>
             <div className="mt-8 grid gap-5 md:grid-cols-2">
               <article className="border border-border bg-card p-6 sm:p-8">
                 <HeartHandshake className="h-5 w-5 text-turquoise" />
-                <h3 className="mt-3 text-xl font-semibold">Ведущий психолог</h3>
+                <h3 className="mt-3 text-xl font-semibold">Роль психолога</h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                  Участвует в разработке психологической логики программы, подготавливает упражнения, проводит предварительные беседы, наблюдает за взаимодействием группы, ведёт обсуждения и помогает семье сформулировать дальнейшие договорённости.
+                  В планируемой модели психолог совместно с инструктором разрабатывает психологическую логику программы, готовит задания, проводит предварительное знакомство и ведёт обсуждения. Конкретный специалист и объём его участия должны быть подтверждены до открытия записи.
                 </p>
               </article>
               <article className="border border-border bg-card p-6 sm:p-8">
                 <Compass className="h-5 w-5 text-turquoise" />
-                <h3 className="mt-3 text-xl font-semibold">Главный инструктор-проводник</h3>
+                <h3 className="mt-3 text-xl font-semibold">Роль инструктора-проводника</h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                  Подбирает маршрут и нагрузку, готовит план движения, оценивает погодные и маршрутные условия, отвечает за инструктаж, снаряжение и туристическую безопасность. Психологические задания согласуются с ним заранее.
+                  Инструктор подбирает маршрут и нагрузку, готовит план движения, оценивает погоду и состояние пути, отвечает за инструктаж и туристическую безопасность. Психологические задания встраиваются в сценарий только после согласования с инструктором.
                 </p>
               </article>
             </div>
             <div className="mt-5 grid gap-5 md:grid-cols-3">
               {[
-                ["Психолог-супервизор", "Для пилотного этапа рекомендуется второй специалист: независимая оценка методики, разбор сложных ситуаций и супервизия."],
-                ["Второй инструктор", "В пилотном выездном формате предусматривается второй инструктор: замыкание группы, контроль темпа и помощь участникам."],
+                ["Психолог-супервизор", "Необходимость независимой супервизии и участие второго психолога определяются после привлечения основного специалиста."],
+                ["Дополнительный инструктор", "Число инструкторов определяется по маршруту, числу участников и плану безопасности; второй сопровождающий не считается подтверждённым автоматически."],
                 ["Координатор", "Организационная связь с родителями, документы, транспорт, размещение, питание и координация контрольных точек."],
               ].map(([title, text]) => (
                 <article key={title} className="border border-border bg-card p-5">
@@ -397,7 +426,7 @@ function FamilyRoutePage() {
               ))}
             </div>
             <p className="mt-5 text-xs leading-relaxed text-muted-foreground">
-              Это возможные результаты совместного опыта, а не гарантированный эффект. Обратная связь после поездки включается в согласованный сценарий и подтверждается до участия.
+              Это возможные результаты совместного опыта, а не гарантированный эффект. Возможность дополнительной обратной связи после возвращения обсуждается отдельно и включается в предложение только после подтверждения специалиста и формата.
             </p>
           </div>
         </section>
@@ -411,9 +440,9 @@ function FamilyRoutePage() {
                 {[
                   "Родитель связывается с организатором и получает первичную информацию.",
                   "Семья знакомится с программой; отдельно выясняется желание подростка участвовать.",
-                  "Психолог обсуждает с семьёй ожидания и соответствие группового формата ситуации.",
+                  "После подтверждения конкретного специалиста семья знакомится с психологом и обсуждает ожидания, добровольность участия подростка и соответствие группового формата ситуации.",
                   "Инструктор подбирает маршрут и оценивает нагрузку и организационные условия.",
-                  "Семья получает подтверждённый состав команды, сценарий, условия и список документов.",
+                  "Семья получает состав команды, сценарий, маршрут, нагрузку, перечень услуг и условия — до оформления участия."
                   "Участие оформляется только при согласии законного представителя и добровольном согласии подростка.",
                 ].map((step, index) => (
                   <li key={step} className="flex gap-4 text-sm leading-relaxed">

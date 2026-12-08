@@ -51,11 +51,12 @@ function BookingPage() {
         <section className="route-detail-panel mt-12 border border-border bg-card p-6 sm:p-8">
           <p className="editorial-eyebrow text-turquoise">Связаться с организатором</p>
           <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">
-            Уточнить ближайший выезд
+            Обсудить подходящую поездку
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-            Позвоните или напишите напрямую. Андрей уточнит возможность участия,
-            дату, стоимость, подготовку и условия конкретного маршрута.
+            Позвоните или напишите напрямую. Обсудим подходящие маршруты, возможные даты,
+            нагрузку, подготовку, экипировку, трансфер и стоимость. Дату конкретного
+            выезда подтвердит организатор — постоянное онлайн-расписание не публикуется.
           </p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <a
@@ -100,15 +101,15 @@ function BookingPage() {
               </h3>
               <ul className="mt-3 space-y-2 text-sm leading-relaxed text-foreground/90">
                 <li>маршрут и число дней;</li>
-                <li>число участников и подходящая конфигурация группы;</li>
-                <li>трансфер и квадро-заброска;</li>
+                <li>число участников и состав группы;</li>
+                <li>трансфер и доставка к началу маршрута на квадроциклах;</li>
                 <li>проживание и питание;</li>
                 <li>аренда снаряжения.</li>
               </ul>
             </div>
             <div>
               <h3 className="text-xs font-semibold tracking-wider text-turquoise uppercase">
-                Организационная основа
+                Что входит в организацию поездки
               </h3>
               <ul className="mt-3 space-y-2 text-sm leading-relaxed text-foreground/90">
                 <li>работа инструктора-проводника;</li>

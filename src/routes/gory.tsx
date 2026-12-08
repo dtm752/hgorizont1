@@ -56,8 +56,8 @@ function MountainsPage() {
               Однодневные походы из Белорецка, авторские маршруты по хребтам и многодневные путешествия. Андрей лично ведёт пешие маршруты и подбирает путь под сезон, условия и возможности группы.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link to="/gory" hash="multi-day" className="inline-flex items-center gap-2 bg-turquoise px-5 py-3 text-sm font-medium text-accent-foreground hover:bg-turquoise/90">
-                Многодневные маршруты <ArrowUpRight className="h-4 w-4" />
+              <Link to="/marshruty" hash="author-mountains" className="inline-flex items-center gap-2 bg-turquoise px-5 py-3 text-sm font-medium text-accent-foreground hover:bg-turquoise/90">
+                Все горные маршруты <ArrowUpRight className="h-4 w-4" />
               </Link>
               <Link to="/booking" className="inline-flex items-center gap-2 border border-graphite-foreground/40 px-5 py-3 text-sm font-medium text-graphite-foreground hover:bg-graphite-foreground/10">
                 Подобрать путешествие

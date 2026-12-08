@@ -48,7 +48,7 @@ function RiversPage() {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link to="/booking" className="inline-flex items-center gap-2 bg-turquoise px-5 py-3 text-sm font-medium text-accent-foreground hover:bg-turquoise/90">Обсудить сплав <ArrowUpRight className="h-4 w-4" /></Link>
-              <Link to="/marshruty" className="inline-flex items-center gap-2 border border-graphite-foreground/40 px-5 py-3 text-sm font-medium text-graphite-foreground hover:bg-graphite-foreground/10">Горы и комбинированные маршруты</Link>
+              <Link to="/marshruty" className="inline-flex items-center gap-2 border border-graphite-foreground/40 px-5 py-3 text-sm font-medium text-graphite-foreground hover:bg-graphite-foreground/10">Все маршруты и программы</Link>
             </div>
             <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 border-t border-graphite-foreground/25 pt-4 text-xs text-graphite-foreground/75">
               <span>Основной сезон — май–август</span><span>От одного дня до нескольких</span><span>Белорецк — точка организации поездки</span>

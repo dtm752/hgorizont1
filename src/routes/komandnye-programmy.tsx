@@ -39,7 +39,7 @@ function TeamProgramsPage() {
           <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-8 sm:py-24">
             <p className="editorial-eyebrow text-sand">Люди · для организаций и команд</p>
             <h1 className="mt-3 max-w-5xl text-4xl leading-[1.04] font-semibold sm:text-6xl">Корпоративные тимбилдинги <span className="italic text-turquoise-soft">на природе Южного Урала</span></h1>
-            <p className="mt-5 max-w-3xl text-base leading-relaxed text-graphite-foreground/85 sm:text-lg">Организуем корпоративные выезды в Белорецке и окрестностях: от активных командных мероприятий и походов до многодневных путешествий. Разработаем программу под вашу компанию. По желанию подключим психолога — от подготовки сценария до участия в проведении. Организацией займёмся мы.</p>
+            <p className="mt-5 max-w-3xl text-base leading-relaxed text-graphite-foreground/85 sm:text-lg">Помогаем собрать корпоративный выезд в Белорецке и на Южном Урале: от активного дня и похода до многодневного путешествия. Обсудим задачу, предложим сценарий и проверим, какие транспорт, оборудование, питание, размещение и сопровождение доступны для выбранного формата. Психолог подключается, если его участие отдельно согласовано.</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href={CONTACTS.phonePrimaryHref} className="inline-flex items-center gap-2 bg-turquoise px-5 py-3 text-sm font-medium text-accent-foreground hover:bg-turquoise/90">Обсудить тимбилдинг <ArrowUpRight className="h-4 w-4" /></a>
               <a href="#formats" className="inline-flex items-center gap-2 border border-graphite-foreground/40 px-5 py-3 text-sm font-medium text-graphite-foreground hover:bg-graphite-foreground/10">Форматы программ</a>
@@ -138,7 +138,7 @@ function TeamProgramsPage() {
                 <p className="editorial-eyebrow text-turquoise">Расширенный формат</p>
                 <h3 className="mt-2 text-2xl font-semibold">Тимбилдинг с психологом</h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                  Когда психологическое сопровождение включено в программу, специалист участвует в разработке сценария и ведёт психологическую часть. Задачи, упражнения и границы работы согласуются с заказчиком заранее.
+                  Если участие психолога согласовано, специалист вместе с организатором разрабатывает сценарий и ведёт психологическую часть. Задачи, упражнения, квалификация специалиста и границы работы подтверждаются с заказчиком до выезда. Психолог не является обязательной частью базового формата.
                 </p>
                 <ul className="mt-5 space-y-2 text-sm leading-relaxed text-foreground/85">
                   <li>Работа с запросом и контекстом коллектива</li>
@@ -218,7 +218,83 @@ function TeamProgramsPage() {
           </div>
         </section>
 
+        <section id="team-day" className="border-y border-border bg-stone-warm py-14 sm:py-20">
+          <div className="mx-auto max-w-7xl px-4 sm:px-8">
+            <p className="editorial-eyebrow text-turquoise">Пример сценария</p>
+            <h2 className="mt-2 max-w-3xl text-3xl font-semibold sm:text-4xl">Как может пройти командный день</h2>
+            <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">Это пример возможной структуры, а не отчёт о проведённом мероприятии. Сценарий меняется под задачу компании, состав команды, сезон и продолжительность выезда.</p>
+            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {[
+                ["01", "Встреча и знакомство", "Собираемся, знакомимся с инструктором и уточняем план дня."],
+                ["02", "Инструктаж", "Обсуждаем правила, маршрут, роли и организационные вопросы."],
+                ["03", "Командная задача", "Пробуем взаимодействовать, распределять роли и принимать общие решения."],
+                ["04", "Маршрут или активность", "Вместе проходим согласованный путь или участвуем в выбранной активности на природе."],
+                ["05", "Общее завершение", "Подводим итоги совместного опыта и отмечаем важные наблюдения."],
+                ["06", "Обсуждение с психологом", "Если психолог включён в программу, он помогает команде обсудить опыт в заранее согласованном формате."],
+              ].map(([number, title, description]) => (
+                <article key={number} className="border border-border bg-card p-5 sm:p-6">
+                  <span className="font-display text-3xl text-sand">{number}</span>
+                  <h3 className="mt-3 text-lg font-semibold">{title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{description}</p>
+                </article>
+              ))}
+            </div>
+            <p className="mt-5 text-xs leading-relaxed text-muted-foreground">Конкретные время, место, питание, транспорт и дополнительные услуги в примере не зафиксированы: их подтвердим только в предложении для вашей компании.</p>
+          </div>
+        </section>
+
+        <section className="py-14 sm:py-20">
+          <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-8 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <p className="editorial-eyebrow text-turquoise">Число участников</p>
+              <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">Подбираем формат под состав команды</h2>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Программы разрабатываются под число участников, состав команды и условия выезда. Для больших групп отдельно подбираются транспорт, число инструкторов и необходимое оборудование. Возможность проведения и допустимую численность подтверждаем после проверки ресурсов, маршрута и требований безопасности — универсальный максимум заранее не обещаем.</p>
+            </div>
+            <aside className="border border-border bg-card p-6 sm:p-8 lg:col-span-5">
+              <p className="editorial-eyebrow text-turquoise">Расчёт стоимости</p>
+              <h3 className="mt-2 text-2xl font-semibold">От чего зависит цена</h3>
+              <ul className="mt-4 grid gap-2 text-sm leading-relaxed text-muted-foreground sm:grid-cols-2 lg:grid-cols-1">
+                <li>Количество участников</li><li>Продолжительность программы</li><li>Площадка или выбранный маршрут</li>
+                <li>Число инструкторов</li><li>Участие психолога</li><li>Транспорт и оборудование</li>
+                <li>Питание и размещение</li><li>Дополнительные организационные задачи</li>
+              </ul>
+              <p className="mt-4 border-t border-border pt-4 text-xs leading-relaxed text-muted-foreground">Условные тарифы не публикуем. После обсуждения запроса рассчитываем индивидуальное предложение.</p>
+            </aside>
+          </div>
+        </section>
+
         <section className="border-y border-border bg-stone-warm py-14 sm:py-20">
+          <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-8 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <p className="editorial-eyebrow text-turquoise">Для HR и руководителя</p>
+              <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">Что будет в предложении для вашей компании</h2>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">После обсуждения задачи сможем подготовить индивидуальное предложение. В нём зафиксируем только подтверждённые условия:</p>
+              <ul className="mt-5 grid gap-3 text-sm leading-relaxed text-foreground/85 sm:grid-cols-2">
+                <li className="border border-border bg-card p-4">Сценарий и цель программы</li>
+                <li className="border border-border bg-card p-4">Продолжительность и место</li>
+                <li className="border border-border bg-card p-4">Состав команды сопровождения</li>
+                <li className="border border-border bg-card p-4">Перечень включённых услуг</li>
+                <li className="border border-border bg-card p-4">Дополнительные и отдельные расходы</li>
+                <li className="border border-border bg-card p-4">Стоимость и условия проведения</li>
+              </ul>
+            </div>
+            <aside className="border border-border bg-card p-6 sm:p-8 lg:col-span-5">
+              <MessageSquareText className="h-6 w-6 text-turquoise" />
+              <h3 className="mt-3 text-xl font-semibold">Что написать для первого расчёта</h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Для начала достаточно четырёх пунктов:</p>
+              <ul className="mt-4 space-y-2 text-sm leading-relaxed text-muted-foreground">
+                <li>Сколько примерно будет участников.</li><li>На какой период ориентируетесь.</li>
+                <li>Какую продолжительность рассматриваете.</li><li>Какую задачу хотите решить командным выездом.</li>
+              </ul>
+              <p className="mt-4 border-t border-border pt-4 text-xs leading-relaxed text-muted-foreground">Достаточно позвонить или написать во ВКонтакте. Формы, которая только собирает данные и не передаёт их ответственному человеку, на сайте нет.</p>
+            </aside>
+          </div>
+        </section>
+
+        <section className="border-y border-border bg-stone-warm py-14 sm:py-20">
+          <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-8 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <ShieldCheck        <section className="border-y border-border bg-stone-warm py-14 sm:py-20">
           <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-8 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <ShieldCheck className="h-6 w-6 text-turquoise" />

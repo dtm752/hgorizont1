@@ -82,13 +82,9 @@ function HomePage() {
               Пешие маршруты из Белорецка, летние сплавы по Белой, семейные программы и корпоративные выезды. Поможем выбрать путешествие, подготовиться к нему и продумать детали поездки.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <a
-                href="#routes"
-                className="inline-flex min-h-12 items-center gap-3 bg-turquoise px-6 py-3.5 text-sm font-medium text-accent-foreground transition-colors hover:bg-turquoise/90"
-              >
-                <span>Посмотреть маршруты</span>
-                <ArrowUpRight className="h-4 w-4" />
-              </a>
+              <Link to="/marshruty" className="inline-flex min-h-12 items-center gap-3 bg-turquoise px-6 py-3.5 text-sm font-medium text-accent-foreground transition-colors hover:bg-turquoise/90">
+                <span>Посмотреть все маршруты</span><ArrowUpRight className="h-4 w-4" />
+              </Link>
               <Link
                 to="/booking"
                 className="inline-flex min-h-12 items-center gap-2 border border-graphite-foreground/45 px-6 py-3.5 text-sm font-medium text-graphite-foreground transition-colors hover:bg-graphite-foreground/10"
@@ -110,13 +106,13 @@ function HomePage() {
           <div className="mx-auto max-w-7xl px-4 sm:px-8">
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <div className="catalog-section-heading">
-                <p className="editorial-eyebrow text-turquoise">Однодневные маршруты</p>
+                <p className="editorial-eyebrow text-turquoise">Популярные однодневные маршруты</p>
                 <h2 className="mt-2 text-4xl font-semibold sm:text-5xl">
                   Ялангас, Айгир, Яндык
                 </h2>
               </div>
               <p className="max-w-md text-sm text-muted-foreground">
-                Однодневные выходы из Белорецка. Даты и условия каждого маршрута согласуем с учётом погоды и группы.
+                Подборка популярных однодневных выходов из Белорецка. Здесь — несколько направлений для знакомства; полный каталог маршрутов и программ находится отдельно. Даты и условия подтвердим с организатором.
               </p>
             </div>
 
@@ -147,16 +143,15 @@ function HomePage() {
                         {route.summaryRu}
                       </p>
                     </div>
-                    <a
-                      href="#contacts"
-                      className="mt-6 inline-flex items-center gap-2 border-t border-border pt-4 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise"
-                    >
-                      <span>Узнать о ближайшем выезде</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </a>
+                    <Link to="/booking" className="mt-6 inline-flex items-center gap-2 border-t border-border pt-4 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise">
+                      <span>Обсудить этот маршрут</span><ArrowUpRight className="h-3.5 w-3.5" />
+                    </Link>
                   </div>
                 </article>
               ))}
+            </div>
+            <div className="mt-8 flex justify-end">
+              <Link to="/marshruty" className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-turquoise">Смотреть все маршруты <ArrowUpRight className="h-4 w-4" /></Link>
             </div>
           </div>
         </section>

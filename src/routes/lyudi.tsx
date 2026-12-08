@@ -84,7 +84,7 @@ function PeoplePage() {
                   <div><dt className="text-xs uppercase text-muted-foreground">Форматы</dt><dd className="mt-1 text-sm font-medium">2 дня / 1 ночь или 3 дня / 2 ночи</dd></div>
                   <div><dt className="text-xs uppercase text-muted-foreground">Для кого</dt><dd className="mt-1 text-sm font-medium">Один подросток и взрослый из одной семьи</dd></div>
                 </dl>
-                <p className="mt-4 text-sm leading-relaxed text-muted-foreground">Психолог — соавтор и ведущий программы: разрабатывает психологическую логику и задания, проводит обсуждения и помогает семье сформулировать договорённости. Инструктор отвечает за маршрут и туристическую безопасность.</p>
+                <p className="mt-4 text-sm leading-relaxed text-muted-foreground">В планируемой модели психолог и инструктор совместно готовят сценарий: психологическую часть и задания — с одной стороны, маршрут и туристическую безопасность — с другой. Конкретный психолог и состав сопровождения будут подтверждены до открытия записи.</p>
                 <p className="mt-3 text-xs leading-relaxed text-muted-foreground">Участие подростка добровольное; программа не является психотерапией.</p>
                 <Link to="/podrostki" className="mt-6 inline-flex items-center gap-2 bg-primary px-5 py-3 text-sm font-medium text-primary-foreground hover:bg-turquoise">
                   Открыть программу «Общий маршрут» <ArrowUpRight className="h-4 w-4" />
@@ -104,7 +104,7 @@ function PeoplePage() {
               <article className="border border-border bg-card p-6 sm:p-8">
                 <p className="editorial-eyebrow text-turquoise">Как строится программа</p>
                 <h3 className="mt-2 text-2xl font-semibold">Сначала знакомство, потом поездка</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">До выезда семья обсуждает ожидания, готовность, маршрут и нагрузку. После путешествия предусмотрена обратная связь в согласованном формате.</p>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">До выезда семья обсуждает ожидания, готовность, маршрут и нагрузку. Возможность и формат обратной связи после возвращения согласуются отдельно и подтверждаются до участия.</p>
                 <Link to="/podrostki" hash="how-it-works" className="mt-5 inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase hover:text-turquoise">Этапы программы <ArrowUpRight className="h-3.5 w-3.5" /></Link>
               </article>
             </div>

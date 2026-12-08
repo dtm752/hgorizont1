@@ -4,14 +4,15 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build": "node scripts/generate-logo-assets.mjs && vite build && node scripts/prerender.mjs",
+    "build": "npm run prepare:stock && node scripts/generate-logo-assets.mjs && vite build && node scripts/prerender.mjs",
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
     "lint": "eslint .",
     "format": "prettier --write .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "check:links": "node scripts/check-internal-links.mjs"
+    "check:links": "node scripts/check-internal-links.mjs",
+    "prepare:stock": "node scripts/download-stock-photos.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
