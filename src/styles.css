@@ -390,6 +390,39 @@
     border-image: linear-gradient(180deg, var(--turquoise), var(--sand)) 1;
   }
 
+  /* Постоянная подпись бренда: цитата закреплена под логотипом в sticky-шапке. */
+  .site-header__brand {
+    width: min(100%, 280px);
+    gap: 2px;
+    align-self: center;
+    text-decoration: none;
+  }
+  .site-header__quote {
+    display: block;
+    max-width: 280px;
+    padding-left: 1px;
+    color: color-mix(in oklch, var(--mineral-ink) 78%, transparent);
+    font-family: var(--font-display);
+    font-size: 10px;
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.12;
+    letter-spacing: .005em;
+    text-wrap: pretty;
+  }
+  @media (max-width: 639px) {
+    .site-header__brand {
+      max-width: 190px;
+      gap: 3px;
+    }
+    .site-header__quote {
+      max-width: 190px;
+      font-size: 9px;
+      line-height: 1.1;
+    }
+  }
+
+
   /* Первый экран: фотография — главный герой, кристалл — тихая геометрия */
   .home-hero {
     isolation: isolate;
