@@ -23,7 +23,7 @@ export const STOCK_PHOTOS = {
     source: "https://www.pexels.com/photo/a-family-walking-in-the-forest-5533872/",
     photographer: "Bulat Khamitov",
     alt: "Мама с двумя детьми идут по осенней лесной тропе",
-    caption: "Идти вместе и находить общий путь",
+    caption: "Открывать лесные тропы вместе",
   },
   forestHike: {
     key: "forest-hike",
