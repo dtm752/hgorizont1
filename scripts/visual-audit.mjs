@@ -109,8 +109,11 @@ try {
           quoteRectBeforeScroll.right <= stripRectBeforeScroll.right + 1 &&
           quote && quote.scrollWidth <= quote.clientWidth + 1
         );
-        window.scrollTo(0, 500);
+        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        const targetScroll = Math.min(500, maxScroll);
+        window.scrollTo({ top: targetScroll, behavior: "instant" });
         await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        const scrolledY = window.scrollY;
         const headerRect = header?.getBoundingClientRect();
         const stripRect = strip?.getBoundingClientRect();
         const quoteRect = quote?.getBoundingClientRect();
@@ -150,7 +153,9 @@ try {
           duplicateInMain,
           locationText: location?.textContent?.trim() ?? "",
           locationVisible,
-          stickyVisible,
+          maxScroll,
+          scrolledY,
+          stickyVisible: stickyVisible && (maxScroll < 50 || scrolledY >= Math.min(100, maxScroll) - 1),
         };
       });
       const expectedQuote = route.lang === "en"
@@ -183,7 +188,7 @@ try {
           fullPage: false,
         });
       }
-      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
 
       if (layout.desktopNavVisible && layout.desktopNavLinks !== 4) errors.push(`expected 4 desktop navigation links, got ${layout.desktopNavLinks}`);
       if (layout.desktopNavVisible && layout.desktopNavOverlaps) errors.push("desktop navigation items overlap");
