@@ -89,20 +89,31 @@ try {
       if (layout.horizontalOverflow) errors.push(`horizontal overflow: ${layout.documentWidth}px > ${layout.viewportWidth}px`);
       if (!layout.logoLoaded) errors.push("header logo did not load");
       if (route.name === "home") {
-        const quoteAudit = await page.evaluate(() => {
-          const quote = document.querySelector(".crystal-quote blockquote");
-          const trust = document.querySelector("#trust");
-          return {
-            text: quote?.textContent?.replace(/\s+/g, " ").trim() ?? "",
-            quoteTop: quote?.getBoundingClientRect().top ?? -1,
-            trustTop: trust?.getBoundingClientRect().top ?? -1,
-          };
+        const quoteAudit = await page.evaluate(async () => {
+          const header = document.querySelector("header.site-header");
+          const quote = header?.querySelector(".site-header__quote");
+          const initialText = quote?.textContent?.replace(/\\s+/g, " ").trim() ?? "";
+          const position = header ? getComputedStyle(header).position : "";
+          window.scrollTo(0, 500);
+          await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+          const headerRect = header?.getBoundingClientRect();
+          const quoteRect = quote?.getBoundingClientRect();
+          const stickyVisible = Boolean(
+            header && quote && position === "sticky" &&
+            headerRect && quoteRect &&
+            headerRect.top >= -1 && headerRect.top <= 1 &&
+            quoteRect.top >= headerRect.top &&
+            quoteRect.bottom <= headerRect.bottom &&
+            quoteRect.bottom > 0
+          );
+          window.scrollTo(0, 0);
+          return { text: initialText, stickyVisible };
         });
         if (quoteAudit.text !== "«Мир имеет свойство раздвигаться» — Райнхольд Месснер, «Хрустальный горизонт»") {
-          errors.push("homepage Messner quote is missing or changed");
+          errors.push("header Messner quote is missing or changed");
         }
-        if (quoteAudit.quoteTop < 0 || quoteAudit.trustTop < quoteAudit.quoteTop) {
-          errors.push("homepage quote must appear before the trust section");
+        if (!quoteAudit.stickyVisible) {
+          errors.push("header quote must remain visible inside the sticky header after scrolling");
         }
       }
 
