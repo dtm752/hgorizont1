@@ -353,7 +353,8 @@
 @layer components {
   /* Навигация: тонкая грань, а не тяжёлая панель */
   .site-header {
-    position: relative;
+    position: sticky;
+    top: 0;
     isolation: isolate;
     box-shadow: 0 8px 26px oklch(0.22 0.03 195 / 0.045);
   }
