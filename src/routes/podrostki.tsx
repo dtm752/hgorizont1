@@ -160,7 +160,6 @@ function FamilyRoutePage() {
         </section>
 
         <section id="for-whom" className="py-14 sm:py-20">
-          <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-8 lg:grid-cols-12 lg:items-start">        <section className="py-14 sm:py-20">
           <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-8 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-7">
               <HeartHandshake className="h-6 w-6 text-turquoise" />
