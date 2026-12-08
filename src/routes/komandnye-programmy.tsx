@@ -294,9 +294,6 @@ function TeamProgramsPage() {
         <section className="border-y border-border bg-stone-warm py-14 sm:py-20">
           <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-8 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <ShieldCheck        <section className="border-y border-border bg-stone-warm py-14 sm:py-20">
-          <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-8 lg:grid-cols-12">
-            <div className="lg:col-span-7">
               <ShieldCheck className="h-6 w-6 text-turquoise" />
               <p className="editorial-eyebrow mt-4 text-turquoise">Организация и ответственность</p>
               <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">Содержание программы согласуется до выезда</h2>
