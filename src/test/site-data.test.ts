@@ -28,6 +28,14 @@ describe("stock photo selection", () => {
     expect(STOCK_PHOTOS.routePlanning.alt).toMatch(/мама с двумя детьми.*осенней лесной тропе/i);
     expect(STOCK_PHOTOS.routePlanning.caption).toMatch(/идти вместе/i);
   });
+
+  it("uses a separate forest teamwork photo for the team activities card", () => {
+    expect(STOCK_PHOTOS.teamActivity.src).toBe("assets/img/stock/team-forest-activity.jpg");
+    expect(STOCK_PHOTOS.teamActivity.source).toBe("https://www.pexels.com/photo/a-woman-standing-on-a-rope-while-touching-her-teammates-hand-10855491/");
+    expect(STOCK_PHOTOS.teamActivity.photographer).toBe("Danny Sanz");
+    expect(STOCK_PHOTOS.teamActivity.alt).toMatch(/помогают друг другу.*командное упражнение/i);
+    expect(STOCK_PHOTOS.teamActivity.caption).toMatch(/поддерживать друг друга/i);
+  });
 });
 
 describe("site-data integrity", () => {
