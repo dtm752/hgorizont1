@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { LOGO } from "@/data/site-data";
+import { HEADER_QUOTE, LOGO } from "@/data/site-data";
 import { syncLanguage } from "@/i18n";
 
 interface SiteHeaderProps {
@@ -85,7 +85,7 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
       <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-1.5 sm:px-8 sm:py-2 xl:flex xl:justify-between xl:gap-5">
         <Link
           to={homePath}
-          className="flex min-w-0 shrink-0 items-center"
+          className="site-header__brand flex min-w-0 shrink-0 flex-col items-start justify-center"
           aria-label={
             isEn
               ? "Crystal Horizon — home"
@@ -102,6 +102,9 @@ export function SiteHeader({ lang = "ru" }: SiteHeaderProps) {
             height={LOGO.headerHeight}
             decoding="async"
           />
+          <span className="site-header__quote" lang={isEn ? "en" : "ru"}>
+            {HEADER_QUOTE}
+          </span>
         </Link>
 
         <nav
