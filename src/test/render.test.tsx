@@ -62,7 +62,8 @@ describe("rendered navigation", () => {
     const quote = brand?.querySelector(".site-header__quote");
     expect(quote?.textContent).toBe("«Мир имеет свойство раздвигаться» — Райнхольд Месснер, «Хрустальный горизонт»");
     expect(brand?.querySelector("img")?.nextElementSibling).toBe(quote);
-    expect(getComputedStyle(header as HTMLElement).position).toBe("sticky");
+    expect(header?.className).toContain("sticky");
+    expect(header?.className).toContain("top-0");
     expect(document.querySelector("main .crystal-quote")).toBeNull();
     expect(document.querySelector("#trust")).toBeTruthy();
     expect(document.querySelector("#river picture img")).toBeTruthy();
