@@ -12,6 +12,8 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Picture } from "@/components/Picture";
+import { StockPhoto } from "@/components/StockPhoto";
+import { STOCK_PHOTOS } from "@/data/stock-photos";
 
 export const Route = createFileRoute("/podrostki")({
   head: () => ({
@@ -20,13 +22,13 @@ export const Route = createFileRoute("/podrostki")({
       {
         name: "description",
         content:
-          "Авторская программа для подростков и родителей на Южном Урале: совместные маршруты, командные задачи и работа с психологом. Два формата — 2 дня / 1 ночь и 3 дня / 2 ночи.",
+          "Программа для подростков и родителей, которым стало труднее разговаривать и договариваться: совместное путешествие, методика психолога и инструктора, форматы 2 дня / 1 ночь и 3 дня / 2 ночи.",
       },
       { property: "og:title", content: "Общий маршрут. Время услышать друг друга." },
       {
         property: "og:description",
         content:
-          "Совместное путешествие подростка и родителя: горный маршрут, психологическая работа и опыт, который можно продолжить дома.",
+          "Когда разговоры всё чаще заканчиваются спором, общий маршрут помогает сменить обстановку, пройти через совместные задачи и попробовать услышать друг друга по-новому.",
       },
       { property: "og:url", content: `${SITE_URL}/podrostki` },
       { property: "og:type", content: "website" },
@@ -137,13 +139,19 @@ function FamilyRoutePage() {
               <HeartHandshake className="h-6 w-6 text-turquoise" />
               <p className="editorial-eyebrow mt-4 text-turquoise">Для кого</p>
               <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">
-                Для семей, которым хочется снова быть командой
+                Когда стало трудно разговаривать
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-                «Общий маршрут» подойдёт подросткам и родителям, которым важно лучше понимать друг друга, научиться действовать вместе и найти новые точки соприкосновения. Не обязательно ждать серьёзного конфликта: иногда семье просто хочется выйти из привычного расписания и побыть вместе по-другому.
+                Когда обычный разговор всё чаще заканчивается спором. Когда подросток закрывается и не хочет делиться тем, что происходит. Когда родитель старается помочь, но привычные способы общения больше не работают.
               </p>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                Здесь не пытаются «переделать» подростка, не читают нотаций и не оценивают семью. Участники получают общий опыт, в котором можно попробовать новые способы взаимодействия — в своём темпе и с уважением к личным границам.
+                В такие моменты бывает полезно выйти за пределы привычной обстановки и попробовать взаимодействовать по-другому — без спешки, взаимных оценок и необходимости немедленно найти решение.
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                «Общий маршрут» — возможность провести время вместе, пройти через общие задачи, попробовать лучше слышать друг друга и получить опыт, который можно продолжить дома. Программа подходит и семьям, которые просто хотят укрепить контакт и провести время вместе не так, как обычно.
+              </p>
+              <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+                Здесь не ищут виноватого и не пытаются перевоспитать подростка. Участие строится на добровольности, уважении к границам и общей заинтересованности в путешествии.
               </p>
             </div>
             <aside className="border border-border bg-stone-warm p-6 sm:p-8 lg:col-span-5">
@@ -169,6 +177,25 @@ function FamilyRoutePage() {
           </div>
         </section>
 
+        <section className="py-10 sm:py-14">
+          <div className="mx-auto max-w-7xl px-4 sm:px-8">
+            <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p className="editorial-eyebrow text-turquoise">Как это может выглядеть</p>
+                <h2 className="mt-2 text-2xl font-semibold sm:text-3xl">Совместный путь — в простых моментах</h2>
+              </div>
+              <p className="max-w-md text-xs leading-relaxed text-muted-foreground">
+                Стоковые фотографии для иллюстрации формата. Это не снимки участников «Хрустального горизонта» и не отчёты о проведённых программах.
+              </p>
+            </div>
+            <div className="grid gap-4 md:grid-cols-3">
+              <StockPhoto photo={STOCK_PHOTOS.familyConversation} />
+              <StockPhoto photo={STOCK_PHOTOS.routePlanning} />
+              <StockPhoto photo={STOCK_PHOTOS.forestHike} />
+            </div>
+          </div>
+        </section>
+
         <section className="border-y border-border bg-stone-warm py-14 sm:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-8">
             <div className="max-w-3xl">
@@ -187,7 +214,7 @@ function FamilyRoutePage() {
                 <HeartHandshake className="h-5 w-5 text-turquoise" />
                 <h3 className="mt-4 text-xl font-semibold">Психология как часть методики</h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                  Психолог участвует в разработке сценария, готовит задания, наблюдает за взаимодействием и помогает спокойно осмыслить полученный опыт. Это не отдельная лекция и не формальное присутствие.
+                  Психолог и инструктор разрабатывают программу совместно. Психолог отвечает за психологическую логику, предварительную работу с семьёй, задания и рефлексию; инструктор проверяет, чтобы практические задачи естественно встраивались в путешествие и не мешали безопасности. Это не отдельная лекция и не тренинг, случайно перенесённый в горы.
                 </p>
               </article>
               <article className="bg-card p-6 sm:p-8">
@@ -209,7 +236,7 @@ function FamilyRoutePage() {
               {[
                 ["01", "Знакомство", "Отдельно обсуждаем ожидания и вопросы родителя и подростка. Важно понять, подходит ли семье групповой формат и хочет ли подросток участвовать."],
                 ["02", "Подготовка", "Согласуем маршрут, нагрузку, размещение, питание, транспорт, экипировку, правила и необходимые документы."],
-                ["03", "Путешествие", "Проходим маршрут, выполняем добровольные совместные задания, отдыхаем и обсуждаем опыт с психологом."],
+                ["03", "Путешествие", "Проходим маршрут и выполняем добровольные задания, которые психолог и инструктор заранее встроили в сценарий путешествия. Обсуждаем опыт только в подходящих и безопасных местах."],
                 ["04", "Обратная связь", "В проектную модель заложены онлайн-встреча через 7–10 дней и итоговая обратная связь через 3–4 недели. Формат и участие специалиста подтверждаются до согласования поездки."],
               ].map(([number, title, text]) => (
                 <article key={number} className="bg-card p-6">
