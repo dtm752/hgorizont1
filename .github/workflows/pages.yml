@@ -59,6 +59,9 @@ jobs:
         run: npm run build
       - name: Verify prerender
         run: |
+          for image in family-conversation family-autumn-forest forest-hike team-forest-activity; do
+            test -s "dist/assets/img/stock/$image.jpg"
+          done
           test -f dist/index.html
           test -f dist/gory/index.html
           test -f dist/reki/index.html
