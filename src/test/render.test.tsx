@@ -124,7 +124,7 @@ describe("rendered navigation", () => {
 
     await renderAt("/komandnye-programmy");
     expect(screen.getByRole("heading", { level: 1, name: /Корпоративные тимбилдинги на природе Южного Урала/i })).toBeTruthy();
-    expect(screen.getByText(/от активных командных мероприятий и походов до многодневных путешествий/i)).toBeTruthy();
+    expect(screen.getByText(/Помогаем собрать корпоративный выезд в Белорецке и на Южном Урале/i)).toBeTruthy();
     expect(screen.getByText(/Помогаем собрать корпоративный выезд/i)).toBeTruthy();
     expect(screen.queryByText(/Организацией займёмся мы/i)).toBeNull();
     expect(screen.getAllByText(/Когда психологическое сопровождение включено/i).length).toBeGreaterThan(0);
@@ -455,7 +455,7 @@ describe("rendered navigation", () => {
     expect(screen.getByText(/Участие подростка добровольное/i)).toBeTruthy();
     expect(screen.getByText(/не является диагностикой, психотерапией или лечением/i)).toBeTruthy();
     expect(document.querySelector("#program-schedule")?.textContent).toContain("Знакомство и первые совместные действия");
-    expect(document.querySelector("#stages")?.textContent).toContain("Обратная связь");
+    expect(document.querySelector("#stages")?.textContent).toContain("После возвращения");
     expect(screen.queryByText(/набор не открыт/i)).toBeNull();
   });
 
