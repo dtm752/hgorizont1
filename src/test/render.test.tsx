@@ -93,8 +93,10 @@ describe("rendered navigation", () => {
     expect(screen.getByRole("heading", { level: 2, name: /Когда стало трудно разговаривать/i })).toBeTruthy();
     expect(document.querySelectorAll("figure[data-stock-photo] img[alt]").length).toBe(3);
     expect(screen.getByText(/стоковые фотографии для иллюстрации формата/i)).toBeTruthy();
-    expect(screen.getByText(/готовится к первому запуску/i)).toBeTruthy();
+    expect(screen.getByText(/Открытый набор и даты пока не объявлены/i)).toBeTruthy();
     expect(screen.queryByText(/В проектную модель заложены онлайн-встреча/i)).toBeNull();
+    expect(screen.getByText(/Планируемая программа для подростков и родителей/i)).toBeTruthy();
+    expect(screen.queryByText(/Психолог и инструктор разрабатывают программу совместно/i)).toBeNull();
     expect(document.querySelector("#team-details")).toBeTruthy();
     expect(document.querySelector("#formats")).toBeTruthy();
   });

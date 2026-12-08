@@ -22,13 +22,13 @@ export const Route = createFileRoute("/podrostki")({
       {
         name: "description",
         content:
-          "Программа для подростков и родителей, которым стало труднее разговаривать и договариваться: совместное путешествие, методика психолога и инструктора, форматы 2 дня / 1 ночь и 3 дня / 2 ночи.",
+          "Планируемая программа для подростков и родителей, которым стало труднее разговаривать и договариваться. Сценарий, психологическая часть, маршрут и условия участия будут подтверждены до объявления набора.",
       },
       { property: "og:title", content: "Общий маршрут. Время услышать друг друга." },
       {
         property: "og:description",
         content:
-          "Когда разговоры всё чаще заканчиваются спором, общий маршрут помогает сменить обстановку, пройти через совместные задачи и попробовать услышать друг друга по-новому.",
+          "Планируемая семейная программа: совместное путешествие и командные задачи, психологическая часть и маршрут которых будут подготовлены и подтверждены до открытия набора.",
       },
       { property: "og:url", content: `${SITE_URL}/podrostki` },
       { property: "og:type", content: "website" },
@@ -109,14 +109,14 @@ function FamilyRoutePage() {
               Общий маршрут. <span className="italic text-turquoise-soft">Время услышать друг друга.</span>
             </h1>
             <p className="mt-6 max-w-3xl text-base leading-relaxed text-graphite-foreground/85 sm:text-lg">
-              Авторская программа для подростков и родителей на Южном Урале. Совместные маршруты, командные задачи и работа с психологом помогают по-новому взглянуть друг на друга, попробовать договариваться и провести время вместе вне привычной обстановки.
+              Планируемая программа для подростков и родителей на Южном Урале. В основе — совместное путешествие, командные задачи и психологическая методика, которую предстоит разработать вместе с конкретным специалистом и инструктором. Состав команды, маршрут и условия участия будут подтверждены до объявления набора.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a
                 href={CONTACTS.phonePrimaryHref}
                 className="inline-flex min-h-12 items-center gap-2 bg-turquoise px-5 py-3 text-sm font-medium text-accent-foreground hover:bg-turquoise/90"
               >
-                Обсудить участие <ArrowUpRight className="h-4 w-4" />
+                Обсудить формат <ArrowUpRight className="h-4 w-4" />
               </a>
               <a
                 href="#how-it-works"
@@ -127,7 +127,7 @@ function FamilyRoutePage() {
             </div>
             <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 border-t border-graphite-foreground/25 pt-4 text-xs text-graphite-foreground/75">
               <span>2 дня / 1 ночь</span>
-              <span>3 дня / 2 ночи · основной формат</span>
+              <span>3 дня / 2 ночи · предлагаемый формат</span>
               <span>Белорецк и Южный Урал</span>
             </div>
           </div>
@@ -135,10 +135,10 @@ function FamilyRoutePage() {
 
         <section className="border-b border-border bg-stone-warm py-12 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-8">
-            <p className="editorial-eyebrow text-turquoise">Перед первым запуском</p>
+            <p className="editorial-eyebrow text-turquoise">Статус программы</p>
             <h2 className="mt-2 max-w-3xl text-3xl font-semibold sm:text-4xl">Сначала знакомство и проверка готовности — потом поездка</h2>
             <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-              «Общий маршрут» готовится к первому запуску. Эта страница описывает планируемую модель программы, а не отчёт о ранее проведённых выездах. Даты и запись появятся после подтверждения психолога, состава команды, маршрута, сценария и условий участия. Сейчас обращение — это знакомство и обсуждение интереса, а не бронирование.
+              «Общий маршрут» — планируемая программа для родителей и подростков. Здесь описана её модель, а не отчёт о проведённых выездах. Открытый набор и даты пока не объявлены: сначала нужно подтвердить участие психолога, состав команды, маршрут, сценарий и организационные условия. Первое обращение — это знакомство и обсуждение интереса, а не бронирование.
             </p>
             <nav aria-label="Кратко о программе" className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {[
@@ -241,7 +241,7 @@ function FamilyRoutePage() {
                 <HeartHandshake className="h-5 w-5 text-turquoise" />
                 <h3 className="mt-4 text-xl font-semibold">Психология как часть методики</h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                  Психолог и инструктор разрабатывают программу совместно. Психолог отвечает за психологическую логику, предварительную работу с семьёй, задания и рефлексию; инструктор проверяет, чтобы практические задачи естественно встраивались в путешествие и не мешали безопасности. Это не отдельная лекция и не тренинг, случайно перенесённый в горы.
+                  Так задумана методика: после подтверждения конкретного специалиста психолог и инструктор совместно подготовят психологическую логику, задания и формат обсуждений. Инструктор проверит, чтобы практические задачи естественно встраивались в путешествие и не мешали безопасности. Это не отдельная лекция и не тренинг, случайно перенесённый в горы.
                 </p>
               </article>
               <article className="bg-card p-6 sm:p-8">
@@ -344,8 +344,8 @@ function FamilyRoutePage() {
         <section id="team-details" className="border-y border-border bg-stone-warm py-14 sm:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-8">
             <p className="editorial-eyebrow text-turquoise">Кто будет рядом</p>
-            <h2 className="mt-2 max-w-3xl text-3xl font-semibold sm:text-4xl">Психолог и инструктор должны разработать программу вместе</h2>
-            <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">Планируемая методика объединяет психологическую и туристическую части. Конкретный психолог, его образование, квалификация и опыт будут представлены после подтверждения участия специалиста.</p>
+            <h2 className="mt-2 max-w-3xl text-3xl font-semibold sm:text-4xl">Как соединятся психологическая и туристическая части</h2>
+            <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">Это планируемое распределение ролей. До объявления набора нужно подтвердить участие конкретного психолога; его имя, образование, квалификация и опыт будут представлены только после согласования.</p>
             <div className="mt-8 grid gap-5 md:grid-cols-2">
               <article className="border border-border bg-card p-6 sm:p-8">
                 <HeartHandshake className="h-5 w-5 text-turquoise" />
