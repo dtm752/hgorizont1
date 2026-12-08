@@ -93,7 +93,7 @@ try {
           const quote = document.querySelector(".crystal-quote blockquote");
           const trust = document.querySelector("#trust");
           return {
-            text: quote?.textContent?.replace(/\\s+/g, " ").trim() ?? "",
+            text: quote?.textContent?.replace(/\s+/g, " ").trim() ?? "",
             quoteTop: quote?.getBoundingClientRect().top ?? -1,
             trustTop: trust?.getBoundingClientRect().top ?? -1,
           };
